@@ -20,14 +20,14 @@ rows:
   cis:
     "8.5": [ad-directory-object, file-and-object, file-share]
     "8.6": [sysmon-network, zeek]
-    "8.7": [web-server, zeek]
-    "8.8": [windows-process-creation, powershell-script-block, sysmon-process-creation, sysmon-for-linux, linux-auditd, crowdstrike, cisco-secure-client, cisco-ios]
-    "8.12": [microsoft-365-unified, microsoft-entra, aws-cloudtrail, okta, cisco-duo, github, google]
+    "8.7": [web-server, zeek, web-proxy]
+    "8.8": [windows-process-creation, powershell-script-block, sysmon-process-creation, sysmon-for-linux, linux-auditd, crowdstrike, cisco-secure-client, cisco-ios, macos-process-execution, powershell-module-logging]
+    "8.12": [microsoft-365-unified, microsoft-entra, aws-cloudtrail, okta, cisco-duo, github, google, azure-activity-log]
   csf:
-    DE.CM-01: [network-intrusion, firewall-logs, palo-alto, zeek, cisco-ios, sysmon-network]
+    DE.CM-01: [network-intrusion, firewall-logs, palo-alto, zeek, cisco-ios, sysmon-network, web-proxy]
     DE.CM-03: [logon-and-credential, kerberos, ntlm, ad-account-and-group, okta, cisco-duo, microsoft-entra, microsoft-365-unified, google, file-and-object, file-share]
-    DE.CM-06: [microsoft-365-unified, microsoft-entra, aws-cloudtrail, okta, cisco-duo, github, google]
-    DE.CM-09: [windows-process-creation, powershell-script-block, windows-system-log-service, audit-policy-change, ad-directory-object, sysmon-process-creation, sysmon-registry, sysmon-file, sysmon-network, sysmon-driver, sysmon-process-access, scheduled-task, sysmon-for-linux, linux-auditd, linux-syslog, osquery, microsoft-defender, vmware-esxi, crowdstrike, cisco-secure-client, kubernetes, web-server, ai-and-llm]
+    DE.CM-06: [microsoft-365-unified, microsoft-entra, aws-cloudtrail, okta, cisco-duo, github, google, azure-activity-log]
+    DE.CM-09: [windows-process-creation, powershell-script-block, windows-system-log-service, audit-policy-change, ad-directory-object, sysmon-process-creation, sysmon-registry, sysmon-file, sysmon-network, sysmon-driver, sysmon-process-access, scheduled-task, sysmon-for-linux, linux-auditd, linux-syslog, osquery, microsoft-defender, vmware-esxi, crowdstrike, cisco-secure-client, kubernetes, web-server, ai-and-llm, macos-process-execution, powershell-module-logging]
 # Every row also maps to CIS 8.2 and NIST CSF PR.PS-04.
 all_rows:
   cis: ["8.2"]

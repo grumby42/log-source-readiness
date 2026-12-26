@@ -38,7 +38,7 @@ sources:
   match: ^Windows Event Log Security 47[2-9][0-9]$
   turn_on: 'Advanced Audit Policy > Account Management: Audit User Account Management, Security Group Management and Computer Account Management, on domain controllers.'
   verify: Run auditpol /get /category:"Account Management" on a domain controller. Create and delete a test account and confirm 4720 and 4726.
-  why: 37 of 48 are alert-grade. Covers rogue accounts, privileged group changes and password resets.
+  why: Mostly alert-grade rules. Covers rogue accounts, privileged group changes and password resets.
   volume: Low
   effort: Low
   cost: Built in
@@ -78,7 +78,7 @@ sources:
   match: ^Windows Event Log Security (5136|5137|5141|4662)$
   turn_on: 'Advanced Audit Policy > DS Access: Audit Directory Service Changes and Audit Directory Service Access. Auditing entries (SACLs) must also be set on the directory objects.'
   verify: Change an attribute on a test object and confirm event 5136 on the domain controller.
-  why: 28 of 30 are alert-grade. Covers Group Policy tampering, replication abuse and AD persistence. The policy alone logs nothing without SACLs.
+  why: Mostly alert-grade rules. Covers Group Policy tampering, replication abuse and AD persistence. The policy alone logs nothing without SACLs.
   volume: Medium
   effort: Medium
   cost: Built in
@@ -144,7 +144,7 @@ sources:
   match: ^(O365|Office 365|M365(?! Copilot))
   turn_on: Confirm auditing is on in Microsoft Purview, then collect through the Office 365 Management Activity API.
   verify: 'In Exchange Online PowerShell: Get-AdminAuditLogConfig | Format-List UnifiedAuditLogIngestionEnabled should return True.'
-  why: 53 of 76 are alert-grade. Covers mailbox forwarding rules, application consent and admin role changes.
+  why: Mostly alert-grade rules. Covers mailbox forwarding rules, application consent and admin role changes.
   volume: Medium
   effort: Low
   cost: Included with Microsoft 365; longer retention depends on licence
@@ -156,10 +156,10 @@ sources:
   priority: 1
   name: Microsoft Entra ID sign-in and audit logs
   environment: Microsoft 365 and Azure
-  match: ^Azure
+  match: ^Azure Active Directory
   turn_on: 'Entra admin centre > Monitoring > Diagnostic settings: export AuditLogs and SignInLogs to an Event Hub or Log Analytics workspace.'
   verify: Confirm both categories are ticked in the diagnostic setting and that a test sign-in arrives.
-  why: 48 of 59 are alert-grade. Export of sign-in logs can depend on the licence tier, so confirm for the tenant.
+  why: Mostly alert-grade rules. Export of sign-in logs can depend on the licence tier, so confirm for the tenant.
   volume: Medium
   effort: Low
   cost: Export of sign-in logs depends on licence tier
@@ -181,7 +181,7 @@ sources:
   match: ^(ASL )?AWS(?! Bedrock)
   turn_on: Create a multi-region trail for management events, as an organisation trail if AWS Organizations is used, delivered to S3 or Security Lake.
   verify: Run aws cloudtrail describe-trails, then aws cloudtrail get-trail-status and confirm IsLogging is true.
-  why: Largest cloud rule set in the library. Check which rules need data events before paying for them.
+  why: A large cloud rule set in both libraries. Check which rules need data events before paying for them.
   volume: Medium
   effort: Low
   cost: Storage is charged; data events cost extra
@@ -197,7 +197,7 @@ sources:
   match: ^VMWare
   turn_on: Set a remote syslog target on every ESXi host (Syslog.global.logHost).
   verify: Run esxcli system syslog config get and confirm the remote host is listed, then check events arrive.
-  why: 18 of 23 are alert-grade. Hypervisors are a common ransomware target and usually run no endpoint agent.
+  why: Mostly alert-grade rules. Hypervisors are a common ransomware target and usually run no endpoint agent.
   volume: Low
   effort: Low
   cost: Built in
@@ -233,7 +233,7 @@ sources:
   match: ^Sysmon EventID 1$
   turn_on: Deploy Sysmon with a maintained configuration. Splunk's own notes point to the SwiftOnSecurity sysmon-config baseline.
   verify: Run sysmon -c to print the active configuration. Check Microsoft-Windows-Sysmon/Operational for Event ID 1.
-  why: 'Overlaps with 4688: 488 rules run on either. Sysmon adds file hashes and the parent command line.'
+  why: 'Overlaps with 4688: most of these rules run on either. Sysmon adds file hashes and the parent command line.'
   volume: Medium
   effort: Medium
   cost: Free tool; needs deployment and upkeep
@@ -311,7 +311,7 @@ sources:
   match: ^Windows Event Log Security (4698|4699|4700|4702)$
   turn_on: 'Advanced Audit Policy > Object Access: Audit Other Object Access Events.'
   verify: Create a test scheduled task and confirm event 4698.
-  why: 8 of 10 are alert-grade. A common persistence method.
+  why: Mostly alert-grade rules. A common persistence method.
   volume: Low
   effort: Low
   cost: Built in
@@ -333,7 +333,7 @@ sources:
   match: ^Sysmon for Linux
   turn_on: Install Sysmon for Linux with a configuration that includes process creation and file creation.
   verify: Run systemctl status sysmon, then look for Event ID 1 records in syslog or the journal.
-  why: 86 of 136 are anomaly-grade, so plan for aggregation or risk scoring, not one alert per hit.
+  why: Mostly anomaly-grade rules, so plan for aggregation or risk scoring, not one alert per hit.
   volume: Medium
   effort: Medium
   cost: Free tool; needs deployment and upkeep
@@ -353,7 +353,7 @@ sources:
   match: ^Linux Auditd
   turn_on: Install auditd with rules covering execve and key system calls. Splunk's own notes point to the Neo23x0 auditd baseline.
   verify: auditctl -s shows auditing enabled and auditctl -l lists the rules. Run a command and find it with ausearch -m EXECVE.
-  why: 52 of 73 are anomaly-grade. Good option where an extra agent is not allowed.
+  why: Mostly anomaly-grade rules. A good option where an extra agent is not allowed.
   volume: High
   effort: Medium
   cost: Built in
@@ -369,7 +369,7 @@ sources:
   match: ^Suricata
   turn_on: Run Suricata or an equivalent sensor on internet-facing segments with a current rule set, and forward alerts and HTTP events.
   verify: Trigger a harmless test signature and confirm the alert arrives.
-  why: 29 of 39 are tied to specific CVEs. The fastest source for coverage of newly exploited vulnerabilities.
+  why: Most of these rules are tied to specific CVEs. The fastest source for coverage of newly exploited vulnerabilities.
   volume: Medium
   effort: High
   cost: Free software; needs a sensor and a tap or span port
@@ -383,7 +383,7 @@ sources:
   match: ^(Nginx|Apache|Windows IIS)
   turn_on: Forward access and error logs from internet-facing web servers and reverse proxies, with full URI, user agent and status code.
   verify: Request a unique test URL and find it in the collected logs.
-  why: 16 of 27 are tied to specific CVEs. Covers exploitation attempts against public applications.
+  why: Many of these rules are tied to specific CVEs. Covers exploitation attempts against public applications.
   volume: High
   effort: Low
   cost: Built in
@@ -413,7 +413,7 @@ sources:
   match: ^Cisco Duo
   turn_on: Enable the Duo Admin API and collect administrator and activity logs.
   verify: Change and revert a test policy and confirm the administrator event arrives.
-  why: All 14 are alert-grade. Covers weakening of MFA policy.
+  why: Alert-grade rules covering the weakening of MFA policy.
   volume: Low
   effort: Low
   cost: Included
@@ -429,7 +429,7 @@ sources:
   match: ^Cisco (Secure Firewall|ASA)
   turn_on: Send intrusion, connection and file events to the SIEM by syslog or eStreamer.
   verify: Confirm each of the three event types arrives from every firewall.
-  why: 37 of 58 are anomaly-grade. Connection logs are also essential for investigations.
+  why: Mostly anomaly-grade rules. Connection logs are also essential for investigations.
   volume: High
   effort: Medium
   cost: Included with the firewall; SIEM volume cost can be high
@@ -437,6 +437,22 @@ sources:
   starter: false
   sigma:
   - category: firewall
+- id: azure-activity-log
+  priority: 2
+  name: Azure activity log
+  environment: Azure
+  match: ^Azure (Audit|Monitor)
+  turn_on: 'Azure portal > Monitor > Activity log > Export Activity Logs: add a diagnostic setting on each subscription that sends the Administrative, Security and Policy categories to an Event Hub or Log Analytics workspace.'
+  verify: Create and delete a test resource group and confirm both operations arrive.
+  why: 'The Azure counterpart of AWS CloudTrail: control-plane changes to subscriptions and resources. It is separate from Entra ID logs and has to be exported per subscription.'
+  volume: Medium
+  effort: Low
+  cost: Free to generate; the export destination is charged
+  investigate: Who created, changed or deleted which Azure resource, from which address, including role assignments and network rule changes.
+  starter: false
+  sigma:
+  - product: azure
+    service: activitylogs
 - id: crowdstrike
   priority: 3
   name: CrowdStrike Falcon raw telemetry (ProcessRollup2)
@@ -458,7 +474,7 @@ sources:
   match: ^Cisco (Endpoint|Network) Visibility
   turn_on: Enable the Network Visibility Module and forward process, file, registry and flow records.
   verify: Confirm process activity records arrive with the command line populated.
-  why: Another alternative source for the process creation rules. Cisco owns Splunk, so coverage here is deep.
+  why: Another alternative source for the process creation rules. Cisco owns Splunk, so Splunk's coverage here is deep.
   volume: High
   effort: Medium
   cost: Licence dependent
@@ -528,7 +544,7 @@ sources:
   match: ^Windows Event Log Security (4663|4656|4660)$
   turn_on: 'Advanced Audit Policy > Object Access: Audit File System, plus auditing entries (SACLs) on the folders that matter.'
   verify: Open an audited file and confirm event 4663.
-  why: 18 of 22 are anomaly-grade. Scope the SACLs narrowly or volume becomes unmanageable.
+  why: Mostly anomaly-grade rules. Scope the SACLs narrowly or volume becomes unmanageable.
   volume: High
   effort: High
   cost: Built in
@@ -612,7 +628,7 @@ sources:
   match: ^Linux (Messages|Secure)
   turn_on: Forward /var/log/messages and /var/log/secure, or auth.log on Debian-family systems.
   verify: Fail an SSH login on purpose and find it in the collected logs.
-  why: 8 of 9 are tied to specific CVEs.
+  why: Most of these rules are tied to specific CVEs.
   volume: Medium
   effort: Low
   cost: Built in
@@ -634,7 +650,7 @@ sources:
   match: ^GitHub
   turn_on: 'Enterprise: enable audit log streaming. Organisation: pull the audit log through the API.'
   verify: Change and revert a test repository setting and confirm the event arrives.
-  why: All 18 are anomaly-grade. Covers tampering with code protection and pipelines.
+  why: Anomaly-grade rules covering tampering with code protection and pipelines.
   volume: Low
   effort: Low
   cost: Streaming needs an Enterprise plan
@@ -649,7 +665,7 @@ sources:
   match: ^Kube
   turn_on: Set an audit policy on the API server, or enable control plane audit logging on the managed service.
   verify: Create a test pod and find the request in the audit log.
-  why: All 15 are anomaly-grade. Coverage in this library is thin, so supplement from other rule sets.
+  why: Anomaly-grade rules. Splunk's coverage is thin, so compare the Sigma count.
   volume: High
   effort: Medium
   cost: Built in; managed services charge for log storage
@@ -679,7 +695,7 @@ sources:
   match: ^Palo
   turn_on: Forward Threat and Traffic logs by syslog.
   verify: Confirm both log types arrive from every firewall.
-  why: 9 of 12 are tied to specific CVEs.
+  why: Most of these rules are tied to specific CVEs.
   volume: High
   effort: Medium
   cost: Included with the firewall
@@ -693,7 +709,7 @@ sources:
   match: ^Zeek
   turn_on: Run a Zeek sensor at the network edge and forward conn, http and ssh logs as JSON.
   verify: Request a unique test URL and find it in the http log.
-  why: 20 of 21 are anomaly-grade. 10 are tied to specific CVEs.
+  why: Mostly anomaly-grade rules, many tied to specific CVEs.
   volume: High
   effort: High
   cost: Free software; needs a sensor
@@ -731,3 +747,50 @@ sources:
   investigate: Prompts and responses sent to models, which tools were called, and by which identity.
   starter: false
   sigma: []
+- id: web-proxy
+  priority: 3
+  name: Web proxy or secure web gateway logs
+  environment: Network
+  match: Proxy
+  turn_on: Forward access logs from the web proxy or secure web gateway, with full URL, user agent, user, category and action.
+  verify: Browse to a unique test URL from a managed device and find the request in the collected logs.
+  why: Covers malware downloads and command-and-control traffic leaving the network. Most of the published rules for it are in Sigma.
+  volume: High
+  effort: Low
+  cost: Included with the proxy; SIEM volume cost can be high
+  investigate: Which user and device requested which URL, when, and whether it was allowed. Shows the download that started an infection and any later beaconing.
+  starter: false
+  sigma:
+  - category: proxy
+- id: macos-process-execution
+  priority: 3
+  name: macOS process execution
+  environment: macOS endpoints
+  match: '^macOS '
+  turn_on: 'macOS has no built-in log equivalent to Windows event 4688. Collect process execution through an agent built on Apple''s Endpoint Security framework: an EDR product, or osquery with its Endpoint Security process events enabled.'
+  verify: Run a uniquely named command on a test Mac and find it, with its arguments, in the collected events.
+  why: The process creation rules for Macs. Sigma's macOS rules depend on these events; Splunk's macOS rules use osquery results instead.
+  volume: Medium
+  effort: Medium
+  cost: 'Needs an agent: an EDR licence or free osquery'
+  investigate: What ran on a Mac, with what arguments, under which user and parent process.
+  starter: false
+  sigma:
+  - product: macos
+    category: process_creation
+- id: powershell-module-logging
+  priority: 3
+  name: PowerShell module logging (4103)
+  environment: Windows endpoints and servers
+  match: ^Powershell Module Logging
+  turn_on: 'Group Policy: Administrative Templates > Windows Components > Windows PowerShell > Turn on Module Logging, with the module names list set to * to cover all modules.'
+  verify: Run a PowerShell command, then find event 4103 in the Microsoft-Windows-PowerShell/Operational log.
+  why: 'Complements script block logging: records each command as it executes, with its parameter values.'
+  volume: High
+  effort: Low
+  cost: Built in
+  investigate: Each PowerShell command as it ran, with the values passed to it.
+  starter: false
+  sigma:
+  - product: windows
+    category: ps_module
