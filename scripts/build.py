@@ -166,6 +166,12 @@ def main():
 
     fw = load_yaml(a.frameworks) if os.path.exists(a.frameworks) else {"references": {}, "rows": {}, "all_rows": {}}
     row_ids = {s["id"] for s in cfg}
+    for src_ in cfg:
+        v = src_.get("verification")
+        if v and v.get("status") not in ("checked", "partly"):
+            sys.exit(f"sources.yml: {src_['id']} has an invalid verification status")
+        if v and not v.get("sources"):
+            sys.exit(f"sources.yml: {src_['id']} is marked verified without sources")
     for kind, m in (fw.get("rows") or {}).items():
         for ref, ids in m.items():
             if ref not in fw["references"].get(kind, {}):
@@ -246,6 +252,8 @@ def main():
             "why": src["why"], "volume": src["volume"],
             "effort": src.get("effort", ""), "cost": src.get("cost", ""), "investigate": src.get("investigate", ""),
             "starter": bool(src.get("starter")),
+            "retention": src.get("retention", ""),
+            "verification": src.get("verification") or {"status": "not", "date": "", "confirmed": "", "not_confirmed": "", "sources": []},
             "cis": refs_for("cis", src["id"]), "csf": refs_for("csf", src["id"]),
             "sigma_rules": len(srules),
             "sigma_high": sum(1 for sr in srules if sr["level"] in ("high", "critical")),
@@ -363,14 +371,17 @@ def main():
                     "How to verify", "Why it matters", "What an investigator gets", "Effort", "Cost", "Starter set",
                     "Sigma rules", "Sigma high or critical", "Alert-grade rules", "Anomaly rules", "Hunting rules",
                     "CVE-linked rules", "Known-exploited CVEs", "ATT&CK techniques", "ATT&CK tactics",
-                    "ATT&CK data components", "CIS Controls v8.1", "NIST CSF 2.0", "Log volume"])
+                    "ATT&CK data components", "CIS Controls v8.1", "NIST CSF 2.0", "Log volume",
+                    "Default retention and limits", "Checked against vendor documentation", "Checked on", "Not confirmed"])
         for r in rows:
             w.writerow([r["priority"], r["name"], r["environment"], "", r["rules"], r["turn_on"], r["verify"], r["why"],
                         r["investigate"], r["effort"], r["cost"], "Yes" if r["starter"] else "",
                         r["sigma_rules"], r["sigma_high"],
                         r["alert_grade"], r["anomaly"], r["hunting"], r["cve_rules"], "; ".join(r["kev_cves"]), r["techniques_all"],
                         "; ".join(t["name"] for t in r["tactics"]), "; ".join(r["data_components"]),
-                        "; ".join(x["id"] for x in r["cis"]), "; ".join(x["id"] for x in r["csf"]), r["volume"]])
+                        "; ".join(x["id"] for x in r["cis"]), "; ".join(x["id"] for x in r["csf"]), r["volume"],
+                        r["retention"], {"checked": "Yes", "partly": "Partly", "not": "No"}[r["verification"]["status"]],
+                        r["verification"]["date"], r["verification"]["not_confirmed"]])
     for label, items in (("retired ATT&CK IDs", data["totals"]["retired_technique_ids"]),
                          ("unknown ATT&CK IDs", data["totals"]["unknown_technique_ids"]),
                          ("malformed CVE IDs", cve_bad)):

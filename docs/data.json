@@ -1,6 +1,6 @@
 {
- "build_id": "LSRC-20261226-0511Z",
- "generated_utc": "2026-12-26 05:11 UTC",
+ "build_id": "LSRC-20261226-0518Z",
+ "generated_utc": "2026-12-26 05:18 UTC",
  "source": {
   "name": "Splunk Security Content",
   "url": "https://github.com/splunk/security_content",
@@ -17821,11 +17821,11 @@
    "rules": 1
   },
   {
-   "name": "Windows Event Log Printservice 808",
+   "name": "Windows Event Log Printservice 4909",
    "rules": 1
   },
   {
-   "name": "Windows Event Log Printservice 4909",
+   "name": "Windows Event Log Printservice 808",
    "rules": 1
   },
   {
@@ -17876,14 +17876,35 @@
    "priority": 1,
    "name": "Windows process creation with command line (Security 4688)",
    "environment": "Windows endpoints and servers",
-   "turn_on": "Group Policy: Advanced Audit Policy > Detailed Tracking > Audit Process Creation (Success). Then Administrative Templates > System > Audit Process Creation > Include command line in process creation events.",
+   "turn_on": "Group Policy: Computer Configuration > Policies > Windows Settings > Security Settings > Advanced Audit Policy Configuration > Detailed Tracking > Audit Process Creation. Then Administrative Templates > System > Audit Process Creation > Include command line in process creation events. Both are off by default.",
    "verify": "Run auditpol /get /subcategory:\"Process Creation\". Open a recent 4688 event and confirm the Process Command Line field is filled in.",
-   "why": "Largest single unlock that needs no agent. Without the command line setting most of these rules cannot match.",
+   "why": "Largest single unlock that needs no agent. Without the command line setting most of these rules cannot match. Command lines are logged in plain text and can contain passwords, so restrict who can read the Security log.",
    "volume": "Medium",
    "effort": "Low",
    "cost": "Built in",
    "investigate": "What ran, when, under which account, with what arguments, and which process started it. The backbone of any host timeline.",
    "starter": true,
+   "retention": "Kept only in the local Security log, which overwrites its oldest events when full. The default maximum size is reported as 20,480 KB, which a busy system can fill quickly. Forward events off the host or raise the size.",
+   "verification": {
+    "status": "partly",
+    "date": "2026-12-26",
+    "confirmed": "Both policy names and paths, event 4688, that the command line field is empty without the second setting, and that command lines are logged in plain text.",
+    "not_confirmed": "The auditpol verification command. The default log size comes from a secondary source.",
+    "sources": [
+     {
+      "title": "Microsoft: Command line process auditing",
+      "url": "https://learn.microsoft.com/windows-server/identity/ad-ds/manage/component-updates/command-line-process-auditing"
+     },
+     {
+      "title": "Microsoft: Policy CSP ADMX_AuditSettings",
+      "url": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-auditsettings"
+     },
+     {
+      "title": "CIS benchmark text on the default Security log size (via Tenable; secondary source)",
+      "url": "https://www.tenable.com/audits/items/CIS_MS_SERVER_2016_Level_1_v1.4.0.audit:2e177dbd3abca832437e0d76c7b19d1b"
+     }
+    ]
+   },
    "cis": [
     {
      "id": "8.2",
@@ -18052,12 +18073,29 @@
    "environment": "Windows endpoints and servers",
    "turn_on": "Group Policy: Administrative Templates > Windows Components > Windows PowerShell > Turn on PowerShell Script Block Logging.",
    "verify": "Run any PowerShell command, then find it in event 4104 in the Microsoft-Windows-PowerShell/Operational log.",
-   "why": "No other source in the library covers these rules. Scripts can contain secrets, so restrict who can read this log.",
+   "why": "No other source in the library covers these rules. Scripts can contain secrets, so restrict who can read this log. PowerShell 7 logs to a separate channel, PowerShellCore/Operational, with its own setting.",
    "volume": "Medium",
    "effort": "Low",
    "cost": "Built in",
    "investigate": "The actual script content that ran, including code that was obfuscated or downloaded and never saved to disk.",
    "starter": true,
+   "retention": "Kept only in the local PowerShell Operational log. Its default size was not checked.",
+   "verification": {
+    "status": "partly",
+    "date": "2026-12-26",
+    "confirmed": "The policy name and path, event 4104, the Microsoft-Windows-PowerShell/Operational log, and the separate PowerShell 7 channel.",
+    "not_confirmed": "The default size of the PowerShell Operational log.",
+    "sources": [
+     {
+      "title": "Microsoft: about_Logging (Windows PowerShell 5.1)",
+      "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging"
+     },
+     {
+      "title": "Microsoft: about_Logging_Windows (PowerShell 7)",
+      "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging_windows"
+     }
+    ]
+   },
    "cis": [
     {
      "id": "8.2",
@@ -18197,6 +18235,23 @@
    "cost": "Built in",
    "investigate": "Who created, enabled or changed an account, who was added to a privileged group, and when.",
    "starter": true,
+   "retention": "Kept only in the local Security log, which overwrites its oldest events when full. The default maximum size is reported as 20,480 KB, which a busy system can fill quickly. Forward events off the host or raise the size.",
+   "verification": {
+    "status": "partly",
+    "date": "2026-12-26",
+    "confirmed": "Events 4720, 4726 and 4738 belong to Audit User Account Management, and group membership events such as 4728 and 4732 to Audit Security Group Management.",
+    "not_confirmed": "The computer account events and the auditpol verification command. The default log size comes from a secondary source.",
+    "sources": [
+     {
+      "title": "Microsoft: Audit User Account Management",
+      "url": "https://learn.microsoft.com/windows/security/threat-protection/auditing/audit-user-account-management"
+     },
+     {
+      "title": "CIS benchmark text on the default Security log size (via Tenable; secondary source)",
+      "url": "https://www.tenable.com/audits/items/CIS_MS_SERVER_2016_Level_1_v1.4.0.audit:2e177dbd3abca832437e0d76c7b19d1b"
+     }
+    ]
+   },
    "cis": [
     {
      "id": "8.2",
@@ -18342,14 +18397,31 @@
    "priority": 1,
    "name": "AD directory object changes (5136, 5137, 5141, 4662)",
    "environment": "Active Directory",
-   "turn_on": "Advanced Audit Policy > DS Access: Audit Directory Service Changes and Audit Directory Service Access. Auditing entries (SACLs) must also be set on the directory objects.",
+   "turn_on": "Advanced Audit Policy Configuration > Audit Policies > DS Access: Audit Directory Service Changes and Audit Directory Service Access, on domain controllers. Auditing entries (SACLs) must also be set on the directory objects.",
    "verify": "Change an attribute on a test object and confirm event 5136 on the domain controller.",
-   "why": "Mostly alert-grade rules. Covers Group Policy tampering, replication abuse and AD persistence. The policy alone logs nothing without SACLs.",
+   "why": "Mostly alert-grade rules. Covers Group Policy tampering, replication abuse and AD persistence. Events are generated only for objects that have SACLs configured, and only on domain controllers.",
    "volume": "Medium",
    "effort": "Medium",
    "cost": "Built in",
    "investigate": "Exactly which directory attribute or Group Policy object changed, the old and new values, and who changed it.",
    "starter": false,
+   "retention": "Kept only in the local Security log, which overwrites its oldest events when full. The default maximum size is reported as 20,480 KB, which a busy system can fill quickly. Forward events off the host or raise the size.",
+   "verification": {
+    "status": "partly",
+    "date": "2026-12-26",
+    "confirmed": "Events 5136, 5137 and 5141 belong to Audit Directory Service Changes, 4662 to Audit Directory Service Access, events need SACLs on the objects, and the subcategory applies only on domain controllers.",
+    "not_confirmed": "The default log size comes from a secondary source.",
+    "sources": [
+     {
+      "title": "Microsoft: Audit Directory Service Changes",
+      "url": "https://learn.microsoft.com/windows/security/threat-protection/auditing/audit-directory-service-changes"
+     },
+     {
+      "title": "CIS benchmark text on the default Security log size (via Tenable; secondary source)",
+      "url": "https://www.tenable.com/audits/items/CIS_MS_SERVER_2016_Level_1_v1.4.0.audit:2e177dbd3abca832437e0d76c7b19d1b"
+     }
+    ]
+   },
    "cis": [
     {
      "id": "8.2",
@@ -18469,6 +18541,14 @@
    "cost": "Built in",
    "investigate": "Which services were installed or reconfigured, with the binary path, which often names the attacker's tool.",
    "starter": true,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -18551,7 +18631,7 @@
    "priority": 1,
    "name": "Audit policy change and log clearing (1100, 1102, 4703, 4719)",
    "environment": "Windows endpoints and servers",
-   "turn_on": "Advanced Audit Policy > Policy Change: Audit Audit Policy Change and Audit Authorization Policy Change. Event 1102 is logged by default.",
+   "turn_on": "Nothing to enable for the two key events: 1102 (Security log cleared) and 4719 (audit policy changed) are logged regardless of audit policy. Forward the Security log.",
    "verify": "Clear the Security log on a test host and confirm event 1102 arrives.",
    "why": "Few rules but high signal: an attacker covering tracks.",
    "volume": "Low",
@@ -18559,6 +18639,27 @@
    "cost": "Built in",
    "investigate": "Whether and when logging was switched off or logs were cleared, and by which account. Marks the gap in every other timeline.",
    "starter": true,
+   "retention": "Kept only in the local Security log, which overwrites its oldest events when full. The default maximum size is reported as 20,480 KB, which a busy system can fill quickly. Forward events off the host or raise the size.",
+   "verification": {
+    "status": "partly",
+    "date": "2026-12-26",
+    "confirmed": "Event 1102 is generated every time the Security log is cleared, and event 4719 is always logged regardless of the Audit Policy Change setting.",
+    "not_confirmed": "Events 1100 and 4703 and the settings that produce them. The default log size comes from a secondary source.",
+    "sources": [
+     {
+      "title": "Microsoft: Event 4719",
+      "url": "https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4719"
+     },
+     {
+      "title": "Microsoft: Event 1102",
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102"
+     },
+     {
+      "title": "CIS benchmark text on the default Security log size (via Tenable; secondary source)",
+      "url": "https://www.tenable.com/audits/items/CIS_MS_SERVER_2016_Level_1_v1.4.0.audit:2e177dbd3abca832437e0d76c7b19d1b"
+     }
+    ]
+   },
    "cis": [
     {
      "id": "8.2",
@@ -18627,14 +18728,27 @@
    "priority": 1,
    "name": "Microsoft 365 unified audit log",
    "environment": "Microsoft 365",
-   "turn_on": "Confirm auditing is on in Microsoft Purview, then collect through the Office 365 Management Activity API.",
-   "verify": "In Exchange Online PowerShell: Get-AdminAuditLogConfig | Format-List UnifiedAuditLogIngestionEnabled should return True.",
+   "turn_on": "Confirm auditing is on in Microsoft Purview, then collect through the Office 365 Management Activity API. Auditing is on by default for most organisations but not for Business Basic, Business Standard or Business Premium licences, where it has to be turned on. Allow up to an hour for it to take effect.",
+   "verify": "In Exchange Online PowerShell: Get-AdminAuditLogConfig | Format-List UnifiedAuditLogIngestionEnabled should return True. Run it in Exchange Online PowerShell; in Security & Compliance PowerShell the value always shows False.",
    "why": "Mostly alert-grade rules. Covers mailbox forwarding rules, application consent and admin role changes.",
    "volume": "Medium",
    "effort": "Low",
    "cost": "Included with Microsoft 365; longer retention depends on licence",
    "investigate": "Mailbox access, inbox rule changes, file downloads and sharing, and administrator actions. The main evidence source for business email compromise.",
    "starter": true,
+   "retention": "180 days by default for Audit (Standard); 90 days for records created before 17 October 2023. Longer retention depends on licence and retention policies.",
+   "verification": {
+    "status": "checked",
+    "date": "2026-12-26",
+    "confirmed": "The default-on behaviour and its small-business exception, the verification command and where to run it, and the 180-day default retention.",
+    "not_confirmed": "",
+    "sources": [
+     {
+      "title": "Microsoft: Turn auditing on or off",
+      "url": "https://learn.microsoft.com/purview/audit-log-enable-disable"
+     }
+    ]
+   },
    "cis": [
     {
      "id": "8.2",
@@ -18777,14 +18891,27 @@
    "priority": 1,
    "name": "Microsoft Entra ID sign-in and audit logs",
    "environment": "Microsoft 365 and Azure",
-   "turn_on": "Entra admin centre > Monitoring > Diagnostic settings: export AuditLogs and SignInLogs to an Event Hub or Log Analytics workspace.",
+   "turn_on": "Entra admin centre > Entra ID > Monitoring & health > Diagnostic settings: export AuditLogs and SignInLogs to an Event Hub, storage account or Log Analytics workspace.",
    "verify": "Confirm both categories are ticked in the diagnostic setting and that a test sign-in arrives.",
-   "why": "Mostly alert-grade rules. Export of sign-in logs can depend on the licence tier, so confirm for the tenant.",
+   "why": "Mostly alert-grade rules. Community reports say exporting sign-in logs needs a P1 or P2 licence; this was not confirmed in Microsoft's reference, so check for the tenant.",
    "volume": "Medium",
    "effort": "Low",
    "cost": "Export of sign-in logs depends on licence tier",
    "investigate": "Where each sign-in came from, whether MFA was satisfied, which application was used, and which consent or role changes followed.",
    "starter": true,
+   "retention": "7 days on Entra ID Free; 30 days on P1 or P2, for both audit and sign-in logs. Export them to keep longer.",
+   "verification": {
+    "status": "partly",
+    "date": "2026-12-26",
+    "confirmed": "The retention periods by licence and the location of diagnostic settings.",
+    "not_confirmed": "Whether exporting sign-in logs requires a paid licence (only forum reports found).",
+    "sources": [
+     {
+      "title": "Microsoft: Microsoft Entra data retention",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-reports-data-retention"
+     }
+    ]
+   },
    "cis": [
     {
      "id": "8.2",
@@ -18914,14 +19041,35 @@
    "priority": 1,
    "name": "AWS CloudTrail",
    "environment": "AWS",
-   "turn_on": "Create a multi-region trail for management events, as an organisation trail if AWS Organizations is used, delivered to S3 or Security Lake.",
-   "verify": "Run aws cloudtrail describe-trails, then aws cloudtrail get-trail-status and confirm IsLogging is true.",
+   "turn_on": "Create a multi-Region trail for management events, as an organisation trail if AWS Organizations is used, delivered to S3. Trails created in the console are multi-Region by default.",
+   "verify": "Run aws cloudtrail describe-trails, then aws cloudtrail get-trail-status --name <trail> and confirm IsLogging is true. Status is reported per Region.",
    "why": "A large cloud rule set in both libraries. Check which rules need data events before paying for them.",
    "volume": "Medium",
    "effort": "Low",
    "cost": "Storage is charged; data events cost extra",
    "investigate": "Which identity made each API call, from which address, and what it changed. Lets you scope a stolen access key.",
    "starter": true,
+   "retention": "Event history keeps 90 days of management events, per Region, at no charge to view. It holds no data events. Create a trail to keep more.",
+   "verification": {
+    "status": "partly",
+    "date": "2026-12-26",
+    "confirmed": "The 90-day event history and its limits, that a trail is needed beyond that, the multi-Region recommendation, and the IsLogging field of get-trail-status.",
+    "not_confirmed": "The cost note, and which rules need data events.",
+    "sources": [
+     {
+      "title": "AWS: Working with CloudTrail event history",
+      "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html"
+     },
+     {
+      "title": "AWS: How CloudTrail works",
+      "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/how-cloudtrail-works.html"
+     },
+     {
+      "title": "AWS CLI: get-trail-status",
+      "url": "https://docs.aws.amazon.com/cli/latest/reference/cloudtrail/get-trail-status.html"
+     }
+    ]
+   },
    "cis": [
     {
      "id": "8.2",
@@ -19131,7 +19279,7 @@
    "priority": 1,
    "name": "VMware ESXi syslog",
    "environment": "Virtualisation",
-   "turn_on": "Set a remote syslog target on every ESXi host (Syslog.global.logHost).",
+   "turn_on": "Set a remote syslog target on every ESXi host (Syslog.global.logHost, or esxcli system syslog config set --loghost). The host's syslog firewall ruleset must also be enabled.",
    "verify": "Run esxcli system syslog config get and confirm the remote host is listed, then check events arrive.",
    "why": "Mostly alert-grade rules. Hypervisors are a common ransomware target and usually run no endpoint agent.",
    "volume": "Low",
@@ -19139,6 +19287,19 @@
    "cost": "Built in",
    "investigate": "Logins to the host, shell and SSH being enabled, and virtual machines being powered off or encrypted, on systems that carry no endpoint agent.",
    "starter": false,
+   "retention": "Local logs rotate at a small size (the documented example shows 8 files of 1,024 KiB), so forward them. Retention on the syslog server is controlled there, not by ESXi.",
+   "verification": {
+    "status": "checked",
+    "date": "2026-12-26",
+    "confirmed": "The Syslog.global.logHost setting, the esxcli get and set commands, the firewall ruleset requirement, and that the remote server controls retention.",
+    "not_confirmed": "",
+    "sources": [
+     {
+      "title": "Broadcom: Configuring syslog on ESXi",
+      "url": "https://knowledge.broadcom.com/external/article/318939/configuring-syslog-on-esxi.html"
+     }
+    ]
+   },
    "cis": [
     {
      "id": "8.2",
@@ -19244,6 +19405,27 @@
    "cost": "Built in",
    "investigate": "Who logged on to what, from where, by which logon type, and what failed. Needed to trace lateral movement and scope compromised accounts.",
    "starter": true,
+   "retention": "Kept only in the local Security log, which overwrites its oldest events when full. The default maximum size is reported as 20,480 KB, which a busy system can fill quickly. Forward events off the host or raise the size.",
+   "verification": {
+    "status": "partly",
+    "date": "2026-12-26",
+    "confirmed": "Events 4624, 4625 and 4648 belong to Audit Logon, and 4776 to Audit Credential Validation, which records NTLM credential checks.",
+    "not_confirmed": "That 4672 belongs to Audit Special Logon (secondary sources only) and the auditpol verification command. The default log size comes from a secondary source.",
+    "sources": [
+     {
+      "title": "Microsoft: Audit Logon",
+      "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/audit-logon"
+     },
+     {
+      "title": "Microsoft: Audit Credential Validation",
+      "url": "https://learn.microsoft.com/windows/security/threat-protection/auditing/audit-credential-validation"
+     },
+     {
+      "title": "CIS benchmark text on the default Security log size (via Tenable; secondary source)",
+      "url": "https://www.tenable.com/audits/items/CIS_MS_SERVER_2016_Level_1_v1.4.0.audit:2e177dbd3abca832437e0d76c7b19d1b"
+     }
+    ]
+   },
    "cis": [
     {
      "id": "8.2",
@@ -19329,6 +19511,14 @@
    "cost": "Free tool; needs deployment and upkeep",
    "investigate": "Everything 4688 gives plus file hashes and the parent command line, which let you match known malware and rebuild process trees.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -19510,6 +19700,14 @@
    "cost": "Free tool; needs deployment and upkeep",
    "investigate": "Which process set which registry value, used to find persistence and disabled security controls.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -19625,6 +19823,14 @@
    "cost": "Free tool; needs deployment and upkeep",
    "investigate": "Which process wrote or deleted which file, and when. Shows payload drops, staging and clean-up.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -19766,6 +19972,14 @@
    "cost": "Built in",
    "investigate": "Which account requested tickets for which service, from which address, and with what encryption type.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -19872,6 +20086,14 @@
    "cost": "Built in",
    "investigate": "Task name, command and creator for every scheduled task created or changed.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -19949,6 +20171,14 @@
    "cost": "Free tool; needs deployment and upkeep",
    "investigate": "Process, file and network activity on Linux hosts with command lines, in the same shape as Windows Sysmon.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -20133,6 +20363,14 @@
    "cost": "Built in",
    "investigate": "Commands run, by which login user even after sudo or su, and changes to watched files.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -20283,6 +20521,14 @@
    "cost": "Free software; needs a sensor and a tap or span port",
    "investigate": "Exploit attempts against exposed services, with source address and payload indicators, including on devices that cannot run an agent.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -20434,6 +20680,14 @@
    "cost": "Built in",
    "investigate": "Every request to an exposed application: source, path, status and size. Shows the first exploit request and any web shell use.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -20570,6 +20824,14 @@
    "cost": "Included; retention is limited by the vendor",
    "investigate": "Sign-ins, MFA events, and administrator and policy changes across every application behind single sign-on.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -20674,6 +20936,14 @@
    "cost": "Included",
    "investigate": "MFA approvals and denials per user and device, and any administrator change to MFA policy.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -20748,6 +21018,14 @@
    "cost": "Included with the firewall; SIEM volume cost can be high",
    "investigate": "Which internal host talked to which external address, when and how much. Essential for scoping data theft and command-and-control.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -20896,6 +21174,14 @@
    "cost": "Free to generate; the export destination is charged",
    "investigate": "Who created, changed or deleted which Azure resource, from which address, including role assignments and network rule changes.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -21005,6 +21291,14 @@
    "cost": "Paid add-on",
    "investigate": "Full process telemetry from every sensor, beyond the alerts the console shows.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -21181,6 +21475,14 @@
    "cost": "Licence dependent",
    "investigate": "Process and network flow records from endpoints, including when they are off the corporate network.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -21343,6 +21645,14 @@
    "cost": "Free tool; needs deployment and upkeep",
    "investigate": "Which process made which network connection or DNS lookup. Links a suspicious address back to the program responsible.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -21489,6 +21799,14 @@
    "cost": "Free tool; needs deployment and upkeep",
    "investigate": "Which DLLs and drivers a process loaded, with hashes and signature status.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -21605,6 +21923,14 @@
    "cost": "Free tool; needs deployment and upkeep",
    "investigate": "Which process opened or injected into another, including reads of LSASS memory.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -21706,6 +22032,14 @@
    "cost": "Built in",
    "investigate": "Who opened, changed or deleted specific audited files and folders.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -21821,6 +22155,14 @@
    "cost": "Built in",
    "investigate": "Which account reached which file over a network share, and from which address.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -21930,6 +22272,14 @@
    "cost": "Built in",
    "investigate": "Which systems and accounts still authenticate with NTLM, and from where.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -21987,6 +22337,14 @@
    "cost": "Built in",
    "investigate": "What the antivirus detected, where, and whether it was blocked, plus any time protection was turned off.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -22093,6 +22451,14 @@
    "cost": "Free tool; needs deployment and upkeep",
    "investigate": "Point-in-time host state: installed software, listening ports, logged-in users and persistence items.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -22199,6 +22565,14 @@
    "cost": "Built in",
    "investigate": "SSH logins and failures, sudo use, and service errors.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -22299,6 +22673,14 @@
    "cost": "Streaming needs an Enterprise plan",
    "investigate": "Who changed repository protections, secrets, deploy keys or workflows, and when.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -22369,6 +22751,14 @@
    "cost": "Built in; managed services charge for log storage",
    "investigate": "Every API request: who created, changed or opened a shell in which workload.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -22457,6 +22847,14 @@
    "cost": "Included",
    "investigate": "Sign-ins, administrator changes and data access across Workspace and Google Cloud.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -22564,6 +22962,14 @@
    "cost": "Included with the firewall",
    "investigate": "Threat signatures triggered and traffic allowed or denied, by source, destination and application.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -22670,6 +23076,14 @@
    "cost": "Free software; needs a sensor",
    "investigate": "A searchable record of every connection, DNS lookup and HTTP request on the wire, independent of the endpoints.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -22769,6 +23183,14 @@
    "cost": "Built in",
    "investigate": "Logins to network devices and the configuration commands entered.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -22892,6 +23314,14 @@
    "cost": "Built in on most platforms; storage is charged",
    "investigate": "Prompts and responses sent to models, which tools were called, and by which identity.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -22992,6 +23422,14 @@
    "cost": "Included with the proxy; SIEM volume cost can be high",
    "investigate": "Which user and device requested which URL, when, and whether it was allowed. Shows the download that started an infection and any later beaconing.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -23063,6 +23501,14 @@
    "cost": "Needs an agent: an EDR licence or free osquery",
    "investigate": "What ran on a Mac, with what arguments, under which user and parent process.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",
@@ -23114,6 +23560,14 @@
    "cost": "Built in",
    "investigate": "Each PowerShell command as it ran, with the values passed to it.",
    "starter": false,
+   "retention": "",
+   "verification": {
+    "status": "not",
+    "date": "",
+    "confirmed": "",
+    "not_confirmed": "",
+    "sources": []
+   },
    "cis": [
     {
      "id": "8.2",

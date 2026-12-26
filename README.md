@@ -61,6 +61,7 @@ python scripts/build.py --content /tmp/content --attack /tmp/enterprise-attack.j
 - ATT&CK tactics are derived from the technique IDs on each rule, using the ATT&CK version shown on the page.
 - ATT&CK data components come from Splunk's own data source definitions.
 - Counts show where published detection logic exists. They are not proof of coverage.
+- Each row carries a verification record: whether its guidance was checked against vendor documentation, on what date, what was confirmed, what was not, and the source links. Rows without a record are written from general knowledge.
 - Guidance text in `config/sources.yml` (settings, verification steps, effort, cost, investigator notes) is hand-written. Confirm it against current vendor documentation before changing production systems.
 - Source names that no row matches are listed under `unmapped_sources` in `data.json`.
 

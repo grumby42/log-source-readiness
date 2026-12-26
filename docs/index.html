@@ -40,6 +40,8 @@ th{color:var(--mute);font-weight:600;font-size:.76rem;text-transform:uppercase;l
 .name{font-weight:600}
 .env{font-size:.82rem;color:var(--mute)}
 .tag{color:var(--ok);font-weight:600}
+.vk{font-weight:600}.vchecked{color:var(--ok)}.vpartly{color:var(--p2)}.vnot{color:var(--mute)}
+.body ul{margin:4px 0 0;padding-left:18px}
 .num{text-align:right;white-space:nowrap;font-size:.8rem;color:var(--mute)}
 .num b{font-size:1.05rem;color:var(--ink)}
 .body{display:none;padding:0 13px 13px;border-top:1px solid var(--line)}
@@ -72,7 +74,7 @@ a{color:var(--acc)}
 <div id="pkout"></div></div>
 <div class="filters">
   <input id="q" type="search" placeholder="Search log sources, or a CVE such as CVE-2026-131524" aria-label="Search log sources or CVE">
-  <select id="fv" aria-label="View"><option value="">All sources</option><option value="starter">Starter set</option><option value="1">1 Do first</option><option value="2">2 Next</option><option value="3">3 If applicable</option></select>
+  <select id="fv" aria-label="View"><option value="">All sources</option><option value="starter">Starter set</option><option value="verified">Checked against vendor documentation</option><option value="1">1 Do first</option><option value="2">2 Next</option><option value="3">3 If applicable</option></select>
   <select id="fe" aria-label="Environment"><option value="">All environments</option></select>
   <select id="ft" aria-label="ATT&amp;CK tactic"><option value="">All ATT&amp;CK tactics</option></select>
   <select id="so" aria-label="Sort"><option value="">Recommended order</option><option value="rules">Most rules</option><option value="kev">Most known-exploited CVEs</option><option value="effort">Lowest effort</option></select>
@@ -80,7 +82,7 @@ a{color:var(--acc)}
 <div id="list"></div>
 <footer>
 <p><b>How to read this.</b> Rule counts are the number of published rules that can run on that source. Many rules accept several sources, so rows overlap and must not be added together. Splunk rules are production status only. Alert-grade rules are designed to alert on their own; anomaly rules feed risk scoring; hunting rules are run by an analyst. Sigma counts are matched by log source and, for Windows Security and System logs, by event ID.</p>
-<p><b>Limits.</b> Counts show where published detection logic exists. They are not proof of coverage: every rule has to be tested and tuned in your environment. Setting names, effort and cost notes are hand-written guidance; confirm them against current vendor documentation before changing production systems. "Known-exploited" means the CVE is in the CISA Known Exploited Vulnerabilities catalog on the build date.</p>
+<p><b>Limits.</b> Counts show where published detection logic exists. They are not proof of coverage: every rule has to be tested and tuned in your environment. Setting names, effort and cost notes are hand-written guidance. Each row states whether it has been checked against vendor documentation, what was confirmed, what was not, and the sources; confirm anything unchecked before changing production systems. "Known-exploited" means the CVE is in the CISA Known Exploited Vulnerabilities catalog on the build date.</p>
 <p><b>What the links between rules and threats rest on.</b> A rule is tied to a CVE, a named threat or an incident type only where its author labelled it that way. A rule with no such label can still be relevant, and a label does not prove the rule will detect that threat in your environment. Framework references (CIS Controls v8.1, NIST CSF 2.0) use the publishers' identifiers; which row maps to which reference is this project's judgement.</p>
 <p>Status choices on this page are saved in this browser only. <a href="checklist.csv">Download the checklist as CSV</a>.</p>
 <p id="credit"></p>
@@ -101,7 +103,8 @@ function draw(){
   var L=$("list");L.textContent="";
   var rows=D.sources.filter(function(s){
     if(fv==="starter"&&!s.starter)return false;
-    if(fv&&fv!=="starter"&&String(s.priority)!==fv)return false;
+    if(fv==="verified"&&s.verification.status==="not")return false;
+    if(fv&&fv!=="starter"&&fv!=="verified"&&String(s.priority)!==fv)return false;
     if(fe&&s.environment!==fe)return false;
     if(ft&&!s.tactics.some(function(t){return t.id===ft}))return false;
     if(q&&(s.name+" "+s.environment+" "+s.why+" "+s.turn_on+" "+s.investigate+" "+s.cves.join(" ")).toLowerCase().indexOf(q)<0)return false;
@@ -114,10 +117,11 @@ function draw(){
     h.appendChild(el("span","pri p"+s.priority,PRI[s.priority]));
     var m=el("span");m.appendChild(el("div","name",s.name));
     var e=el("div","env",s.environment);if(s.starter){e.appendChild(document.createTextNode(" \u00b7 "));e.appendChild(el("span","tag","Starter set"))}
+    e.appendChild(document.createTextNode(" \u00b7 "));e.appendChild(el("span","v"+s.verification.status,{checked:"Checked",partly:"Partly checked",not:"Not yet checked"}[s.verification.status]));
     if(saved[s.id]&&saved[s.id]!==STAT[0])e.appendChild(document.createTextNode(" \u00b7 "+saved[s.id]));m.appendChild(e);h.appendChild(m);
     var c=el("span","num");c.appendChild(el("b",null,String(s.rules)));c.appendChild(document.createTextNode(" Splunk"));c.appendChild(el("br"));c.appendChild(el("b",null,String(s.sigma_rules)));c.appendChild(document.createTextNode(" Sigma"));h.appendChild(c);
     var b=el("div","body");
-    sec(b,"What to turn on",s.turn_on);sec(b,"How to verify",s.verify);sec(b,"Why it matters for detection",s.why);sec(b,"What an investigator gets",s.investigate);
+    sec(b,"What to turn on",s.turn_on);sec(b,"How to verify",s.verify);sec(b,"Why it matters for detection",s.why);sec(b,"What an investigator gets",s.investigate);sec(b,"Default retention and limits",s.retention);
     var g=el("div","grid");
     [["Effort to enable",s.effort],["Cost",s.cost],["Log volume",s.volume],["Splunk alert-grade",s.alert_grade],["Splunk anomaly",s.anomaly],["Splunk hunting",s.hunting],["Sigma high or critical",s.sigma_high],["CVE-linked rules",s.cve_rules],["ATT&CK techniques",s.techniques_all]].forEach(function(p){var d=el("div");d.appendChild(el("b",null,String(p[1])));d.appendChild(document.createTextNode(p[0]));g.appendChild(d)});
     b.appendChild(g);
@@ -127,6 +131,11 @@ function draw(){
     if(s.cis&&s.cis.length)chips(b,D.frameworks.cis,s.cis.map(function(x){return x.id+" "+x.title}));
     if(s.csf&&s.csf.length)chips(b,D.frameworks.csf,s.csf.map(function(x){return x.id+" ("+x.title+")"}));
     if(s.new_rules||s.sigma_new)sec(b,"New in the last "+D.recent.days+" days",s.new_rules+" Splunk and "+s.sigma_new+" Sigma rule(s)"+(s.new_cves.length?": "+s.new_cves.join(", "):""));
+    var VL={checked:"Checked against vendor documentation",partly:"Partly checked against vendor documentation",not:"Not yet checked against vendor documentation"},v=s.verification;
+    b.appendChild(el("h3",null,"Verification"));var vp=el("p");vp.appendChild(el("span","vk v"+v.status,VL[v.status]+(v.date?" on "+v.date:"")+". "));
+    if(v.confirmed)vp.appendChild(document.createTextNode("Confirmed: "+v.confirmed+" "));if(v.not_confirmed)vp.appendChild(document.createTextNode("Not confirmed: "+v.not_confirmed));
+    if(v.status==="not")vp.appendChild(document.createTextNode("The settings and commands in this row are written from general knowledge. Confirm them before changing production systems."));b.appendChild(vp);
+    if(v.sources.length){var ul=el("ul");v.sources.forEach(function(x){var li=el("li"),a=el("a",null,x.title);if(/^https:\/\//.test(x.url)){a.href=x.url;a.rel="noopener noreferrer";a.target="_blank"}li.appendChild(a);ul.appendChild(li)});b.appendChild(ul)}
     var st=el("label","status","Your status ");var sel=el("select");STAT.forEach(function(o){var op=el("option",null,o);op.value=o;sel.appendChild(op)});sel.value=saved[s.id]||STAT[0];
     sel.addEventListener("change",function(){saved[s.id]=sel.value;try{localStorage.setItem("lsrc-status",JSON.stringify(saved))}catch(e){}});
     st.appendChild(sel);b.appendChild(st);
@@ -143,7 +152,7 @@ fetch("data.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(
   mm.forEach(function(p){var s=el("span");s.appendChild(el("b",null,p[0]+": "));s.appendChild(document.createTextNode(p[1]));M.appendChild(s)});
   var rans=ex.filter(function(e){return e.ransomware==="Known"}).length;
   var S=$("stats");
-  [[d.totals.rules_production,"Splunk production rules"],[sig.rules,"Sigma rules"],[d.sources.length,"log sources ranked"],[d.totals.techniques_all||d.totals.techniques,"ATT&CK techniques mapped"],[ex.length,"known-exploited CVEs with rules"],[rans,"of those, used by ransomware"]].forEach(function(p){var x=el("div","stat");x.appendChild(el("div","n",String(p[0])));x.appendChild(el("div","l",p[1]));S.appendChild(x)});
+  [[d.totals.rules_production,"Splunk production rules"],[sig.rules,"Sigma rules"],[d.sources.length,"log sources ranked"],[d.totals.techniques_all||d.totals.techniques,"ATT&CK techniques mapped"],[ex.length,"known-exploited CVEs with rules"],[rans,"of those, used by ransomware"],[d.sources.filter(function(s){return s.verification.status!=="not"}).length+" of "+d.sources.length,"rows checked against vendor documentation"]].forEach(function(p){var x=el("div","stat");x.appendChild(el("div","n",String(p[0])));x.appendChild(el("div","l",p[1]));S.appendChild(x)});
   var exset={};ex.forEach(function(e){exset[e.cve]=e});
   var hot=d.recent.new_cves.filter(function(c){return exset[c]});
   if(hot.length){var B=el("div","banner");B.appendChild(el("b",null,"New detection for a vulnerability being exploited now: "));B.appendChild(document.createTextNode(hot.map(function(c){return c+" ("+exset[c].vendor+" "+exset[c].product+"), needs "+exset[c].sources.join("; ")}).join(". ")+"."));$("banner").appendChild(B)}
