@@ -108,7 +108,7 @@ def load_sentinel(path):
     """Microsoft Sentinel analytic rules: one entry per distinct rule id."""
     files = sorted(glob.glob(os.path.join(path, "Detections", "**", "*.yaml"), recursive=True)
                    + glob.glob(os.path.join(path, "Solutions", "*", "Analytic Rules", "**", "*.yaml"), recursive=True))
-    seen, rules = set(), []
+    seen, names, rules = set(), set(), []
     for f in files:
         try:
             with open(f, encoding="utf-8-sig") as fh:
@@ -117,6 +117,10 @@ def load_sentinel(path):
             continue
         if not isinstance(d, dict) or "query" not in d or "id" not in d or d["id"] in seen:
             continue
+        nm = " ".join(str(d.get("name") or "").split()).lower()
+        if nm and nm in names:
+            continue  # the same rule published under two ids
+        names.add(nm)
         seen.add(d["id"])
         q = str(d.get("query") or "")
         ids = {int(x) for x in re.findall(r"EventID\s*(?:==|=~)\s*\"?(\d{1,5})", q)}
@@ -126,6 +130,7 @@ def load_sentinel(path):
                       "severity": str(d.get("severity") or "").capitalize(),
                       "tables": {str(t) for cn in (d.get("requiredDataConnectors") or []) if isinstance(cn, dict) for t in (cn.get("dataTypes") or [])},
                       "event_ids": ids, "sysmon": "sysmon" in q.lower(),
+                      "cve_mention": bool(re.search(r"CVE-\d{4}-\d{4,7}", str(d.get("name")) + " " + str(d.get("description")))),
                       "techniques": {m.group(0).upper() for t in (d.get("relevantTechniques") or []) for m in [re.fullmatch(r"[Tt]\d{4}(?:\.\d{3})?", str(t).strip())] if m},
                       "vendors": set(re.findall(r"DeviceVendor\s*(?:==|=~)\s*\"([^\"]+)\"", q)), "i": len(rules)})
     return rules
@@ -498,17 +503,49 @@ def main():
         if bad:
             sys.exit(f"sentinel.yml names unknown row ids: {bad}")
         ev_tables = set(smap.get("tables_event") or [])
+        table_row, prefixes, vendor_row = {}, [], {}
+        for rid, mm in smap["rows"].items():
+            for t in mm.get("tables") or []:
+                table_row[t] = rid
+            prefixes += [(p, rid) for p in mm.get("table_prefixes") or []]
+            for v in mm.get("vendors") or []:
+                vendor_row[v] = rid
+        for r in sent_rules:
+            need, extra = set(), set()
+            for t in r["tables"]:
+                if t in ev_tables:
+                    continue
+                rid = table_row.get(t) or next((x for p, x in prefixes if t.startswith(p)), None)
+                if t == "CommonSecurityLog":
+                    hit = {vendor_row[v] for v in r["vendors"] if v in vendor_row}
+                    need |= hit
+                    if not hit:
+                        extra.add(t)
+                elif rid:
+                    need.add(rid)
+                else:
+                    extra.add(t)
+            if r["tables"] & ev_tables:
+                key = "sysmon_ids" if r["sysmon"] else "event_ids"
+                hit = {rid for rid, mm in smap["rows"].items() if r["event_ids"] & set(mm.get(key) or [])}
+                need |= hit
+                if not hit:
+                    extra.add("Windows events")
+            r["rows"], r["complete"] = need, bool(need) and not extra
         used = set()
         for row in rows:
-            mm = smap["rows"].get(row["id"])
-            hit = [r for r in sent_rules if mm and sentinel_match(r, mm, ev_tables)]
+            hit = [r for r in sent_rules if row["id"] in r["rows"]]
             used |= {r["i"] for r in hit}
             row["sentinel_rules"] = len(hit)
+            row["sentinel_alone"] = sum(1 for r in hit if r["complete"] and len(r["rows"]) == 1)
             row["sentinel_high"] = sum(1 for r in hit if r["severity"] == "High")
             rule_index[row["id"]]["m"] = sorted(r["i"] for r in hit)
         left = collections.Counter(t for r in sent_rules if r["i"] not in used for t in r["tables"])
-        data["sentinel"] = {"rules": len(sent_rules), "mapped": len(used), "note": smap.get("note", ""),
+        data["sentinel"] = {"rules": len(sent_rules), "mapped": len(used), "complete": sum(1 for r in sent_rules if r["complete"]),
+                            "cve_mentions": sum(1 for r in sent_rules if r["cve_mention"]), "note": smap.get("note", ""),
                             "unmatched_tables": [{"table": t, "rules": n} for t, n in left.most_common(12)]}
+        sent_tech_known = {t for r in sent_rules for t in r["techniques"] if t in tech and not tech[t]["retired"]}
+        data["totals"]["techniques_all"] = len(all_tech | sig_tech | sent_tech_known)
         data["libraries"].append({"name": "Microsoft Sentinel", "url": "https://github.com/Azure/Azure-Sentinel", "license": "MIT",
                                   "commit": a.sentinel_commit[:7], "commit_date": a.sentinel_date, "rules": len(sent_rules)})
     sent_tech = {t for r in sent_rules for t in r["techniques"]}
@@ -551,6 +588,12 @@ def main():
     ret = load_yaml(a.retention) if os.path.exists(a.retention) else {}
     data["retention"] = ret
     os.makedirs(a.out, exist_ok=True)
+    splunk_and = {}
+    for r in prod:
+        entries = [re.split(r"\s+AND\s+", str(e)) for e in (r.get("data_source") or [])]
+        if any(len(e) > 1 for e in entries):
+            splunk_and[str(r["_i"])] = [[[src["id"] for src in cfg if re.search(src["match"], part.strip())] for part in e] for e in entries]
+    data["totals"]["splunk_combined_source_rules"] = len(splunk_and)
     with open(os.path.join(a.out, "rules.json"), "w", encoding="utf-8") as fh:
         json.dump({"build_id": stamp,
                    "splunk_base": f"https://github.com/splunk/security_content/blob/{a.commit or 'develop'}/",
@@ -558,7 +601,9 @@ def main():
                    "splunk": [[r.get("name", ""), r["_path"], r.get("type", ""), ", ".join(r.get("cve") or [])] for r in prod],
                    "sigma": [[sr["title"], sr["path"], sr["level"]] for sr in sigma_rules],
                    "sentinel_base": f"https://github.com/Azure/Azure-Sentinel/blob/{a.sentinel_commit or 'master'}/",
-                   "sentinel": [[r["name"], r["path"], r["severity"]] for r in sent_rules],
+                   "sentinel": [[r["name"], r["path"], r["severity"], "" if r.get("complete") and len(r.get("rows") or ()) == 1 else "also needs another source"] for r in sent_rules],
+                   "sentinel_req": {str(r["i"]): sorted(r["rows"]) for r in sent_rules if r.get("complete")},
+                   "splunk_and": splunk_and,
                    "rows": rule_index, "packs": pack_index, "stories": story_index,
                    "cves": {c: {"s": sorted(v["s"]), "g": sorted(v["g"])} for c, v in sorted(cve_index.items())}},
                   fh, ensure_ascii=False, separators=(",", ":"))

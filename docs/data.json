@@ -1,6 +1,6 @@
 {
- "build_id": "LSRC-20261226-0734Z",
- "generated_utc": "2026-12-26 07:34 UTC",
+ "build_id": "LSRC-20261226-0752Z",
+ "generated_utc": "2026-12-26 07:52 UTC",
  "source": {
   "name": "Splunk Security Content",
   "url": "https://github.com/splunk/security_content",
@@ -31,7 +31,7 @@
    "license": "MIT",
    "commit": "930df48",
    "commit_date": "2026-12-24",
-   "rules": 2616
+   "rules": 2536
   }
  ],
  "packs": [
@@ -19410,11 +19410,12 @@
   "rules_all": 2267,
   "rules_production": 2162,
   "techniques": 374,
-  "techniques_all": 471,
+  "techniques_all": 511,
   "distinct_cves": 240,
   "retired_technique_ids": [],
   "unknown_technique_ids": [],
-  "malformed_cve_ids": []
+  "malformed_cve_ids": [],
+  "splunk_combined_source_rules": 34
  },
  "recent": {
   "days": 14,
@@ -19545,11 +19546,11 @@
    "rules": 1
   },
   {
-   "name": "Windows Event Log System 4726",
+   "name": "Windows Event Log System 4720",
    "rules": 1
   },
   {
-   "name": "Windows Event Log System 4720",
+   "name": "Windows Event Log System 4726",
    "rules": 1
   },
   {
@@ -19930,6 +19931,7 @@
     "splunk_rules": 483
    },
    "sentinel_rules": 30,
+   "sentinel_alone": 16,
    "sentinel_high": 12
   },
   {
@@ -20111,6 +20113,7 @@
     "splunk_rules": 0
    },
    "sentinel_rules": 0,
+   "sentinel_alone": 0,
    "sentinel_high": 0
   },
   {
@@ -20335,6 +20338,7 @@
     "splunk_rules": 0
    },
    "sentinel_rules": 10,
+   "sentinel_alone": 9,
    "sentinel_high": 0
   },
   {
@@ -20521,6 +20525,7 @@
     "splunk_rules": 0
    },
    "sentinel_rules": 24,
+   "sentinel_alone": 22,
    "sentinel_high": 18
   },
   {
@@ -20681,6 +20686,7 @@
     "splunk_rules": 0
    },
    "sentinel_rules": 1,
+   "sentinel_alone": 1,
    "sentinel_high": 1
   },
   {
@@ -20819,6 +20825,7 @@
     "splunk_rules": 0
    },
    "sentinel_rules": 2,
+   "sentinel_alone": 2,
    "sentinel_high": 0
   },
   {
@@ -21027,7 +21034,8 @@
     "splunk": [],
     "splunk_rules": 0
    },
-   "sentinel_rules": 42,
+   "sentinel_rules": 40,
+   "sentinel_alone": 21,
    "sentinel_high": 5
   },
   {
@@ -21240,7 +21248,8 @@
     ],
     "splunk_rules": 1
    },
-   "sentinel_rules": 177,
+   "sentinel_rules": 174,
+   "sentinel_alone": 116,
    "sentinel_high": 44
   },
   {
@@ -21537,7 +21546,8 @@
     ],
     "splunk_rules": 4
    },
-   "sentinel_rules": 75,
+   "sentinel_rules": 74,
+   "sentinel_alone": 61,
    "sentinel_high": 15
   },
   {
@@ -21668,6 +21678,7 @@
     "splunk_rules": 0
    },
    "sentinel_rules": 0,
+   "sentinel_alone": 0,
    "sentinel_high": 0
   },
   {
@@ -21844,6 +21855,7 @@
     "splunk_rules": 1
    },
    "sentinel_rules": 13,
+   "sentinel_alone": 9,
    "sentinel_high": 2
   },
   {
@@ -22192,6 +22204,7 @@
     "splunk_rules": 538
    },
    "sentinel_rules": 11,
+   "sentinel_alone": 5,
    "sentinel_high": 3
   },
   {
@@ -22398,6 +22411,7 @@
     "splunk_rules": 175
    },
    "sentinel_rules": 4,
+   "sentinel_alone": 4,
    "sentinel_high": 1
   },
   {
@@ -22646,6 +22660,7 @@
     "splunk_rules": 71
    },
    "sentinel_rules": 1,
+   "sentinel_alone": 1,
    "sentinel_high": 1
   },
   {
@@ -22822,6 +22837,7 @@
     "splunk_rules": 0
    },
    "sentinel_rules": 2,
+   "sentinel_alone": 2,
    "sentinel_high": 0
   },
   {
@@ -22945,6 +22961,7 @@
     "splunk_rules": 0
    },
    "sentinel_rules": 1,
+   "sentinel_alone": 0,
    "sentinel_high": 0
   },
   {
@@ -23240,6 +23257,7 @@
     "splunk_rules": 132
    },
    "sentinel_rules": 0,
+   "sentinel_alone": 0,
    "sentinel_high": 0
   },
   {
@@ -23456,6 +23474,7 @@
     "splunk_rules": 0
    },
    "sentinel_rules": 0,
+   "sentinel_alone": 0,
    "sentinel_high": 0
   },
   {
@@ -23661,6 +23680,7 @@
     "splunk_rules": 31
    },
    "sentinel_rules": 0,
+   "sentinel_alone": 0,
    "sentinel_high": 0
   },
   {
@@ -24004,7 +24024,8 @@
     ],
     "splunk_rules": 18
    },
-   "sentinel_rules": 25,
+   "sentinel_rules": 24,
+   "sentinel_alone": 17,
    "sentinel_high": 8
   },
   {
@@ -24193,6 +24214,7 @@
     "splunk_rules": 5
    },
    "sentinel_rules": 9,
+   "sentinel_alone": 9,
    "sentinel_high": 2
   },
   {
@@ -24305,7 +24327,8 @@
     "splunk": [],
     "splunk_rules": 0
    },
-   "sentinel_rules": 12,
+   "sentinel_rules": 11,
+   "sentinel_alone": 10,
    "sentinel_high": 3
   },
   {
@@ -24521,6 +24544,7 @@
     "splunk_rules": 1
    },
    "sentinel_rules": 0,
+   "sentinel_alone": 0,
    "sentinel_high": 0
   },
   {
@@ -24672,7 +24696,8 @@
     "splunk": [],
     "splunk_rules": 0
    },
-   "sentinel_rules": 27,
+   "sentinel_rules": 25,
+   "sentinel_alone": 16,
    "sentinel_high": 4
   },
   {
@@ -24915,6 +24940,7 @@
     "splunk_rules": 473
    },
    "sentinel_rules": 0,
+   "sentinel_alone": 0,
    "sentinel_high": 0
   },
   {
@@ -25139,6 +25165,7 @@
     "splunk_rules": 419
    },
    "sentinel_rules": 0,
+   "sentinel_alone": 0,
    "sentinel_high": 0
   },
   {
@@ -25372,6 +25399,7 @@
     "splunk_rules": 14
    },
    "sentinel_rules": 3,
+   "sentinel_alone": 0,
    "sentinel_high": 2
   },
   {
@@ -25569,6 +25597,7 @@
     "splunk_rules": 1
    },
    "sentinel_rules": 1,
+   "sentinel_alone": 0,
    "sentinel_high": 0
   },
   {
@@ -25730,6 +25759,7 @@
     "splunk_rules": 0
    },
    "sentinel_rules": 4,
+   "sentinel_alone": 3,
    "sentinel_high": 2
   },
   {
@@ -25909,6 +25939,7 @@
     "splunk_rules": 0
    },
    "sentinel_rules": 2,
+   "sentinel_alone": 0,
    "sentinel_high": 1
   },
   {
@@ -26090,6 +26121,7 @@
     "splunk_rules": 0
    },
    "sentinel_rules": 1,
+   "sentinel_alone": 0,
    "sentinel_high": 0
   },
   {
@@ -26184,7 +26216,8 @@
     "splunk": [],
     "splunk_rules": 0
    },
-   "sentinel_rules": 2,
+   "sentinel_rules": 1,
+   "sentinel_alone": 0,
    "sentinel_high": 0
   },
   {
@@ -26361,6 +26394,7 @@
     "splunk_rules": 0
    },
    "sentinel_rules": 0,
+   "sentinel_alone": 0,
    "sentinel_high": 0
   },
   {
@@ -26509,6 +26543,7 @@
     "splunk_rules": 17
    },
    "sentinel_rules": 0,
+   "sentinel_alone": 0,
    "sentinel_high": 0
   },
   {
@@ -26648,6 +26683,7 @@
     "splunk_rules": 0
    },
    "sentinel_rules": 0,
+   "sentinel_alone": 0,
    "sentinel_high": 0
   },
   {
@@ -26753,6 +26789,7 @@
     "splunk_rules": 0
    },
    "sentinel_rules": 0,
+   "sentinel_alone": 0,
    "sentinel_high": 0
   },
   {
@@ -26911,6 +26948,7 @@
     "splunk_rules": 0
    },
    "sentinel_rules": 0,
+   "sentinel_alone": 0,
    "sentinel_high": 0
   },
   {
@@ -27089,6 +27127,7 @@
     "splunk_rules": 0
    },
    "sentinel_rules": 20,
+   "sentinel_alone": 17,
    "sentinel_high": 9
   },
   {
@@ -27252,7 +27291,8 @@
     ],
     "splunk_rules": 10
    },
-   "sentinel_rules": 8,
+   "sentinel_rules": 6,
+   "sentinel_alone": 0,
    "sentinel_high": 0
   },
   {
@@ -27437,7 +27477,8 @@
     ],
     "splunk_rules": 4
    },
-   "sentinel_rules": 30,
+   "sentinel_rules": 27,
+   "sentinel_alone": 10,
    "sentinel_high": 2
   },
   {
@@ -27595,6 +27636,7 @@
     "splunk_rules": 5
    },
    "sentinel_rules": 0,
+   "sentinel_alone": 0,
    "sentinel_high": 0
   },
   {
@@ -27720,6 +27762,7 @@
     "splunk_rules": 0
    },
    "sentinel_rules": 4,
+   "sentinel_alone": 4,
    "sentinel_high": 3
   },
   {
@@ -27871,7 +27914,8 @@
     "splunk": [],
     "splunk_rules": 0
    },
-   "sentinel_rules": 24,
+   "sentinel_rules": 22,
+   "sentinel_alone": 10,
    "sentinel_high": 1
   },
   {
@@ -27969,6 +28013,7 @@
     "splunk_rules": 0
    },
    "sentinel_rules": 0,
+   "sentinel_alone": 0,
    "sentinel_high": 0
   },
   {
@@ -28062,6 +28107,7 @@
     "splunk_rules": 0
    },
    "sentinel_rules": 0,
+   "sentinel_alone": 0,
    "sentinel_high": 0
   },
   {
@@ -28129,7 +28175,8 @@
     "splunk": [],
     "splunk_rules": 0
    },
-   "sentinel_rules": 123,
+   "sentinel_rules": 118,
+   "sentinel_alone": 58,
    "sentinel_high": 46
   },
   {
@@ -28197,7 +28244,8 @@
     "splunk": [],
     "splunk_rules": 0
    },
-   "sentinel_rules": 33,
+   "sentinel_rules": 29,
+   "sentinel_alone": 5,
    "sentinel_high": 6
   },
   {
@@ -28271,21 +28319,24 @@
     "splunk_rules": 0
    },
    "sentinel_rules": 0,
+   "sentinel_alone": 0,
    "sentinel_high": 0
   }
  ],
  "sentinel": {
-  "rules": 2616,
-  "mapped": 633,
+  "rules": 2536,
+  "mapped": 609,
+  "complete": 459,
+  "cve_mentions": 19,
   "note": "A Sentinel rule is matched to a row by the table its author declared under requiredDataConnectors. For Windows event tables it is also matched by the event IDs written in the query, and for CommonSecurityLog by the vendor named in the query. Rules whose table could not be tied to one row are left unmatched.",
   "unmatched_tables": [
    {
     "table": "Syslog",
-    "rules": 172
+    "rules": 170
    },
    {
     "table": "CommonSecurityLog",
-    "rules": 145
+    "rules": 142
    },
    {
     "table": "BHEAttackPathsData_CL",
@@ -28304,16 +28355,12 @@
     "rules": 44
    },
    {
-    "table": "ThreatIntelligenceIndicator",
-    "rules": 43
-   },
-   {
     "table": "CyfirmaIndicators_CL",
     "rules": 36
    },
    {
     "table": "AzureDiagnostics",
-    "rules": 35
+    "rules": 33
    },
    {
     "table": "Guardian",
@@ -28324,8 +28371,12 @@
     "rules": 26
    },
    {
+    "table": "CybereinforceCTE_CL",
+    "rules": 23
+   },
+   {
     "table": "SecurityAlert",
-    "rules": 25
+    "rules": 22
    }
   ]
  },
