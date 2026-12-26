@@ -1,6 +1,6 @@
 {
- "build_id": "LSRC-20261226-0600Z",
- "generated_utc": "2026-12-26 06:00 UTC",
+ "build_id": "LSRC-20261226-0611Z",
+ "generated_utc": "2026-12-26 06:11 UTC",
  "source": {
   "name": "Splunk Security Content",
   "url": "https://github.com/splunk/security_content",
@@ -23078,7 +23078,7 @@
    "priority": 2,
    "name": "Cisco Duo administrator and activity logs",
    "environment": "Identity",
-   "turn_on": "Enable the Duo Admin API and collect administrator and activity logs.",
+   "turn_on": "Create an Admin API application in Duo with the Grant read log permission, and collect authentication and administrator logs through it.",
    "verify": "Change and revert a test policy and confirm the administrator event arrives.",
    "why": "Alert-grade rules covering the weakening of MFA policy.",
    "volume": "Low",
@@ -23086,13 +23086,22 @@
    "cost": "Included",
    "investigate": "MFA approvals and denials per user and device, and any administrator change to MFA policy.",
    "starter": false,
-   "retention": "",
+   "retention": "Duo's reports and API reach back up to 180 days. Collect the logs to keep more.",
    "verification": {
-    "status": "not",
-    "date": "",
-    "confirmed": "",
+    "status": "checked",
+    "date": "2026-12-26",
+    "confirmed": "The Admin API exposes authentication, administrator and telephony logs to an application granted the read log permission, and logs can be reviewed up to 180 days back.",
     "not_confirmed": "",
-    "sources": []
+    "sources": [
+     {
+      "title": "Duo: Logs and reports",
+      "url": "https://duo.com/docs/administration-reporting"
+     },
+     {
+      "title": "Duo: Admin API",
+      "url": "https://www.duo.com/docs/adminapi"
+     }
+    ]
    },
    "cis": [
     {
@@ -23447,7 +23456,7 @@
    "priority": 3,
    "name": "CrowdStrike Falcon raw telemetry (ProcessRollup2)",
    "environment": "Endpoints with CrowdStrike",
-   "turn_on": "Licence and enable Falcon Data Replicator, and forward ProcessRollup2 events.",
+   "turn_on": "Subscribe to Falcon Data Replicator, a paid add-on, and collect its feed from the CrowdStrike-hosted S3 bucket and SQS queue, including ProcessRollup2 events.",
    "verify": "Confirm ProcessRollup2 events arrive with the command line populated.",
    "why": "Runs nearly the same rules as 4688 or Sysmon ID 1. The standard alert feed alone does not.",
    "volume": "High",
@@ -23455,13 +23464,26 @@
    "cost": "Paid add-on",
    "investigate": "Full process telemetry from every sensor, beyond the alerts the console shows.",
    "starter": false,
-   "retention": "",
+   "retention": "Retention in the hosted bucket was not checked. Pull the data into your own storage.",
    "verification": {
-    "status": "not",
-    "date": "",
-    "confirmed": "",
-    "not_confirmed": "",
-    "sources": []
+    "status": "partly",
+    "date": "2026-12-26",
+    "confirmed": "Falcon Data Replicator is a separately subscribed add-on that delivers raw endpoint telemetry to a CrowdStrike-hosted S3 bucket read through an SQS queue, and ProcessRollup2 is one of its event types.",
+    "not_confirmed": "CrowdStrike's own Falcon Data Replicator guide sits inside the Falcon console and was not read; details come from CrowdStrike's public add-on guide and third-party documentation.",
+    "sources": [
+     {
+      "title": "CrowdStrike: Falcon Data Replicator SQS add-on guide",
+      "url": "https://www.crowdstrike.com/resources/guides/crowdstrike-falcon-data-replicator-fdr-sqs-add-on-for-splunk"
+     },
+     {
+      "title": "Splunk: Add-on for CrowdStrike FDR",
+      "url": "https://docs.splunk.com/Documentation/AddOns/latest/CrowdstrikeFDR"
+     },
+     {
+      "title": "Datadog: CrowdStrike FDR integration (secondary source)",
+      "url": "https://docs.datadoghq.com/integrations/crowdstrike-fdr/"
+     }
+    ]
    },
    "cis": [
     {
@@ -23631,7 +23653,7 @@
    "priority": 3,
    "name": "Cisco Secure Client endpoint and network visibility",
    "environment": "Endpoints with Cisco Secure Client",
-   "turn_on": "Enable the Network Visibility Module and forward process, file, registry and flow records.",
+   "turn_on": "Deploy the Network Visibility Module with Cisco Secure Client and an NVM profile that names your collector. Check the Trusted Network Detection settings: by default the module sends flow data only on a trusted network, and no data is collected until that is configured.",
    "verify": "Confirm process activity records arrive with the command line populated.",
    "why": "Another alternative source for the process creation rules. Cisco owns Splunk, so Splunk's coverage here is deep.",
    "volume": "High",
@@ -23639,13 +23661,22 @@
    "cost": "Licence dependent",
    "investigate": "Process and network flow records from endpoints, including when they are off the corporate network.",
    "starter": false,
-   "retention": "",
+   "retention": "Set by the collector and SIEM. On-endpoint caching behaviour was not checked.",
    "verification": {
-    "status": "not",
-    "date": "",
-    "confirmed": "",
-    "not_confirmed": "",
-    "sources": []
+    "status": "partly",
+    "date": "2026-12-26",
+    "confirmed": "The Network Visibility Module is part of Cisco Secure Client (formerly AnyConnect), needs an NVM profile naming a collector, exports flow records with process and user context, and by default sends data only when the endpoint is on a trusted network.",
+    "not_confirmed": "That it also supplies file and registry activity records as Splunk's source names suggest.",
+    "sources": [
+     {
+      "title": "Cisco: Install and configure the Network Visibility Module",
+      "url": "https://www.cisco.com/c/en/us/support/docs/security/anyconnect-secure-mobility-client/200600-Install-and-Configure-Cisco-Network-Visi.html"
+     },
+     {
+      "title": "Cisco: Troubleshoot NVM telemetry ingest",
+      "url": "https://www.cisco.com/c/en/us/support/docs/security/secure-network-analytics/217925-troubleshoot-anyconnect-network-visibili.html"
+     }
+    ]
    },
    "cis": [
     {
@@ -25481,7 +25512,7 @@
    "priority": 3,
    "name": "Cisco IOS device logs",
    "environment": "Network devices",
-   "turn_on": "Send syslog from routers and switches, with configuration change logging enabled.",
+   "turn_on": "Point the device at a syslog server with logging host, then enable the configuration change logger: archive, log config, logging enable, notify syslog, and hidekeys so passwords are not written to the log.",
    "verify": "Make and revert a harmless configuration change and confirm the event arrives.",
    "why": "Network device compromise and configuration tampering.",
    "volume": "Low",
@@ -25489,13 +25520,22 @@
    "cost": "Built in",
    "investigate": "Logins to network devices and the configuration commands entered.",
    "starter": false,
-   "retention": "",
+   "retention": "The on-device configuration log is a small circular buffer, so it is only useful once sent to syslog. Buffer size defaults were not checked.",
    "verification": {
-    "status": "not",
-    "date": "",
-    "confirmed": "",
+    "status": "checked",
+    "date": "2026-12-26",
+    "confirmed": "The archive, log config, logging enable, notify syslog and hidekeys commands, and logging host for the syslog destination.",
     "not_confirmed": "",
-    "sources": []
+    "sources": [
+     {
+      "title": "Cisco: IOS command reference (log config)",
+      "url": "https://www.cisco.com/en/US/docs/ios/fundamentals/command/reference/cf_l1.html"
+     },
+     {
+      "title": "Cisco: Configuring system message logging",
+      "url": "https://www.cisco.com/en/US/docs/switches/metro/me3600x_3800x/trash/swlog.html"
+     }
+    ]
    },
    "cis": [
     {
@@ -25612,7 +25652,7 @@
    "priority": 3,
    "name": "AI and LLM platform logs (Bedrock, Ollama, MCP servers, Microsoft 365 Copilot)",
    "environment": "AI services",
-   "turn_on": "Enable model invocation logging on the platform in use and forward it.",
+   "turn_on": "Amazon Bedrock: turn on model invocation logging in each Region where Bedrock is used (it is off by default) with an S3 or CloudWatch Logs destination, and forward it. Other platforms have their own setting.",
    "verify": "Send a test prompt and confirm the invocation record arrives.",
    "why": "A new area: nearly all rules are anomaly or hunting grade.",
    "volume": "Medium",
@@ -25620,13 +25660,18 @@
    "cost": "Built in on most platforms; storage is charged",
    "investigate": "Prompts and responses sent to models, which tools were called, and by which identity.",
    "starter": false,
-   "retention": "",
+   "retention": "Bedrock invocation logs are kept in the destination you choose until you remove them; retention there is yours to set. Other platforms were not checked.",
    "verification": {
-    "status": "not",
-    "date": "",
-    "confirmed": "",
-    "not_confirmed": "",
-    "sources": []
+    "status": "partly",
+    "date": "2026-12-26",
+    "confirmed": "Amazon Bedrock model invocation logging is disabled by default, is enabled per Region, and delivers to S3 or CloudWatch Logs in the same account and Region.",
+    "not_confirmed": "Ollama, MCP servers and Microsoft 365 Copilot were not checked.",
+    "sources": [
+     {
+      "title": "AWS: Monitor model invocation (Amazon Bedrock)",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
+     }
+    ]
    },
    "cis": [
     {
@@ -25720,7 +25765,7 @@
    "priority": 3,
    "name": "Web proxy or secure web gateway logs",
    "environment": "Network",
-   "turn_on": "Forward access logs from the web proxy or secure web gateway, with full URL, user agent, user, category and action.",
+   "turn_on": "Forward access logs from the web proxy or secure web gateway, with full URL, user agent, user and action. On Squid the default format leaves out the user agent, so switch access_log to the built-in combined format or a custom logformat.",
    "verify": "Browse to a unique test URL from a managed device and find the request in the collected logs.",
    "why": "Covers malware downloads and command-and-control traffic leaving the network. Most of the published rules for it are in Sigma.",
    "volume": "High",
@@ -25728,13 +25773,26 @@
    "cost": "Included with the proxy; SIEM volume cost can be high",
    "investigate": "Which user and device requested which URL, when, and whether it was allowed. Shows the download that started an infection and any later beaconing.",
    "starter": false,
-   "retention": "",
+   "retention": "Kept in local files until rotated; rotation was not checked. Cloud-delivered gateways set their own retention, which was not checked.",
    "verification": {
-    "status": "not",
-    "date": "",
-    "confirmed": "",
-    "not_confirmed": "",
-    "sources": []
+    "status": "partly",
+    "date": "2026-12-26",
+    "confirmed": "For Squid: the access_log directive and its default file, the built-in squid, common and combined formats, and that the default squid format records time, client, status, size, method and URL but not the user agent.",
+    "not_confirmed": "Commercial proxies and secure web gateways were not checked.",
+    "sources": [
+     {
+      "title": "Squid: access_log directive",
+      "url": "https://www.squid-cache.org/Doc/config/access_log/"
+     },
+     {
+      "title": "Squid: logformat directive",
+      "url": "https://www.squid-cache.org/Doc/config/logformat"
+     },
+     {
+      "title": "Squid: Log formats",
+      "url": "https://wiki.squid-cache.org/Features/LogFormat"
+     }
+    ]
    },
    "cis": [
     {
@@ -25814,7 +25872,7 @@
    "priority": 3,
    "name": "macOS process execution",
    "environment": "macOS endpoints",
-   "turn_on": "macOS has no built-in log equivalent to Windows event 4688. Collect process execution through an agent built on Apple's Endpoint Security framework: an EDR product, or osquery with its Endpoint Security process events enabled.",
+   "turn_on": "macOS has no built-in log equivalent to Windows event 4688 that forwards by itself. Use an agent built on Apple's Endpoint Security framework: an EDR product, or osquery 5 or later with its es_process_events table enabled (run with events and Endpoint Security enabled). Apple's own eslogger tool (macOS 13 and later, for example sudo eslogger exec) emits the same events as JSON, but something still has to collect and forward its output.",
    "verify": "Run a uniquely named command on a test Mac and find it, with its arguments, in the collected events.",
    "why": "The process creation rules for Macs. Sigma's macOS rules depend on these events; Splunk's macOS rules use osquery results instead.",
    "volume": "Medium",
@@ -25822,13 +25880,22 @@
    "cost": "Needs an agent: an EDR licence or free osquery",
    "investigate": "What ran on a Mac, with what arguments, under which user and parent process.",
    "starter": false,
-   "retention": "",
+   "retention": "Nothing is kept unless an agent or tool is collecting. Retention is then set by that agent and the SIEM.",
    "verification": {
-    "status": "not",
-    "date": "",
-    "confirmed": "",
+    "status": "checked",
+    "date": "2026-12-26",
+    "confirmed": "Apple ships eslogger from macOS 13 Ventura, which emits Endpoint Security events such as exec as JSON to standard output or the unified log, and osquery 5 added an Endpoint Security based process events table that has to be switched on with flags.",
     "not_confirmed": "",
-    "sources": []
+    "sources": [
+     {
+      "title": "Apple: What's new in Endpoint Security (WWDC22)",
+      "url": "https://developer.apple.com/videos/play/wwdc2022/110345"
+     },
+     {
+      "title": "Trail of Bits: osquery 5 with EndpointSecurity on macOS",
+      "url": "https://blog.trailofbits.com/2021/11/10/announcing-osquery-5-now-with-endpointsecurity-on-macos/"
+     }
+    ]
    },
    "cis": [
     {
