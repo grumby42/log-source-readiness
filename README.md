@@ -2,7 +2,17 @@
 
 A client-facing checklist of which logs to collect first, what each one unlocks, and how to confirm it is working.
 
-The page ranks log sources by how much published detection logic depends on them, and maps each source to MITRE ATT&CK tactics, techniques and data components.
+It is written for small security teams and for incident responders and investigators.
+
+For each log source the page shows:
+
+- what to turn on, how to verify it, the effort and the cost
+- what an investigator gets from it
+- how many published detection rules depend on it, from Splunk Security Content and Sigma
+- which known-exploited vulnerabilities (CISA KEV) have rules that need it
+- the MITRE ATT&CK tactics, techniques and data components it covers
+
+A starter set marks the sources that need no new agents or sensors. Searching a CVE ID filters the checklist to the sources that matter for that vulnerability.
 
 ## What is here
 
@@ -17,7 +27,7 @@ The page ranks log sources by how much published detection logic depends on them
 
 ## How it updates
 
-A GitHub Actions job runs every Monday. It fetches the current Splunk Security Content repository and the current MITRE ATT&CK dataset, recounts everything, and commits the result.
+A GitHub Actions job runs every Monday. It fetches the current Splunk Security Content and Sigma repositories, the CISA Known Exploited Vulnerabilities catalog and the MITRE ATT&CK dataset, recounts everything, and commits the result.
 
 - **Run it now:** Actions > Update readiness data > Run workflow.
 - **Daily updates during an active event:** set the repository variable `DAILY_UPDATES` to `true` (Settings > Secrets and variables > Actions > Variables). Set it back to `false` afterwards.
@@ -30,17 +40,22 @@ Every build is stamped with a build ID and a UTC timestamp, shown at the top of 
 pip install pyyaml
 git clone --depth 1 https://github.com/splunk/security_content.git /tmp/content
 curl -fsSL -o /tmp/enterprise-attack.json https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json
-python scripts/build.py --content /tmp/content --attack /tmp/enterprise-attack.json --out docs
+git clone --depth 1 https://github.com/SigmaHQ/sigma.git /tmp/sigma
+curl -fsSL -o /tmp/kev.json https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json
+python scripts/build.py --content /tmp/content --attack /tmp/enterprise-attack.json --sigma /tmp/sigma --kev /tmp/kev.json --out docs
 ```
 
 ## Method and limits
 
-- Only rules with status `production` are counted.
+- Splunk: only rules with status `production` are counted.
+- Sigma: rules in `rules`, `rules-emerging-threats` and `rules-threat-hunting` are counted, matched to rows by log source and, for the Windows Security and System logs, by event ID. Sigma log sources that no row matches are listed under `sigma.unmapped` in `data.json`.
+- Known-exploited means the CVE named on a rule is in the CISA KEV catalog on the build date.
+- The build stops without publishing if a source returns implausibly little data, and warns in the Actions log about malformed CVE IDs or retired ATT&CK technique IDs upstream.
 - "Rules unlocked" is the number of rules that can run on a source. Many rules accept several sources, so rows overlap and must not be added together.
 - ATT&CK tactics are derived from the technique IDs on each rule, using the ATT&CK version shown on the page.
 - ATT&CK data components come from Splunk's own data source definitions.
 - Counts show where published detection logic exists. They are not proof of coverage.
-- Guidance text in `config/sources.yml` is hand-written. Confirm setting names against current vendor documentation before changing production systems.
+- Guidance text in `config/sources.yml` (settings, verification steps, effort, cost, investigator notes) is hand-written. Confirm it against current vendor documentation before changing production systems.
 - Source names that no row matches are listed under `unmapped_sources` in `data.json`.
 
 ## Licence
@@ -49,4 +64,4 @@ Code and guidance text in this repository are released under the MIT licence. Th
 
 ## Credits
 
-Rule metadata comes from [Splunk Security Content](https://github.com/splunk/security_content) (Apache-2.0). No rule text is reproduced. MITRE ATT&CK data comes from [attack-stix-data](https://github.com/mitre-attack/attack-stix-data). ATT&CK is a registered trademark of The MITRE Corporation.
+Rule metadata comes from [Splunk Security Content](https://github.com/splunk/security_content) (Apache-2.0) and [Sigma](https://github.com/SigmaHQ/sigma) (Detection Rule License 1.1). No rule text is reproduced. Exploitation status comes from the [CISA KEV catalog](https://github.com/cisagov/kev-data). MITRE ATT&CK data comes from [attack-stix-data](https://github.com/mitre-attack/attack-stix-data). ATT&CK is a registered trademark of The MITRE Corporation.

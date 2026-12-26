@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Build the log source readiness data from Splunk Security Content and MITRE ATT&CK.
+"""Build the log source readiness data from Splunk Security Content, Sigma, CISA KEV and MITRE ATT&CK.
 
 Usage: build.py --content <security_content checkout> --attack <enterprise-attack.json>
+                [--sigma <sigma checkout>] [--kev <known_exploited_vulnerabilities.json>]
                 --config config/sources.yml --out docs [--commit SHA --commit-date DATE]
 Reads rule metadata only (no rule text is copied into the output).
 """
@@ -46,12 +47,69 @@ def load_attack(path):
     return version, tactics, tech
 
 
+SIGMA_DIRS = ("rules", "rules-emerging-threats", "rules-threat-hunting")
+
+
+def event_ids(node, out):
+    """Collect EventID values anywhere inside a Sigma detection block."""
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if str(k).split("|")[0] == "EventID":
+                for x in (v if isinstance(v, list) else [v]):
+                    try:
+                        out.add(int(x))
+                    except (TypeError, ValueError):
+                        pass
+            else:
+                event_ids(v, out)
+    elif isinstance(node, list):
+        for x in node:
+            event_ids(x, out)
+
+
+def load_sigma(path):
+    rules = []
+    for d in SIGMA_DIRS:
+        for f in sorted(glob.glob(os.path.join(path, d, "**", "*.yml"), recursive=True)):
+            try:
+                r = load_yaml(f)
+            except Exception as exc:
+                print(f"skip {f}: {exc}", file=sys.stderr)
+                continue
+            if not isinstance(r, dict) or "detection" not in r:
+                continue
+            ls = r.get("logsource") or {}
+            ids = set()
+            event_ids(r.get("detection"), ids)
+            techs = set()
+            for t in r.get("tags") or []:
+                m = re.fullmatch(r"attack\.(t\d{4}(?:\.\d{3})?)", str(t).lower())
+                if m:
+                    techs.add(m.group(1).upper())
+            rules.append({"product": ls.get("product"), "category": ls.get("category"), "service": ls.get("service"),
+                          "level": str(r.get("level") or "").lower(), "event_ids": ids, "techniques": techs,
+                          "date": str(r.get("date") or "")})
+    return rules
+
+
+def sigma_match(rule, matchers):
+    for m in matchers or []:
+        if all(rule.get(k) == m[k] for k in ("product", "category", "service") if k in m):
+            if "event_ids" not in m or rule["event_ids"] & set(m["event_ids"]):
+                return True
+    return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--content", required=True)
     ap.add_argument("--attack", required=True)
     ap.add_argument("--config", default="config/sources.yml")
     ap.add_argument("--out", default="docs")
+    ap.add_argument("--sigma", default="")
+    ap.add_argument("--sigma-commit", default="")
+    ap.add_argument("--sigma-date", default="")
+    ap.add_argument("--kev", default="")
     ap.add_argument("--commit", default="")
     ap.add_argument("--commit-date", default="")
     ap.add_argument("--recent-days", type=int, default=14)
@@ -85,6 +143,25 @@ def main():
         if isinstance(d, dict) and d.get("name"):
             components[d["name"]] = d.get("mitre_components") or []
 
+    sigma_rules = load_sigma(a.sigma) if a.sigma else []
+    if a.sigma and len(sigma_rules) < 500:
+        sys.exit(f"Only {len(sigma_rules)} Sigma rules found; refusing to publish. Check the checkout.")
+    sigma_retired = set()
+    for sr in sigma_rules:  # keep only technique IDs that are current in this ATT&CK version
+        bad = {t for t in sr["techniques"] if t not in tech or tech[t]["retired"]}
+        sigma_retired |= bad
+        sr["techniques"] -= bad
+    sigma_used = [False] * len(sigma_rules)
+    kev, kev_meta = {}, {}
+    if a.kev:
+        with open(a.kev, encoding="utf-8") as fh:
+            kd = json.load(fh)
+        kev = {v["cveID"]: v for v in kd.get("vulnerabilities", [])}
+        kev_meta = {"version": kd.get("catalogVersion"), "count": len(kev)}
+        if len(kev) < 500:
+            sys.exit(f"Only {len(kev)} KEV entries found; refusing to publish.")
+    exploited = {}
+
     cutoff = (now - datetime.timedelta(days=a.recent_days)).date().isoformat()
     unknown_ids = set()
     matched_names = set()
@@ -117,11 +194,34 @@ def main():
         cves = sorted({c for r in rules for c in (r.get("cve") or [])})
         recent = [r for r in rules if str(r.get("creation_date") or "") >= cutoff]
         recent_cve = sorted({c for r in recent for c in (r.get("cve") or [])})
+        srules = []
+        for i, sr in enumerate(sigma_rules):
+            if sigma_match(sr, src.get("sigma")):
+                srules.append(sr)
+                sigma_used[i] = True
+        stechs = {t for sr in srules for t in sr["techniques"]}
+        row_kev = []
+        for c in cves:
+            if c in kev:
+                k = kev[c]
+                row_kev.append(c)
+                e = exploited.setdefault(c, {"cve": c, "vendor": k.get("vendorProject"), "product": k.get("product"),
+                                             "added": k.get("dateAdded"), "ransomware": k.get("knownRansomwareCampaignUse"),
+                                             "sources": [], "rules": set()})
+                e["sources"].append(src["name"])
+                e["rules"].update(r.get("id") or r.get("name") for r in rules if c in (r.get("cve") or []))
         order = [t for t in TACTIC_ORDER if t in tac] + sorted(t for t in tac if t not in TACTIC_ORDER)
         rows.append({
             "id": src["id"], "priority": src["priority"], "name": src["name"],
             "environment": src["environment"], "turn_on": src["turn_on"], "verify": src["verify"],
             "why": src["why"], "volume": src["volume"],
+            "effort": src.get("effort", ""), "cost": src.get("cost", ""), "investigate": src.get("investigate", ""),
+            "starter": bool(src.get("starter")),
+            "sigma_rules": len(srules),
+            "sigma_high": sum(1 for sr in srules if sr["level"] in ("high", "critical")),
+            "sigma_new": sum(1 for sr in srules if sr["date"].replace("/", "-") >= cutoff),
+            "techniques_all": len(techs | stechs),
+            "kev_cves": sorted(row_kev, key=lambda c: kev[c].get("dateAdded") or "", reverse=True),
             "rules": len(rules), "alert_grade": types.get("TTP", 0), "anomaly": types.get("Anomaly", 0),
             "hunting": types.get("Hunting", 0), "cve_rules": sum(1 for r in rules if r.get("cve")),
             "cves": cves, "techniques": len(techs),
@@ -136,14 +236,30 @@ def main():
     recent_all = [r for r in prod if str(r.get("creation_date") or "") >= cutoff]
     cve_all = sorted({str(c) for r in prod for c in (r.get("cve") or [])})
     cve_bad = [c for c in cve_all if not re.fullmatch(r"CVE-(1999|20[0-9]{2})-[0-9]{4,7}", c) or int(c[4:8]) > now.year]
+    exploited_list = sorted(exploited.values(), key=lambda e: (e["added"] or "", e["cve"]), reverse=True)
+    for e in exploited_list:
+        e["rules"] = len(e["rules"])
+    sig_unmapped = collections.Counter(
+        " / ".join(str(x) for x in (sr["product"], sr["category"], sr["service"]) if x)
+        for i, sr in enumerate(sigma_rules) if not sigma_used[i])
+    sig_tech = {t for sr in sigma_rules for t in sr["techniques"]}
     stamp = f"{PREFIX}-{now:%Y%m%d-%H%M}Z"
     data = {
         "build_id": stamp, "generated_utc": now.strftime("%Y-%m-%d %H:%M UTC"),
         "source": {"name": "Splunk Security Content", "url": "https://github.com/splunk/security_content",
                    "license": "Apache-2.0", "commit": a.commit[:7], "commit_date": a.commit_date},
+        "libraries": [
+            {"name": "Splunk Security Content", "url": "https://github.com/splunk/security_content", "license": "Apache-2.0",
+             "commit": a.commit[:7], "commit_date": a.commit_date, "rules": len(prod)},
+        ] + ([{"name": "Sigma", "url": "https://github.com/SigmaHQ/sigma", "license": "Detection Rule License 1.1",
+               "commit": a.sigma_commit[:7], "commit_date": a.sigma_date, "rules": len(sigma_rules)}] if sigma_rules else []),
+        "kev": kev_meta,
+        "exploited": exploited_list,
+        "sigma": {"rules": len(sigma_rules), "mapped": sum(sigma_used), "techniques": len(sig_tech), "retired_or_unknown_technique_ids": len(sigma_retired),
+                  "unmapped": [{"logsource": n, "rules": c} for n, c in sig_unmapped.most_common(15)]},
         "attack_version": attack_version,
         "totals": {"rules_all": len(all_rules), "rules_production": len(prod),
-                   "techniques": len(all_tech), "distinct_cves": len({c for r in prod for c in (r.get("cve") or [])}),
+                   "techniques": len(all_tech), "techniques_all": len(all_tech | sig_tech), "distinct_cves": len({c for r in prod for c in (r.get("cve") or [])}),
                    "retired_technique_ids": sorted(t for t in all_tech if tech.get(t, {}).get("retired")),
                    "unknown_technique_ids": sorted(unknown_ids),
                    "malformed_cve_ids": cve_bad},
@@ -158,13 +274,18 @@ def main():
         json.dump(data, fh, indent=1, ensure_ascii=False)
     with open(os.path.join(a.out, "checklist.csv"), "w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow([f"Build {stamp}", f"Generated {data['generated_utc']}", f"Source commit {a.commit[:7]} {a.commit_date}", f"ATT&CK v{attack_version}"])
-        w.writerow(["Priority", "Log source", "Environment", "Status", "Rules unlocked", "What to turn on",
-                    "How to verify", "Why it matters", "Alert-grade rules", "Anomaly rules", "Hunting rules",
-                    "CVE-linked rules", "ATT&CK techniques", "ATT&CK tactics", "ATT&CK data components", "Log volume"])
+        w.writerow([f"Build {stamp}", f"Generated {data['generated_utc']}", f"Splunk commit {a.commit[:7]} {a.commit_date}", f"Sigma commit {a.sigma_commit[:7]} {a.sigma_date}",
+                    f"KEV {kev_meta.get('version', 'not loaded')}", f"ATT&CK v{attack_version}"])
+        w.writerow(["Priority", "Log source", "Environment", "Status", "Splunk rules unlocked", "What to turn on",
+                    "How to verify", "Why it matters", "What an investigator gets", "Effort", "Cost", "Starter set",
+                    "Sigma rules", "Sigma high or critical", "Alert-grade rules", "Anomaly rules", "Hunting rules",
+                    "CVE-linked rules", "Known-exploited CVEs", "ATT&CK techniques", "ATT&CK tactics",
+                    "ATT&CK data components", "Log volume"])
         for r in rows:
             w.writerow([r["priority"], r["name"], r["environment"], "", r["rules"], r["turn_on"], r["verify"], r["why"],
-                        r["alert_grade"], r["anomaly"], r["hunting"], r["cve_rules"], r["techniques"],
+                        r["investigate"], r["effort"], r["cost"], "Yes" if r["starter"] else "",
+                        r["sigma_rules"], r["sigma_high"],
+                        r["alert_grade"], r["anomaly"], r["hunting"], r["cve_rules"], "; ".join(r["kev_cves"]), r["techniques_all"],
                         "; ".join(t["name"] for t in r["tactics"]), "; ".join(r["data_components"]), r["volume"]])
     for label, items in (("retired ATT&CK IDs", data["totals"]["retired_technique_ids"]),
                          ("unknown ATT&CK IDs", data["totals"]["unknown_technique_ids"]),

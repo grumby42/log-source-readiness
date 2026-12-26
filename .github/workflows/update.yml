@@ -28,11 +28,18 @@ jobs:
           git clone --depth 1 https://github.com/splunk/security_content.git "$RUNNER_TEMP/content"
           curl -fsSL -o "$RUNNER_TEMP/enterprise-attack.json" \
             https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json
+          git clone --depth 1 https://github.com/SigmaHQ/sigma.git "$RUNNER_TEMP/sigma"
+          curl -fsSL -o "$RUNNER_TEMP/kev.json" \
+            https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json
       - name: Build
         run: |
           python scripts/build.py \
             --content "$RUNNER_TEMP/content" \
             --attack "$RUNNER_TEMP/enterprise-attack.json" \
+            --sigma "$RUNNER_TEMP/sigma" \
+            --sigma-commit "$(git -C "$RUNNER_TEMP/sigma" rev-parse HEAD)" \
+            --sigma-date "$(git -C "$RUNNER_TEMP/sigma" log -1 --format=%cs)" \
+            --kev "$RUNNER_TEMP/kev.json" \
             --commit "$(git -C "$RUNNER_TEMP/content" rev-parse HEAD)" \
             --commit-date "$(git -C "$RUNNER_TEMP/content" log -1 --format=%cs)" \
             --out docs

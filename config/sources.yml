@@ -8,6 +8,13 @@ sources:
   verify: Run auditpol /get /subcategory:"Process Creation". Open a recent 4688 event and confirm the Process Command Line field is filled in.
   why: Largest single unlock that needs no agent. Without the command line setting most of these rules cannot match.
   volume: Medium
+  effort: Low
+  cost: Built in
+  investigate: What ran, when, under which account, with what arguments, and which process started it. The backbone of any host timeline.
+  starter: true
+  sigma:
+  - product: windows
+    category: process_creation
 - id: powershell-script-block
   priority: 1
   name: PowerShell script block logging (4104)
@@ -17,6 +24,13 @@ sources:
   verify: Run any PowerShell command, then find it in event 4104 in the Microsoft-Windows-PowerShell/Operational log.
   why: No other source in the library covers these rules. Scripts can contain secrets, so restrict who can read this log.
   volume: Medium
+  effort: Low
+  cost: Built in
+  investigate: The actual script content that ran, including code that was obfuscated or downloaded and never saved to disk.
+  starter: true
+  sigma:
+  - product: windows
+    category: ps_script
 - id: ad-account-and-group
   priority: 1
   name: AD account and group management (4720 to 4781)
@@ -26,6 +40,37 @@ sources:
   verify: Run auditpol /get /category:"Account Management" on a domain controller. Create and delete a test account and confirm 4720 and 4726.
   why: 37 of 48 are alert-grade. Covers rogue accounts, privileged group changes and password resets.
   volume: Low
+  effort: Low
+  cost: Built in
+  investigate: Who created, enabled or changed an account, who was added to a privileged group, and when.
+  starter: true
+  sigma:
+  - product: windows
+    service: security
+    event_ids:
+    - 4720
+    - 4722
+    - 4723
+    - 4724
+    - 4725
+    - 4726
+    - 4727
+    - 4728
+    - 4729
+    - 4731
+    - 4732
+    - 4733
+    - 4735
+    - 4737
+    - 4738
+    - 4740
+    - 4741
+    - 4742
+    - 4743
+    - 4756
+    - 4757
+    - 4767
+    - 4781
 - id: ad-directory-object
   priority: 1
   name: AD directory object changes (5136, 5137, 5141, 4662)
@@ -35,6 +80,18 @@ sources:
   verify: Change an attribute on a test object and confirm event 5136 on the domain controller.
   why: 28 of 30 are alert-grade. Covers Group Policy tampering, replication abuse and AD persistence. The policy alone logs nothing without SACLs.
   volume: Medium
+  effort: Medium
+  cost: Built in
+  investigate: Exactly which directory attribute or Group Policy object changed, the old and new values, and who changed it.
+  starter: false
+  sigma:
+  - product: windows
+    service: security
+    event_ids:
+    - 5136
+    - 5137
+    - 5141
+    - 4662
 - id: windows-system-log-service
   priority: 1
   name: Windows System log service events (7045, 7036, 7040)
@@ -44,6 +101,17 @@ sources:
   verify: Install a test service and confirm event 7045 arrives.
   why: A cheap win with no policy change. Catches malicious service installs used for persistence and lateral movement.
   volume: Low
+  effort: Low
+  cost: Built in
+  investigate: Which services were installed or reconfigured, with the binary path, which often names the attacker's tool.
+  starter: true
+  sigma:
+  - product: windows
+    service: system
+    event_ids:
+    - 7045
+    - 7036
+    - 7040
 - id: audit-policy-change
   priority: 1
   name: Audit policy change and log clearing (1100, 1102, 4703, 4719)
@@ -53,6 +121,22 @@ sources:
   verify: Clear the Security log on a test host and confirm event 1102 arrives.
   why: 'Few rules but high signal: an attacker covering tracks.'
   volume: Low
+  effort: Low
+  cost: Built in
+  investigate: Whether and when logging was switched off or logs were cleared, and by which account. Marks the gap in every other timeline.
+  starter: true
+  sigma:
+  - product: windows
+    service: security
+    event_ids:
+    - 1100
+    - 1102
+    - 4703
+    - 4719
+  - product: windows
+    service: system
+    event_ids:
+    - 104
 - id: microsoft-365-unified
   priority: 1
   name: Microsoft 365 unified audit log
@@ -62,6 +146,12 @@ sources:
   verify: 'In Exchange Online PowerShell: Get-AdminAuditLogConfig | Format-List UnifiedAuditLogIngestionEnabled should return True.'
   why: 53 of 76 are alert-grade. Covers mailbox forwarding rules, application consent and admin role changes.
   volume: Medium
+  effort: Low
+  cost: Included with Microsoft 365; longer retention depends on licence
+  investigate: Mailbox access, inbox rule changes, file downloads and sharing, and administrator actions. The main evidence source for business email compromise.
+  starter: true
+  sigma:
+  - product: m365
 - id: microsoft-entra
   priority: 1
   name: Microsoft Entra ID sign-in and audit logs
@@ -71,6 +161,19 @@ sources:
   verify: Confirm both categories are ticked in the diagnostic setting and that a test sign-in arrives.
   why: 48 of 59 are alert-grade. Export of sign-in logs can depend on the licence tier, so confirm for the tenant.
   volume: Medium
+  effort: Low
+  cost: Export of sign-in logs depends on licence tier
+  investigate: Where each sign-in came from, whether MFA was satisfied, which application was used, and which consent or role changes followed.
+  starter: true
+  sigma:
+  - product: azure
+    service: auditlogs
+  - product: azure
+    service: signinlogs
+  - product: azure
+    service: riskdetection
+  - product: azure
+    service: pim
 - id: aws-cloudtrail
   priority: 1
   name: AWS CloudTrail
@@ -80,6 +183,13 @@ sources:
   verify: Run aws cloudtrail describe-trails, then aws cloudtrail get-trail-status and confirm IsLogging is true.
   why: Largest cloud rule set in the library. Check which rules need data events before paying for them.
   volume: Medium
+  effort: Low
+  cost: Storage is charged; data events cost extra
+  investigate: Which identity made each API call, from which address, and what it changed. Lets you scope a stolen access key.
+  starter: true
+  sigma:
+  - product: aws
+    service: cloudtrail
 - id: vmware-esxi
   priority: 1
   name: VMware ESXi syslog
@@ -89,6 +199,33 @@ sources:
   verify: Run esxcli system syslog config get and confirm the remote host is listed, then check events arrive.
   why: 18 of 23 are alert-grade. Hypervisors are a common ransomware target and usually run no endpoint agent.
   volume: Low
+  effort: Low
+  cost: Built in
+  investigate: Logins to the host, shell and SSH being enabled, and virtual machines being powered off or encrypted, on systems that carry no endpoint agent.
+  starter: false
+  sigma: []
+- id: logon-and-credential
+  priority: 1
+  name: Logon and credential validation (4624, 4625, 4648, 4672, 4776)
+  environment: Windows and Active Directory
+  match: ^Windows Event Log Security (4624|4625|4648|4776|4672|4634)$
+  turn_on: 'Advanced Audit Policy > Logon/Logoff: Audit Logon and Audit Special Logon. Account Logon: Audit Credential Validation.'
+  verify: Run auditpol /get /category:"Logon/Logoff". Fail a logon on purpose and confirm event 4625.
+  why: Password spraying and lateral movement. Needed for almost every investigation even where no rule fires.
+  volume: High
+  effort: Low
+  cost: Built in
+  investigate: Who logged on to what, from where, by which logon type, and what failed. Needed to trace lateral movement and scope compromised accounts.
+  starter: true
+  sigma:
+  - product: windows
+    service: security
+    event_ids:
+    - 4624
+    - 4625
+    - 4648
+    - 4672
+    - 4776
 - id: sysmon-process-creation
   priority: 2
   name: Sysmon process creation (Event ID 1)
@@ -98,6 +235,13 @@ sources:
   verify: Run sysmon -c to print the active configuration. Check Microsoft-Windows-Sysmon/Operational for Event ID 1.
   why: 'Overlaps with 4688: 488 rules run on either. Sysmon adds file hashes and the parent command line.'
   volume: Medium
+  effort: Medium
+  cost: Free tool; needs deployment and upkeep
+  investigate: Everything 4688 gives plus file hashes and the parent command line, which let you match known malware and rebuild process trees.
+  starter: false
+  sigma:
+  - product: windows
+    category: process_creation
 - id: sysmon-registry
   priority: 2
   name: Sysmon registry events (IDs 12, 13, 14)
@@ -107,6 +251,19 @@ sources:
   verify: Change a monitored value such as a Run key on a test host and confirm Event ID 13.
   why: Persistence and security tool tampering. Most of these rules have no alternative source in the library.
   volume: Medium
+  effort: Medium
+  cost: Free tool; needs deployment and upkeep
+  investigate: Which process set which registry value, used to find persistence and disabled security controls.
+  starter: false
+  sigma:
+  - product: windows
+    category: registry_set
+  - product: windows
+    category: registry_event
+  - product: windows
+    category: registry_add
+  - product: windows
+    category: registry_delete
 - id: sysmon-file
   priority: 2
   name: Sysmon file events (IDs 11, 15, 23, 26)
@@ -116,15 +273,17 @@ sources:
   verify: Create a test executable in a monitored folder and confirm Event ID 11.
   why: Dropped payloads, ransom notes and evidence deletion.
   volume: Medium
-- id: logon-and-credential
-  priority: 2
-  name: Logon and credential validation (4624, 4625, 4648, 4672, 4776)
-  environment: Windows and Active Directory
-  match: ^Windows Event Log Security (4624|4625|4648|4776|4672|4634)$
-  turn_on: 'Advanced Audit Policy > Logon/Logoff: Audit Logon and Audit Special Logon. Account Logon: Audit Credential Validation.'
-  verify: Run auditpol /get /category:"Logon/Logoff". Fail a logon on purpose and confirm event 4625.
-  why: Password spraying and lateral movement. Needed for almost every investigation even where no rule fires.
-  volume: High
+  effort: Medium
+  cost: Free tool; needs deployment and upkeep
+  investigate: Which process wrote or deleted which file, and when. Shows payload drops, staging and clean-up.
+  starter: false
+  sigma:
+  - product: windows
+    category: file_event
+  - product: windows
+    category: file_delete
+  - product: windows
+    category: create_stream_hash
 - id: kerberos
   priority: 2
   name: Kerberos ticket events (4768, 4769, 4771)
@@ -134,6 +293,17 @@ sources:
   verify: Run auditpol /get /category:"Account Logon" on a domain controller and confirm 4768 and 4769 events arrive.
   why: Kerberoasting, AS-REP roasting and ticket abuse.
   volume: High
+  effort: Low
+  cost: Built in
+  investigate: Which account requested tickets for which service, from which address, and with what encryption type.
+  starter: false
+  sigma:
+  - product: windows
+    service: security
+    event_ids:
+    - 4768
+    - 4769
+    - 4771
 - id: scheduled-task
   priority: 2
   name: Scheduled task events (4698 to 4702)
@@ -143,6 +313,19 @@ sources:
   verify: Create a test scheduled task and confirm event 4698.
   why: 8 of 10 are alert-grade. A common persistence method.
   volume: Low
+  effort: Low
+  cost: Built in
+  investigate: Task name, command and creator for every scheduled task created or changed.
+  starter: false
+  sigma:
+  - product: windows
+    service: security
+    event_ids:
+    - 4698
+    - 4699
+    - 4700
+    - 4701
+    - 4702
 - id: sysmon-for-linux
   priority: 2
   name: Sysmon for Linux (IDs 1, 3, 5, 11)
@@ -152,6 +335,17 @@ sources:
   verify: Run systemctl status sysmon, then look for Event ID 1 records in syslog or the journal.
   why: 86 of 136 are anomaly-grade, so plan for aggregation or risk scoring, not one alert per hit.
   volume: Medium
+  effort: Medium
+  cost: Free tool; needs deployment and upkeep
+  investigate: Process, file and network activity on Linux hosts with command lines, in the same shape as Windows Sysmon.
+  starter: false
+  sigma:
+  - product: linux
+    category: process_creation
+  - product: linux
+    category: file_event
+  - product: linux
+    category: network_connection
 - id: linux-auditd
   priority: 2
   name: Linux auditd
@@ -161,6 +355,13 @@ sources:
   verify: auditctl -s shows auditing enabled and auditctl -l lists the rules. Run a command and find it with ausearch -m EXECVE.
   why: 52 of 73 are anomaly-grade. Good option where an extra agent is not allowed.
   volume: High
+  effort: Medium
+  cost: Built in
+  investigate: Commands run, by which login user even after sudo or su, and changes to watched files.
+  starter: false
+  sigma:
+  - product: linux
+    service: auditd
 - id: network-intrusion
   priority: 2
   name: Network intrusion detection (Suricata)
@@ -170,6 +371,11 @@ sources:
   verify: Trigger a harmless test signature and confirm the alert arrives.
   why: 29 of 39 are tied to specific CVEs. The fastest source for coverage of newly exploited vulnerabilities.
   volume: Medium
+  effort: High
+  cost: Free software; needs a sensor and a tap or span port
+  investigate: Exploit attempts against exposed services, with source address and payload indicators, including on devices that cannot run an agent.
+  starter: false
+  sigma: []
 - id: web-server
   priority: 2
   name: Web server access logs (Nginx, Apache, IIS)
@@ -179,6 +385,12 @@ sources:
   verify: Request a unique test URL and find it in the collected logs.
   why: 16 of 27 are tied to specific CVEs. Covers exploitation attempts against public applications.
   volume: High
+  effort: Low
+  cost: Built in
+  investigate: 'Every request to an exposed application: source, path, status and size. Shows the first exploit request and any web shell use.'
+  starter: false
+  sigma:
+  - category: webserver
 - id: okta
   priority: 2
   name: Okta system log
@@ -188,6 +400,12 @@ sources:
   verify: Fail a sign-in on purpose and confirm the event arrives.
   why: MFA fatigue, session hijacking and suspicious administrator activity.
   volume: Low
+  effort: Low
+  cost: Included; retention is limited by the vendor
+  investigate: Sign-ins, MFA events, and administrator and policy changes across every application behind single sign-on.
+  starter: false
+  sigma:
+  - product: okta
 - id: cisco-duo
   priority: 2
   name: Cisco Duo administrator and activity logs
@@ -197,6 +415,13 @@ sources:
   verify: Change and revert a test policy and confirm the administrator event arrives.
   why: All 14 are alert-grade. Covers weakening of MFA policy.
   volume: Low
+  effort: Low
+  cost: Included
+  investigate: MFA approvals and denials per user and device, and any administrator change to MFA policy.
+  starter: false
+  sigma:
+  - product: cisco
+    service: duo
 - id: firewall-logs
   priority: 2
   name: Firewall logs (Cisco Secure Firewall, ASA)
@@ -206,6 +431,12 @@ sources:
   verify: Confirm each of the three event types arrives from every firewall.
   why: 37 of 58 are anomaly-grade. Connection logs are also essential for investigations.
   volume: High
+  effort: Medium
+  cost: Included with the firewall; SIEM volume cost can be high
+  investigate: Which internal host talked to which external address, when and how much. Essential for scoping data theft and command-and-control.
+  starter: false
+  sigma:
+  - category: firewall
 - id: crowdstrike
   priority: 3
   name: CrowdStrike Falcon raw telemetry (ProcessRollup2)
@@ -215,6 +446,11 @@ sources:
   verify: Confirm ProcessRollup2 events arrive with the command line populated.
   why: Runs nearly the same rules as 4688 or Sysmon ID 1. The standard alert feed alone does not.
   volume: High
+  effort: Medium
+  cost: Paid add-on
+  investigate: Full process telemetry from every sensor, beyond the alerts the console shows.
+  starter: false
+  sigma: []
 - id: cisco-secure-client
   priority: 3
   name: Cisco Secure Client endpoint and network visibility
@@ -224,6 +460,11 @@ sources:
   verify: Confirm process activity records arrive with the command line populated.
   why: Another alternative source for the process creation rules. Cisco owns Splunk, so coverage here is deep.
   volume: High
+  effort: Medium
+  cost: Licence dependent
+  investigate: Process and network flow records from endpoints, including when they are off the corporate network.
+  starter: false
+  sigma: []
 - id: sysmon-network
   priority: 3
   name: Sysmon network and DNS (IDs 3, 22)
@@ -233,6 +474,15 @@ sources:
   verify: Resolve a test domain and confirm Event ID 22.
   why: Command-and-control and DNS-based rules. Filter carefully because volume is high.
   volume: High
+  effort: High
+  cost: Free tool; needs deployment and upkeep
+  investigate: Which process made which network connection or DNS lookup. Links a suspicious address back to the program responsible.
+  starter: false
+  sigma:
+  - product: windows
+    category: network_connection
+  - product: windows
+    category: dns_query
 - id: sysmon-driver
   priority: 3
   name: Sysmon driver and image loads (IDs 6, 7)
@@ -242,6 +492,15 @@ sources:
   verify: Confirm Event ID 7 appears for a monitored process.
   why: DLL side-loading and vulnerable driver rules. Very high volume if unfiltered.
   volume: High
+  effort: High
+  cost: Free tool; needs deployment and upkeep
+  investigate: Which DLLs and drivers a process loaded, with hashes and signature status.
+  starter: false
+  sigma:
+  - product: windows
+    category: image_load
+  - product: windows
+    category: driver_load
 - id: sysmon-process-access
   priority: 3
   name: Sysmon process access, remote threads and pipes (IDs 8, 10, 17, 18)
@@ -251,6 +510,17 @@ sources:
   verify: Confirm Event ID 10 appears when a diagnostic tool reads a monitored process on a test host.
   why: Credential dumping and process injection.
   volume: Medium
+  effort: Medium
+  cost: Free tool; needs deployment and upkeep
+  investigate: Which process opened or injected into another, including reads of LSASS memory.
+  starter: false
+  sigma:
+  - product: windows
+    category: process_access
+  - product: windows
+    category: create_remote_thread
+  - product: windows
+    category: pipe_created
 - id: file-and-object
   priority: 3
   name: File and object access (4663)
@@ -260,6 +530,16 @@ sources:
   verify: Open an audited file and confirm event 4663.
   why: 18 of 22 are anomaly-grade. Scope the SACLs narrowly or volume becomes unmanageable.
   volume: High
+  effort: High
+  cost: Built in
+  investigate: Who opened, changed or deleted specific audited files and folders.
+  starter: false
+  sigma:
+  - product: windows
+    service: security
+    event_ids:
+    - 4663
+    - 4656
 - id: file-share
   priority: 3
   name: File share access (5140, 5145)
@@ -269,6 +549,16 @@ sources:
   verify: Open a file over a share and confirm event 5145.
   why: Lateral movement over SMB. Event 5145 is very noisy on busy file servers.
   volume: High
+  effort: Medium
+  cost: Built in
+  investigate: Which account reached which file over a network share, and from which address.
+  starter: false
+  sigma:
+  - product: windows
+    service: security
+    event_ids:
+    - 5140
+    - 5145
 - id: ntlm
   priority: 3
   name: NTLM auditing (NTLM Operational 8004 to 8006)
@@ -278,6 +568,13 @@ sources:
   verify: Check the Microsoft-Windows-NTLM/Operational log on a domain controller for event 8004.
   why: Few rules, but this is also the data needed before NTLM can be retired.
   volume: Medium
+  effort: Low
+  cost: Built in
+  investigate: Which systems and accounts still authenticate with NTLM, and from where.
+  starter: false
+  sigma:
+  - product: windows
+    service: ntlm
 - id: microsoft-defender
   priority: 3
   name: Microsoft Defender alerts and events
@@ -287,6 +584,13 @@ sources:
   verify: Drop the EICAR test file on a test host and confirm event 1116.
   why: Lets the SIEM correlate antivirus detections with everything else.
   volume: Low
+  effort: Low
+  cost: Built in
+  investigate: What the antivirus detected, where, and whether it was blocked, plus any time protection was turned off.
+  starter: false
+  sigma:
+  - product: windows
+    service: windefend
 - id: osquery
   priority: 3
   name: osquery results
@@ -296,6 +600,11 @@ sources:
   verify: Confirm scheduled query results arrive from each host.
   why: Useful where Sysmon or auditd is not an option.
   volume: Low
+  effort: Medium
+  cost: Free tool; needs deployment and upkeep
+  investigate: 'Point-in-time host state: installed software, listening ports, logged-in users and persistence items.'
+  starter: false
+  sigma: []
 - id: linux-syslog
   priority: 3
   name: Linux syslog (messages, secure)
@@ -305,6 +614,19 @@ sources:
   verify: Fail an SSH login on purpose and find it in the collected logs.
   why: 8 of 9 are tied to specific CVEs.
   volume: Medium
+  effort: Low
+  cost: Built in
+  investigate: SSH logins and failures, sudo use, and service errors.
+  starter: false
+  sigma:
+  - product: linux
+    service: syslog
+  - product: linux
+    service: sshd
+  - product: linux
+    service: auth
+  - product: linux
+    service: sudo
 - id: github
   priority: 3
   name: GitHub audit log
@@ -314,6 +636,12 @@ sources:
   verify: Change and revert a test repository setting and confirm the event arrives.
   why: All 18 are anomaly-grade. Covers tampering with code protection and pipelines.
   volume: Low
+  effort: Low
+  cost: Streaming needs an Enterprise plan
+  investigate: Who changed repository protections, secrets, deploy keys or workflows, and when.
+  starter: false
+  sigma:
+  - product: github
 - id: kubernetes
   priority: 3
   name: Kubernetes audit log
@@ -323,6 +651,12 @@ sources:
   verify: Create a test pod and find the request in the audit log.
   why: All 15 are anomaly-grade. Coverage in this library is thin, so supplement from other rule sets.
   volume: High
+  effort: Medium
+  cost: Built in; managed services charge for log storage
+  investigate: 'Every API request: who created, changed or opened a shell in which workload.'
+  starter: false
+  sigma:
+  - product: kubernetes
 - id: google
   priority: 3
   name: Google Workspace and Google Cloud audit logs
@@ -332,6 +666,12 @@ sources:
   verify: Fail a sign-in on purpose and confirm the event arrives.
   why: Coverage in this library is thin, so supplement from other rule sets.
   volume: Low
+  effort: Low
+  cost: Included
+  investigate: Sign-ins, administrator changes and data access across Workspace and Google Cloud.
+  starter: false
+  sigma:
+  - product: gcp
 - id: palo-alto
   priority: 3
   name: Palo Alto threat and traffic logs
@@ -341,6 +681,11 @@ sources:
   verify: Confirm both log types arrive from every firewall.
   why: 9 of 12 are tied to specific CVEs.
   volume: High
+  effort: Medium
+  cost: Included with the firewall
+  investigate: Threat signatures triggered and traffic allowed or denied, by source, destination and application.
+  starter: false
+  sigma: []
 - id: zeek
   priority: 3
   name: Zeek network logs
@@ -350,6 +695,12 @@ sources:
   verify: Request a unique test URL and find it in the http log.
   why: 20 of 21 are anomaly-grade. 10 are tied to specific CVEs.
   volume: High
+  effort: High
+  cost: Free software; needs a sensor
+  investigate: A searchable record of every connection, DNS lookup and HTTP request on the wire, independent of the endpoints.
+  starter: false
+  sigma:
+  - product: zeek
 - id: cisco-ios
   priority: 3
   name: Cisco IOS device logs
@@ -359,6 +710,13 @@ sources:
   verify: Make and revert a harmless configuration change and confirm the event arrives.
   why: Network device compromise and configuration tampering.
   volume: Low
+  effort: Low
+  cost: Built in
+  investigate: Logins to network devices and the configuration commands entered.
+  starter: false
+  sigma:
+  - product: cisco
+    service: aaa
 - id: ai-and-llm
   priority: 3
   name: AI and LLM platform logs (Bedrock, Ollama, MCP servers, Microsoft 365 Copilot)
@@ -368,3 +726,8 @@ sources:
   verify: Send a test prompt and confirm the invocation record arrives.
   why: 'A new area: nearly all rules are anomaly or hunting grade.'
   volume: Medium
+  effort: Medium
+  cost: Built in on most platforms; storage is charged
+  investigate: Prompts and responses sent to models, which tools were called, and by which identity.
+  starter: false
+  sigma: []

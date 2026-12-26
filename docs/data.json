@@ -1,6 +1,6 @@
 {
- "build_id": "LSRC-20261226-0450Z",
- "generated_utc": "2026-12-26 04:50 UTC",
+ "build_id": "LSRC-20261226-0456Z",
+ "generated_utc": "2026-12-26 04:56 UTC",
  "source": {
   "name": "Splunk Security Content",
   "url": "https://github.com/splunk/security_content",
@@ -8,11 +8,1073 @@
   "commit": "f6a6e42",
   "commit_date": "2026-12-21"
  },
+ "libraries": [
+  {
+   "name": "Splunk Security Content",
+   "url": "https://github.com/splunk/security_content",
+   "license": "Apache-2.0",
+   "commit": "f6a6e42",
+   "commit_date": "2026-12-21",
+   "rules": 2162
+  },
+  {
+   "name": "Sigma",
+   "url": "https://github.com/SigmaHQ/sigma",
+   "license": "Detection Rule License 1.1",
+   "commit": "7e5653f",
+   "commit_date": "2026-12-22",
+   "rules": 3779
+  }
+ ],
+ "kev": {
+  "version": "2026.12.23",
+  "count": 1867
+ },
+ "exploited": [
+  {
+   "cve": "CVE-2026-145705",
+   "vendor": "Microsoft",
+   "product": "Windows",
+   "added": "2026-12-16",
+   "ransomware": "Unknown",
+   "sources": [
+    "Windows process creation with command line (Security 4688)",
+    "Sysmon process creation (Event ID 1)",
+    "Sysmon for Linux (IDs 1, 3, 5, 11)",
+    "Web server access logs (Nginx, Apache, IIS)",
+    "CrowdStrike Falcon raw telemetry (ProcessRollup2)",
+    "Cisco Secure Client endpoint and network visibility"
+   ],
+   "rules": 4
+  },
+  {
+   "cve": "CVE-2026-131524",
+   "vendor": "Cisco",
+   "product": "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
+   "added": "2026-12-16",
+   "ransomware": "Unknown",
+   "sources": [
+    "Firewall logs (Cisco Secure Firewall, ASA)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2026-105519",
+   "vendor": "Microsoft",
+   "product": "Windows",
+   "added": "2026-12-10",
+   "ransomware": "Unknown",
+   "sources": [
+    "Windows process creation with command line (Security 4688)",
+    "Sysmon process creation (Event ID 1)",
+    "Sysmon for Linux (IDs 1, 3, 5, 11)",
+    "CrowdStrike Falcon raw telemetry (ProcessRollup2)",
+    "Cisco Secure Client endpoint and network visibility"
+   ],
+   "rules": 3
+  },
+  {
+   "cve": "CVE-2026-142748",
+   "vendor": "Microsoft",
+   "product": ".NET Framework",
+   "added": "2026-12-09",
+   "ransomware": "Known",
+   "sources": [
+    "Windows process creation with command line (Security 4688)",
+    "Sysmon process creation (Event ID 1)",
+    "Sysmon for Linux (IDs 1, 3, 5, 11)",
+    "Web server access logs (Nginx, Apache, IIS)",
+    "CrowdStrike Falcon raw telemetry (ProcessRollup2)",
+    "Cisco Secure Client endpoint and network visibility"
+   ],
+   "rules": 5
+  },
+  {
+   "cve": "CVE-2026-123158",
+   "vendor": "OpenBSD",
+   "product": "OpenSSH",
+   "added": "2026-11-09",
+   "ransomware": "Unknown",
+   "sources": [
+    "Linux auditd",
+    "Linux syslog (messages, secure)"
+   ],
+   "rules": 3
+  },
+  {
+   "cve": "CVE-2026-111497",
+   "vendor": "Google",
+   "product": "Brotli",
+   "added": "2026-10-27",
+   "ransomware": "Unknown",
+   "sources": [
+    "Sysmon for Linux (IDs 1, 3, 5, 11)",
+    "Linux auditd",
+    "Zeek network logs"
+   ],
+   "rules": 4
+  },
+  {
+   "cve": "CVE-2026-109619",
+   "vendor": "PHP Group",
+   "product": "PHP",
+   "added": "2026-10-26",
+   "ransomware": "Unknown",
+   "sources": [
+    "Windows process creation with command line (Security 4688)",
+    "Sysmon process creation (Event ID 1)",
+    "Sysmon for Linux (IDs 1, 3, 5, 11)",
+    "Linux auditd",
+    "Network intrusion detection (Suricata)",
+    "Web server access logs (Nginx, Apache, IIS)",
+    "Firewall logs (Cisco Secure Firewall, ASA)",
+    "CrowdStrike Falcon raw telemetry (ProcessRollup2)",
+    "Cisco Secure Client endpoint and network visibility",
+    "Zeek network logs"
+   ],
+   "rules": 14
+  },
+  {
+   "cve": "CVE-2026-109618",
+   "vendor": "PHP Group",
+   "product": "PHP",
+   "added": "2026-10-26",
+   "ransomware": "Unknown",
+   "sources": [
+    "Windows process creation with command line (Security 4688)",
+    "Sysmon process creation (Event ID 1)",
+    "Sysmon for Linux (IDs 1, 3, 5, 11)",
+    "Linux auditd",
+    "Network intrusion detection (Suricata)",
+    "Web server access logs (Nginx, Apache, IIS)",
+    "Firewall logs (Cisco Secure Firewall, ASA)",
+    "CrowdStrike Falcon raw telemetry (ProcessRollup2)",
+    "Cisco Secure Client endpoint and network visibility",
+    "Zeek network logs"
+   ],
+   "rules": 13
+  },
+  {
+   "cve": "CVE-2026-31431",
+   "vendor": "Linux",
+   "product": "Kernel",
+   "added": "2026-05-01",
+   "ransomware": "Unknown",
+   "sources": [
+    "Linux auditd",
+    "Linux syslog (messages, secure)"
+   ],
+   "rules": 4
+  },
+  {
+   "cve": "CVE-2024-1708",
+   "vendor": "ConnectWise",
+   "product": "ScreenConnect",
+   "added": "2026-04-28",
+   "ransomware": "Known",
+   "sources": [
+    "Sysmon file events (IDs 11, 15, 23, 26)",
+    "Network intrusion detection (Suricata)",
+    "Web server access logs (Nginx, Apache, IIS)",
+    "File and object access (4663)"
+   ],
+   "rules": 4
+  },
+  {
+   "cve": "CVE-2026-33825",
+   "vendor": "Microsoft",
+   "product": "Defender",
+   "added": "2026-04-22",
+   "ransomware": "Known",
+   "sources": [
+    "Windows process creation with command line (Security 4688)",
+    "AD account and group management (4720 to 4781)",
+    "Sysmon process creation (Event ID 1)",
+    "Sysmon file events (IDs 11, 15, 23, 26)",
+    "CrowdStrike Falcon raw telemetry (ProcessRollup2)",
+    "Sysmon network and DNS (IDs 3, 22)",
+    "Sysmon process access, remote threads and pipes (IDs 8, 10, 17, 18)"
+   ],
+   "rules": 9
+  },
+  {
+   "cve": "CVE-2024-27199",
+   "vendor": "JetBrains",
+   "product": "TeamCity",
+   "added": "2026-04-20",
+   "ransomware": "Known",
+   "sources": [
+    "Network intrusion detection (Suricata)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2026-24061",
+   "vendor": "GNU",
+   "product": "InetUtils",
+   "added": "2026-01-26",
+   "ransomware": "Unknown",
+   "sources": [
+    "Sysmon for Linux (IDs 1, 3, 5, 11)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2025-59287",
+   "vendor": "Microsoft",
+   "product": "Windows",
+   "added": "2025-10-24",
+   "ransomware": "Unknown",
+   "sources": [
+    "Windows process creation with command line (Security 4688)",
+    "Sysmon process creation (Event ID 1)",
+    "CrowdStrike Falcon raw telemetry (ProcessRollup2)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2025-61884",
+   "vendor": "Oracle",
+   "product": "E-Business Suite",
+   "added": "2025-10-20",
+   "ransomware": "Known",
+   "sources": [
+    "Firewall logs (Cisco Secure Firewall, ASA)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2025-33073",
+   "vendor": "Microsoft",
+   "product": "Windows",
+   "added": "2025-10-20",
+   "ransomware": "Unknown",
+   "sources": [
+    "AD directory object changes (5136, 5137, 5141, 4662)",
+    "Sysmon process creation (Event ID 1)",
+    "Network intrusion detection (Suricata)",
+    "Sysmon network and DNS (IDs 3, 22)"
+   ],
+   "rules": 4
+  },
+  {
+   "cve": "CVE-2025-61882",
+   "vendor": "Oracle",
+   "product": "E-Business Suite",
+   "added": "2025-10-06",
+   "ransomware": "Known",
+   "sources": [
+    "Firewall logs (Cisco Secure Firewall, ASA)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2025-32463",
+   "vendor": "Sudo",
+   "product": "Sudo",
+   "added": "2025-09-29",
+   "ransomware": "Unknown",
+   "sources": [
+    "Sysmon for Linux (IDs 1, 3, 5, 11)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2025-20362",
+   "vendor": "Cisco",
+   "product": "Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense",
+   "added": "2025-09-25",
+   "ransomware": "Unknown",
+   "sources": [
+    "Firewall logs (Cisco Secure Firewall, ASA)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2025-20333",
+   "vendor": "Cisco",
+   "product": "Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense",
+   "added": "2025-09-25",
+   "ransomware": "Unknown",
+   "sources": [
+    "Firewall logs (Cisco Secure Firewall, ASA)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2025-53770",
+   "vendor": "Microsoft",
+   "product": "SharePoint",
+   "added": "2025-07-20",
+   "ransomware": "Known",
+   "sources": [
+    "Sysmon file events (IDs 11, 15, 23, 26)",
+    "Network intrusion detection (Suricata)"
+   ],
+   "rules": 3
+  },
+  {
+   "cve": "CVE-2025-5777",
+   "vendor": "Citrix",
+   "product": "NetScaler ADC and Gateway",
+   "added": "2025-07-10",
+   "ransomware": "Known",
+   "sources": [
+    "Network intrusion detection (Suricata)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2025-31324",
+   "vendor": "SAP",
+   "product": "NetWeaver",
+   "added": "2025-04-29",
+   "ransomware": "Known",
+   "sources": [
+    "Network intrusion detection (Suricata)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2025-31161",
+   "vendor": "CrushFTP",
+   "product": "CrushFTP",
+   "added": "2025-04-07",
+   "ransomware": "Known",
+   "sources": [
+    "Windows process creation with command line (Security 4688)",
+    "Sysmon process creation (Event ID 1)",
+    "CrowdStrike Falcon raw telemetry (ProcessRollup2)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2025-24813",
+   "vendor": "Apache",
+   "product": "Tomcat",
+   "added": "2025-04-01",
+   "ransomware": "Unknown",
+   "sources": [
+    "Web server access logs (Nginx, Apache, IIS)"
+   ],
+   "rules": 2
+  },
+  {
+   "cve": "CVE-2025-26633",
+   "vendor": "Microsoft",
+   "product": "Windows",
+   "added": "2025-03-11",
+   "ransomware": "Known",
+   "sources": [
+    "Windows process creation with command line (Security 4688)",
+    "Sysmon process creation (Event ID 1)",
+    "CrowdStrike Falcon raw telemetry (ProcessRollup2)",
+    "Cisco Secure Client endpoint and network visibility"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2024-29824",
+   "vendor": "Ivanti",
+   "product": "Endpoint Manager (EPM)",
+   "added": "2024-10-02",
+   "ransomware": "Unknown",
+   "sources": [
+    "Network intrusion detection (Suricata)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2024-23897",
+   "vendor": "Jenkins",
+   "product": "Jenkins Command Line Interface (CLI)",
+   "added": "2024-08-19",
+   "ransomware": "Known",
+   "sources": [
+    "Web server access logs (Nginx, Apache, IIS)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2024-37085",
+   "vendor": "VMware",
+   "product": "ESXi",
+   "added": "2024-07-30",
+   "ransomware": "Known",
+   "sources": [
+    "Windows process creation with command line (Security 4688)",
+    "AD account and group management (4720 to 4781)",
+    "Sysmon process creation (Event ID 1)",
+    "CrowdStrike Falcon raw telemetry (ProcessRollup2)",
+    "Cisco Secure Client endpoint and network visibility"
+   ],
+   "rules": 3
+  },
+  {
+   "cve": "CVE-2024-27198",
+   "vendor": "JetBrains",
+   "product": "TeamCity",
+   "added": "2024-03-07",
+   "ransomware": "Known",
+   "sources": [
+    "Network intrusion detection (Suricata)"
+   ],
+   "rules": 2
+  },
+  {
+   "cve": "CVE-2024-1709",
+   "vendor": "ConnectWise",
+   "product": "ScreenConnect",
+   "added": "2024-02-22",
+   "ransomware": "Known",
+   "sources": [
+    "Sysmon file events (IDs 11, 15, 23, 26)",
+    "Network intrusion detection (Suricata)",
+    "Web server access logs (Nginx, Apache, IIS)",
+    "File and object access (4663)"
+   ],
+   "rules": 4
+  },
+  {
+   "cve": "CVE-2024-21893",
+   "vendor": "Ivanti",
+   "product": "Connect Secure, Policy Secure, and Neurons",
+   "added": "2024-01-31",
+   "ransomware": "Known",
+   "sources": [
+    "Network intrusion detection (Suricata)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2023-22527",
+   "vendor": "Atlassian",
+   "product": "Confluence Data Center and Server",
+   "added": "2024-01-24",
+   "ransomware": "Known",
+   "sources": [
+    "Network intrusion detection (Suricata)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2023-35082",
+   "vendor": "Ivanti",
+   "product": "Endpoint Manager Mobile (EPMM) and MobileIron Core",
+   "added": "2024-01-18",
+   "ransomware": "Known",
+   "sources": [
+    "Network intrusion detection (Suricata)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2024-21887",
+   "vendor": "Ivanti",
+   "product": "Connect Secure and Policy Secure",
+   "added": "2024-01-10",
+   "ransomware": "Known",
+   "sources": [
+    "Network intrusion detection (Suricata)"
+   ],
+   "rules": 3
+  },
+  {
+   "cve": "CVE-2023-46805",
+   "vendor": "Ivanti",
+   "product": "Connect Secure and Policy Secure",
+   "added": "2024-01-10",
+   "ransomware": "Known",
+   "sources": [
+    "Network intrusion detection (Suricata)"
+   ],
+   "rules": 3
+  },
+  {
+   "cve": "CVE-2023-29357",
+   "vendor": "Microsoft",
+   "product": "SharePoint Server",
+   "added": "2024-01-10",
+   "ransomware": "Known",
+   "sources": [
+    "Network intrusion detection (Suricata)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2023-36847",
+   "vendor": "Juniper",
+   "product": "Junos OS",
+   "added": "2023-11-13",
+   "ransomware": "Unknown",
+   "sources": [
+    "Network intrusion detection (Suricata)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2023-36846",
+   "vendor": "Juniper",
+   "product": "Junos OS",
+   "added": "2023-11-13",
+   "ransomware": "Unknown",
+   "sources": [
+    "Network intrusion detection (Suricata)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2023-36845",
+   "vendor": "Juniper",
+   "product": "Junos OS",
+   "added": "2023-11-13",
+   "ransomware": "Unknown",
+   "sources": [
+    "Network intrusion detection (Suricata)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2023-36844",
+   "vendor": "Juniper",
+   "product": "Junos OS",
+   "added": "2023-11-13",
+   "ransomware": "Unknown",
+   "sources": [
+    "Network intrusion detection (Suricata)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2023-22518",
+   "vendor": "Atlassian",
+   "product": "Confluence Data Center and Server",
+   "added": "2023-11-07",
+   "ransomware": "Known",
+   "sources": [
+    "Web server access logs (Nginx, Apache, IIS)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2023-46747",
+   "vendor": "F5",
+   "product": "BIG-IP Configuration Utility",
+   "added": "2023-10-31",
+   "ransomware": "Known",
+   "sources": [
+    "Network intrusion detection (Suricata)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2023-20198",
+   "vendor": "Cisco",
+   "product": "IOS XE Web UI",
+   "added": "2023-10-16",
+   "ransomware": "Unknown",
+   "sources": [
+    "Network intrusion detection (Suricata)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2023-40044",
+   "vendor": "Progress",
+   "product": "WS_FTP Server",
+   "added": "2023-10-05",
+   "ransomware": "Known",
+   "sources": [
+    "Network intrusion detection (Suricata)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2023-42793",
+   "vendor": "JetBrains",
+   "product": "TeamCity",
+   "added": "2023-10-04",
+   "ransomware": "Known",
+   "sources": [
+    "Network intrusion detection (Suricata)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2023-38831",
+   "vendor": "RARLAB",
+   "product": "WinRAR",
+   "added": "2023-08-24",
+   "ransomware": "Known",
+   "sources": [
+    "Windows process creation with command line (Security 4688)",
+    "Sysmon process creation (Event ID 1)",
+    "CrowdStrike Falcon raw telemetry (ProcessRollup2)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2023-24489",
+   "vendor": "Citrix",
+   "product": "Content Collaboration",
+   "added": "2023-08-16",
+   "ransomware": "Unknown",
+   "sources": [
+    "Network intrusion detection (Suricata)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2023-35078",
+   "vendor": "Ivanti",
+   "product": "Endpoint Manager Mobile (EPMM)",
+   "added": "2023-07-25",
+   "ransomware": "Known",
+   "sources": [
+    "Network intrusion detection (Suricata)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2023-29298",
+   "vendor": "Adobe",
+   "product": "ColdFusion",
+   "added": "2023-07-20",
+   "ransomware": "Unknown",
+   "sources": [
+    "Network intrusion detection (Suricata)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2023-3519",
+   "vendor": "Citrix",
+   "product": "NetScaler ADC and NetScaler Gateway",
+   "added": "2023-07-19",
+   "ransomware": "Known",
+   "sources": [
+    "Palo Alto threat and traffic logs"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2023-20867",
+   "vendor": "VMware",
+   "product": "Tools",
+   "added": "2023-06-23",
+   "ransomware": "Known",
+   "sources": [
+    "Windows process creation with command line (Security 4688)",
+    "Sysmon process creation (Event ID 1)",
+    "CrowdStrike Falcon raw telemetry (ProcessRollup2)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2023-20887",
+   "vendor": "VMware",
+   "product": "Aria Operations for Networks",
+   "added": "2023-06-22",
+   "ransomware": "Unknown",
+   "sources": [
+    "Palo Alto threat and traffic logs"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2023-26360",
+   "vendor": "Adobe",
+   "product": "ColdFusion",
+   "added": "2023-03-15",
+   "ransomware": "Unknown",
+   "sources": [
+    "Network intrusion detection (Suricata)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2023-23397",
+   "vendor": "Microsoft",
+   "product": "Office",
+   "added": "2023-03-14",
+   "ransomware": "Unknown",
+   "sources": [
+    "Windows process creation with command line (Security 4688)",
+    "Sysmon process creation (Event ID 1)",
+    "CrowdStrike Falcon raw telemetry (ProcessRollup2)",
+    "Sysmon network and DNS (IDs 3, 22)"
+   ],
+   "rules": 2
+  },
+  {
+   "cve": "CVE-2022-40684",
+   "vendor": "Fortinet",
+   "product": "Multiple Products",
+   "added": "2022-10-11",
+   "ransomware": "Known",
+   "sources": [
+    "Palo Alto threat and traffic logs"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2022-41082",
+   "vendor": "Microsoft",
+   "product": "Exchange Server",
+   "added": "2022-09-30",
+   "ransomware": "Known",
+   "sources": [
+    "Web server access logs (Nginx, Apache, IIS)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2022-41040",
+   "vendor": "Microsoft",
+   "product": "Exchange Server",
+   "added": "2022-09-30",
+   "ransomware": "Known",
+   "sources": [
+    "Web server access logs (Nginx, Apache, IIS)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2021-4034",
+   "vendor": "Red Hat",
+   "product": "Polkit",
+   "added": "2022-06-27",
+   "ransomware": "Known",
+   "sources": [
+    "Sysmon for Linux (IDs 1, 3, 5, 11)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2022-30190",
+   "vendor": "Microsoft",
+   "product": "Windows",
+   "added": "2022-06-14",
+   "ransomware": "Known",
+   "sources": [
+    "Windows process creation with command line (Security 4688)",
+    "Sysmon process creation (Event ID 1)",
+    "CrowdStrike Falcon raw telemetry (ProcessRollup2)"
+   ],
+   "rules": 2
+  },
+  {
+   "cve": "CVE-2022-26134",
+   "vendor": "Atlassian",
+   "product": "Confluence Server/Data Center",
+   "added": "2022-06-02",
+   "ransomware": "Known",
+   "sources": [
+    "Palo Alto threat and traffic logs"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2022-1388",
+   "vendor": "F5",
+   "product": "BIG-IP",
+   "added": "2022-05-10",
+   "ransomware": "Known",
+   "sources": [
+    "Palo Alto threat and traffic logs"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2022-22954",
+   "vendor": "VMware",
+   "product": "Workspace ONE Access and Identity Manager",
+   "added": "2022-04-14",
+   "ransomware": "Known",
+   "sources": [
+    "Palo Alto threat and traffic logs"
+   ],
+   "rules": 2
+  },
+  {
+   "cve": "CVE-2021-42287",
+   "vendor": "Microsoft",
+   "product": "Active Directory",
+   "added": "2022-04-11",
+   "ransomware": "Known",
+   "sources": [
+    "AD account and group management (4720 to 4781)",
+    "Kerberos ticket events (4768, 4769, 4771)"
+   ],
+   "rules": 2
+  },
+  {
+   "cve": "CVE-2021-42278",
+   "vendor": "Microsoft",
+   "product": "Active Directory",
+   "added": "2022-04-11",
+   "ransomware": "Known",
+   "sources": [
+    "AD account and group management (4720 to 4781)",
+    "Kerberos ticket events (4768, 4769, 4771)"
+   ],
+   "rules": 2
+  },
+  {
+   "cve": "CVE-2021-31166",
+   "vendor": "Microsoft",
+   "product": "HTTP Protocol Stack",
+   "added": "2022-04-06",
+   "ransomware": "Unknown",
+   "sources": [
+    "Windows process creation with command line (Security 4688)",
+    "Sysmon process creation (Event ID 1)",
+    "Cisco Secure Client endpoint and network visibility"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2022-22965",
+   "vendor": "VMware",
+   "product": "Spring Framework",
+   "added": "2022-04-04",
+   "ransomware": "Unknown",
+   "sources": [
+    "Sysmon for Linux (IDs 1, 3, 5, 11)",
+    "Web server access logs (Nginx, Apache, IIS)"
+   ],
+   "rules": 3
+  },
+  {
+   "cve": "CVE-2022-0543",
+   "vendor": "Redis",
+   "product": "Debian-specific Redis Servers",
+   "added": "2022-03-28",
+   "ransomware": "Unknown",
+   "sources": [
+    "Sysmon for Linux (IDs 1, 3, 5, 11)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2021-41379",
+   "vendor": "Microsoft",
+   "product": "Windows",
+   "added": "2022-03-03",
+   "ransomware": "Known",
+   "sources": [
+    "Sysmon driver and image loads (IDs 6, 7)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2021-36934",
+   "vendor": "Microsoft",
+   "product": "Windows",
+   "added": "2022-02-10",
+   "ransomware": "Unknown",
+   "sources": [
+    "PowerShell script block logging (4104)",
+    "File and object access (4663)"
+   ],
+   "rules": 2
+  },
+  {
+   "cve": "CVE-2021-44228",
+   "vendor": "Apache",
+   "product": "Log4j2",
+   "added": "2021-12-10",
+   "ransomware": "Known",
+   "sources": [
+    "Windows process creation with command line (Security 4688)",
+    "Sysmon process creation (Event ID 1)",
+    "Sysmon for Linux (IDs 1, 3, 5, 11)",
+    "Web server access logs (Nginx, Apache, IIS)",
+    "Firewall logs (Cisco Secure Firewall, ASA)",
+    "CrowdStrike Falcon raw telemetry (ProcessRollup2)",
+    "Cisco Secure Client endpoint and network visibility",
+    "Sysmon network and DNS (IDs 3, 22)",
+    "Palo Alto threat and traffic logs"
+   ],
+   "rules": 6
+  },
+  {
+   "cve": "CVE-2021-40444",
+   "vendor": "Microsoft",
+   "product": "MSHTML",
+   "added": "2021-11-03",
+   "ransomware": "Known",
+   "sources": [
+    "Windows process creation with command line (Security 4688)",
+    "Sysmon process creation (Event ID 1)",
+    "Sysmon file events (IDs 11, 15, 23, 26)",
+    "CrowdStrike Falcon raw telemetry (ProcessRollup2)",
+    "Cisco Secure Client endpoint and network visibility",
+    "Sysmon driver and image loads (IDs 6, 7)"
+   ],
+   "rules": 6
+  },
+  {
+   "cve": "CVE-2021-36942",
+   "vendor": "Microsoft",
+   "product": "Windows",
+   "added": "2021-11-03",
+   "ransomware": "Known",
+   "sources": [
+    "AD account and group management (4720 to 4781)",
+    "Kerberos ticket events (4768, 4769, 4771)",
+    "File share access (5140, 5145)"
+   ],
+   "rules": 2
+  },
+  {
+   "cve": "CVE-2021-34527",
+   "vendor": "Microsoft",
+   "product": "Windows",
+   "added": "2021-11-03",
+   "ransomware": "Known",
+   "sources": [
+    "Windows process creation with command line (Security 4688)",
+    "Sysmon process creation (Event ID 1)",
+    "Sysmon file events (IDs 11, 15, 23, 26)",
+    "CrowdStrike Falcon raw telemetry (ProcessRollup2)",
+    "Cisco Secure Client endpoint and network visibility",
+    "Sysmon network and DNS (IDs 3, 22)",
+    "Sysmon driver and image loads (IDs 6, 7)",
+    "Sysmon process access, remote threads and pipes (IDs 8, 10, 17, 18)"
+   ],
+   "rules": 7
+  },
+  {
+   "cve": "CVE-2021-34523",
+   "vendor": "Microsoft",
+   "product": "Exchange Server",
+   "added": "2021-11-03",
+   "ransomware": "Known",
+   "sources": [
+    "Web server access logs (Nginx, Apache, IIS)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2021-34473",
+   "vendor": "Microsoft",
+   "product": "Exchange Server",
+   "added": "2021-11-03",
+   "ransomware": "Known",
+   "sources": [
+    "Web server access logs (Nginx, Apache, IIS)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2021-31207",
+   "vendor": "Microsoft",
+   "product": "Exchange Server",
+   "added": "2021-11-03",
+   "ransomware": "Known",
+   "sources": [
+    "Web server access logs (Nginx, Apache, IIS)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2020-1472",
+   "vendor": "Microsoft",
+   "product": "Netlogon",
+   "added": "2021-11-03",
+   "ransomware": "Known",
+   "sources": [
+    "AD account and group management (4720 to 4781)"
+   ],
+   "rules": 1
+  },
+  {
+   "cve": "CVE-2018-0171",
+   "vendor": "Cisco",
+   "product": "IOS and IOS XE",
+   "added": "2021-11-03",
+   "ransomware": "Unknown",
+   "sources": [
+    "Cisco IOS device logs"
+   ],
+   "rules": 5
+  }
+ ],
+ "sigma": {
+  "rules": 3779,
+  "mapped": 3204,
+  "techniques": 398,
+  "retired_or_unknown_technique_ids": 0,
+  "unmapped": [
+   {
+    "logsource": "macos / process_creation",
+    "rules": 70
+   },
+   {
+    "logsource": "windows / security",
+    "rules": 61
+   },
+   {
+    "logsource": "proxy",
+    "rules": 56
+   },
+   {
+    "logsource": "azure / activitylogs",
+    "rules": 35
+   },
+   {
+    "logsource": "windows / ps_module",
+    "rules": 34
+   },
+   {
+    "logsource": "windows / application",
+    "rules": 32
+   },
+   {
+    "logsource": "opencanary / application",
+    "rules": 24
+   },
+   {
+    "logsource": "windows / system",
+    "rules": 23
+   },
+   {
+    "logsource": "rpc_firewall / application",
+    "rules": 17
+   },
+   {
+    "logsource": "linux",
+    "rules": 16
+   },
+   {
+    "logsource": "bitbucket / audit",
+    "rules": 14
+   },
+   {
+    "logsource": "windows / file_access",
+    "rules": 13
+   },
+   {
+    "logsource": "dns",
+    "rules": 12
+   },
+   {
+    "logsource": "windows / ps_classic_start",
+    "rules": 11
+   },
+   {
+    "logsource": "windows / appxdeployment-server",
+    "rules": 10
+   }
+  ]
+ },
  "attack_version": "20.2",
  "totals": {
   "rules_all": 2267,
   "rules_production": 2162,
   "techniques": 374,
+  "techniques_all": 471,
   "distinct_cves": 123,
   "retired_technique_ids": [],
   "unknown_technique_ids": [],
@@ -198,6 +1260,34 @@
    "verify": "Run auditpol /get /subcategory:\"Process Creation\". Open a recent 4688 event and confirm the Process Command Line field is filled in.",
    "why": "Largest single unlock that needs no agent. Without the command line setting most of these rules cannot match.",
    "volume": "Medium",
+   "effort": "Low",
+   "cost": "Built in",
+   "investigate": "What ran, when, under which account, with what arguments, and which process started it. The backbone of any host timeline.",
+   "starter": true,
+   "sigma_rules": 1426,
+   "sigma_high": 778,
+   "sigma_new": 0,
+   "techniques_all": 275,
+   "kev_cves": [
+    "CVE-2026-145705",
+    "CVE-2026-105519",
+    "CVE-2026-142748",
+    "CVE-2026-109618",
+    "CVE-2026-109619",
+    "CVE-2026-33825",
+    "CVE-2025-59287",
+    "CVE-2025-31161",
+    "CVE-2025-26633",
+    "CVE-2024-37085",
+    "CVE-2023-38831",
+    "CVE-2023-20867",
+    "CVE-2023-23397",
+    "CVE-2022-30190",
+    "CVE-2021-31166",
+    "CVE-2021-44228",
+    "CVE-2021-34527",
+    "CVE-2021-40444"
+   ],
    "rules": 491,
    "alert_grade": 257,
    "anomaly": 168,
@@ -324,6 +1414,17 @@
    "verify": "Run any PowerShell command, then find it in event 4104 in the Microsoft-Windows-PowerShell/Operational log.",
    "why": "No other source in the library covers these rules. Scripts can contain secrets, so restrict who can read this log.",
    "volume": "Medium",
+   "effort": "Low",
+   "cost": "Built in",
+   "investigate": "The actual script content that ran, including code that was obfuscated or downloaded and never saved to disk.",
+   "starter": true,
+   "sigma_rules": 181,
+   "sigma_high": 58,
+   "sigma_new": 0,
+   "techniques_all": 146,
+   "kev_cves": [
+    "CVE-2021-36934"
+   ],
    "rules": 126,
    "alert_grade": 71,
    "anomaly": 39,
@@ -432,6 +1533,22 @@
    "verify": "Run auditpol /get /category:\"Account Management\" on a domain controller. Create and delete a test account and confirm 4720 and 4726.",
    "why": "37 of 48 are alert-grade. Covers rogue accounts, privileged group changes and password resets.",
    "volume": "Low",
+   "effort": "Low",
+   "cost": "Built in",
+   "investigate": "Who created, enabled or changed an account, who was added to a privileged group, and when.",
+   "starter": true,
+   "sigma_rules": 15,
+   "sigma_high": 7,
+   "sigma_new": 0,
+   "techniques_all": 25,
+   "kev_cves": [
+    "CVE-2026-33825",
+    "CVE-2024-37085",
+    "CVE-2021-42278",
+    "CVE-2021-42287",
+    "CVE-2020-1472",
+    "CVE-2021-36942"
+   ],
    "rules": 48,
    "alert_grade": 37,
    "anomaly": 9,
@@ -553,6 +1670,17 @@
    "verify": "Change an attribute on a test object and confirm event 5136 on the domain controller.",
    "why": "28 of 30 are alert-grade. Covers Group Policy tampering, replication abuse and AD persistence. The policy alone logs nothing without SACLs.",
    "volume": "Medium",
+   "effort": "Medium",
+   "cost": "Built in",
+   "investigate": "Exactly which directory attribute or Group Policy object changed, the old and new values, and who changed it.",
+   "starter": false,
+   "sigma_rules": 16,
+   "sigma_high": 8,
+   "sigma_new": 0,
+   "techniques_all": 24,
+   "kev_cves": [
+    "CVE-2025-33073"
+   ],
    "rules": 30,
    "alert_grade": 28,
    "anomaly": 2,
@@ -641,6 +1769,15 @@
    "verify": "Install a test service and confirm event 7045 arrives.",
    "why": "A cheap win with no policy change. Catches malicious service installs used for persistence and lateral movement.",
    "volume": "Low",
+   "effort": "Low",
+   "cost": "Built in",
+   "investigate": "Which services were installed or reconfigured, with the binary path, which often names the attacker's tool.",
+   "starter": true,
+   "sigma_rules": 49,
+   "sigma_high": 31,
+   "sigma_new": 0,
+   "techniques_all": 25,
+   "kev_cves": [],
    "rules": 16,
    "alert_grade": 10,
    "anomaly": 5,
@@ -706,6 +1843,15 @@
    "verify": "Clear the Security log on a test host and confirm event 1102 arrives.",
    "why": "Few rules but high signal: an attacker covering tracks.",
    "volume": "Low",
+   "effort": "Low",
+   "cost": "Built in",
+   "investigate": "Whether and when logging was switched off or logs were cleared, and by which account. Marks the gap in every other timeline.",
+   "starter": true,
+   "sigma_rules": 5,
+   "sigma_high": 3,
+   "sigma_new": 0,
+   "techniques_all": 4,
+   "kev_cves": [],
    "rules": 5,
    "alert_grade": 3,
    "anomaly": 1,
@@ -757,6 +1903,15 @@
    "verify": "In Exchange Online PowerShell: Get-AdminAuditLogConfig | Format-List UnifiedAuditLogIngestionEnabled should return True.",
    "why": "53 of 76 are alert-grade. Covers mailbox forwarding rules, application consent and admin role changes.",
    "volume": "Medium",
+   "effort": "Low",
+   "cost": "Included with Microsoft 365; longer retention depends on licence",
+   "investigate": "Mailbox access, inbox rule changes, file downloads and sharing, and administrator actions. The main evidence source for business email compromise.",
+   "starter": true,
+   "sigma_rules": 21,
+   "sigma_high": 2,
+   "sigma_new": 0,
+   "techniques_all": 43,
+   "kev_cves": [],
    "rules": 76,
    "alert_grade": 53,
    "anomaly": 22,
@@ -874,6 +2029,15 @@
    "verify": "Confirm both categories are ticked in the diagnostic setting and that a test sign-in arrives.",
    "why": "48 of 59 are alert-grade. Export of sign-in logs can depend on the licence tier, so confirm for the tenant.",
    "volume": "Medium",
+   "effort": "Low",
+   "cost": "Export of sign-in logs depends on licence tier",
+   "investigate": "Where each sign-in came from, whether MFA was satisfied, which application was used, and which consent or role changes followed.",
+   "starter": true,
+   "sigma_rules": 89,
+   "sigma_high": 50,
+   "sigma_new": 0,
+   "techniques_all": 41,
+   "kev_cves": [],
    "rules": 59,
    "alert_grade": 48,
    "anomaly": 6,
@@ -1005,6 +2169,15 @@
    "verify": "Run aws cloudtrail describe-trails, then aws cloudtrail get-trail-status and confirm IsLogging is true.",
    "why": "Largest cloud rule set in the library. Check which rules need data events before paying for them.",
    "volume": "Medium",
+   "effort": "Low",
+   "cost": "Storage is charged; data events cost extra",
+   "investigate": "Which identity made each API call, from which address, and what it changed. Lets you scope a stolen access key.",
+   "starter": true,
+   "sigma_rules": 58,
+   "sigma_high": 16,
+   "sigma_new": 0,
+   "techniques_all": 63,
+   "kev_cves": [],
    "rules": 110,
    "alert_grade": 58,
    "anomaly": 37,
@@ -1193,6 +2366,15 @@
    "verify": "Run esxcli system syslog config get and confirm the remote host is listed, then check events arrive.",
    "why": "18 of 23 are alert-grade. Hypervisors are a common ransomware target and usually run no endpoint agent.",
    "volume": "Low",
+   "effort": "Low",
+   "cost": "Built in",
+   "investigate": "Logins to the host, shell and SSH being enabled, and virtual machines being powered off or encrypted, on systems that carry no endpoint agent.",
+   "starter": false,
+   "sigma_rules": 0,
+   "sigma_high": 0,
+   "sigma_new": 0,
+   "techniques_all": 20,
+   "kev_cves": [],
    "rules": 23,
    "alert_grade": 18,
    "anomaly": 5,
@@ -1265,6 +2447,75 @@
    "new_cves": []
   },
   {
+   "id": "logon-and-credential",
+   "priority": 1,
+   "name": "Logon and credential validation (4624, 4625, 4648, 4672, 4776)",
+   "environment": "Windows and Active Directory",
+   "turn_on": "Advanced Audit Policy > Logon/Logoff: Audit Logon and Audit Special Logon. Account Logon: Audit Credential Validation.",
+   "verify": "Run auditpol /get /category:\"Logon/Logoff\". Fail a logon on purpose and confirm event 4625.",
+   "why": "Password spraying and lateral movement. Needed for almost every investigation even where no rule fires.",
+   "volume": "High",
+   "effort": "Low",
+   "cost": "Built in",
+   "investigate": "Who logged on to what, from where, by which logon type, and what failed. Needed to trace lateral movement and scope compromised accounts.",
+   "starter": true,
+   "sigma_rules": 20,
+   "sigma_high": 9,
+   "sigma_new": 0,
+   "techniques_all": 29,
+   "kev_cves": [],
+   "rules": 22,
+   "alert_grade": 15,
+   "anomaly": 6,
+   "hunting": 1,
+   "cve_rules": 0,
+   "cves": [],
+   "techniques": 11,
+   "tactics": [
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 1
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 1
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 18
+    },
+    {
+     "id": "discovery",
+     "name": "Discovery",
+     "rules": 1
+    },
+    {
+     "id": "lateral-movement",
+     "name": "Lateral Movement",
+     "rules": 2
+    }
+   ],
+   "data_components": [
+    "Application Log Content",
+    "Logon Session Creation",
+    "Logon Session Metadata",
+    "User Account Authentication",
+    "User Account Metadata"
+   ],
+   "splunk_sources": [
+    "Windows Event Log Security 4624",
+    "Windows Event Log Security 4625",
+    "Windows Event Log Security 4648",
+    "Windows Event Log Security 4672",
+    "Windows Event Log Security 4776"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
    "id": "sysmon-process-creation",
    "priority": 2,
    "name": "Sysmon process creation (Event ID 1)",
@@ -1273,6 +2524,35 @@
    "verify": "Run sysmon -c to print the active configuration. Check Microsoft-Windows-Sysmon/Operational for Event ID 1.",
    "why": "Overlaps with 4688: 488 rules run on either. Sysmon adds file hashes and the parent command line.",
    "volume": "Medium",
+   "effort": "Medium",
+   "cost": "Free tool; needs deployment and upkeep",
+   "investigate": "Everything 4688 gives plus file hashes and the parent command line, which let you match known malware and rebuild process trees.",
+   "starter": false,
+   "sigma_rules": 1426,
+   "sigma_high": 778,
+   "sigma_new": 0,
+   "techniques_all": 281,
+   "kev_cves": [
+    "CVE-2026-145705",
+    "CVE-2026-105519",
+    "CVE-2026-142748",
+    "CVE-2026-109618",
+    "CVE-2026-109619",
+    "CVE-2026-33825",
+    "CVE-2025-59287",
+    "CVE-2025-33073",
+    "CVE-2025-31161",
+    "CVE-2025-26633",
+    "CVE-2024-37085",
+    "CVE-2023-38831",
+    "CVE-2023-20867",
+    "CVE-2023-23397",
+    "CVE-2022-30190",
+    "CVE-2021-31166",
+    "CVE-2021-44228",
+    "CVE-2021-34527",
+    "CVE-2021-40444"
+   ],
    "rules": 561,
    "alert_grade": 291,
    "anomaly": 203,
@@ -1405,6 +2685,15 @@
    "verify": "Change a monitored value such as a Run key on a test host and confirm Event ID 13.",
    "why": "Persistence and security tool tampering. Most of these rules have no alternative source in the library.",
    "volume": "Medium",
+   "effort": "Medium",
+   "cost": "Free tool; needs deployment and upkeep",
+   "investigate": "Which process set which registry value, used to find persistence and disabled security controls.",
+   "starter": false,
+   "sigma_rules": 280,
+   "sigma_high": 159,
+   "sigma_new": 0,
+   "techniques_all": 107,
+   "kev_cves": [],
    "rules": 183,
    "alert_grade": 112,
    "anomaly": 63,
@@ -1495,6 +2784,22 @@
    "verify": "Create a test executable in a monitored folder and confirm Event ID 11.",
    "why": "Dropped payloads, ransom notes and evidence deletion.",
    "volume": "Medium",
+   "effort": "Medium",
+   "cost": "Free tool; needs deployment and upkeep",
+   "investigate": "Which process wrote or deleted which file, and when. Shows payload drops, staging and clean-up.",
+   "starter": false,
+   "sigma_rules": 244,
+   "sigma_high": 140,
+   "sigma_new": 0,
+   "techniques_all": 126,
+   "kev_cves": [
+    "CVE-2024-1708",
+    "CVE-2026-33825",
+    "CVE-2025-53770",
+    "CVE-2024-1709",
+    "CVE-2021-34527",
+    "CVE-2021-40444"
+   ],
    "rules": 104,
    "alert_grade": 52,
    "anomaly": 43,
@@ -1596,66 +2901,6 @@
    "new_cves": []
   },
   {
-   "id": "logon-and-credential",
-   "priority": 2,
-   "name": "Logon and credential validation (4624, 4625, 4648, 4672, 4776)",
-   "environment": "Windows and Active Directory",
-   "turn_on": "Advanced Audit Policy > Logon/Logoff: Audit Logon and Audit Special Logon. Account Logon: Audit Credential Validation.",
-   "verify": "Run auditpol /get /category:\"Logon/Logoff\". Fail a logon on purpose and confirm event 4625.",
-   "why": "Password spraying and lateral movement. Needed for almost every investigation even where no rule fires.",
-   "volume": "High",
-   "rules": 22,
-   "alert_grade": 15,
-   "anomaly": 6,
-   "hunting": 1,
-   "cve_rules": 0,
-   "cves": [],
-   "techniques": 11,
-   "tactics": [
-    {
-     "id": "initial-access",
-     "name": "Initial Access",
-     "rules": 1
-    },
-    {
-     "id": "defense-impairment",
-     "name": "Defense Impairment",
-     "rules": 1
-    },
-    {
-     "id": "credential-access",
-     "name": "Credential Access",
-     "rules": 18
-    },
-    {
-     "id": "discovery",
-     "name": "Discovery",
-     "rules": 1
-    },
-    {
-     "id": "lateral-movement",
-     "name": "Lateral Movement",
-     "rules": 2
-    }
-   ],
-   "data_components": [
-    "Application Log Content",
-    "Logon Session Creation",
-    "Logon Session Metadata",
-    "User Account Authentication",
-    "User Account Metadata"
-   ],
-   "splunk_sources": [
-    "Windows Event Log Security 4624",
-    "Windows Event Log Security 4625",
-    "Windows Event Log Security 4648",
-    "Windows Event Log Security 4672",
-    "Windows Event Log Security 4776"
-   ],
-   "new_rules": 0,
-   "new_cves": []
-  },
-  {
    "id": "kerberos",
    "priority": 2,
    "name": "Kerberos ticket events (4768, 4769, 4771)",
@@ -1664,6 +2909,19 @@
    "verify": "Run auditpol /get /category:\"Account Logon\" on a domain controller and confirm 4768 and 4769 events arrive.",
    "why": "Kerberoasting, AS-REP roasting and ticket abuse.",
    "volume": "High",
+   "effort": "Low",
+   "cost": "Built in",
+   "investigate": "Which account requested tickets for which service, from which address, and with what encryption type.",
+   "starter": false,
+   "sigma_rules": 6,
+   "sigma_high": 2,
+   "sigma_new": 0,
+   "techniques_all": 14,
+   "kev_cves": [
+    "CVE-2021-42278",
+    "CVE-2021-42287",
+    "CVE-2021-36942"
+   ],
    "rules": 17,
    "alert_grade": 10,
    "anomaly": 6,
@@ -1741,6 +2999,15 @@
    "verify": "Create a test scheduled task and confirm event 4698.",
    "why": "8 of 10 are alert-grade. A common persistence method.",
    "volume": "Low",
+   "effort": "Low",
+   "cost": "Built in",
+   "investigate": "Task name, command and creator for every scheduled task created or changed.",
+   "starter": false,
+   "sigma_rules": 10,
+   "sigma_high": 8,
+   "sigma_new": 0,
+   "techniques_all": 7,
+   "kev_cves": [],
    "rules": 10,
    "alert_grade": 8,
    "anomaly": 2,
@@ -1793,6 +3060,28 @@
    "verify": "Run systemctl status sysmon, then look for Event ID 1 records in syslog or the journal.",
    "why": "86 of 136 are anomaly-grade, so plan for aggregation or risk scoring, not one alert per hit.",
    "volume": "Medium",
+   "effort": "Medium",
+   "cost": "Free tool; needs deployment and upkeep",
+   "investigate": "Process, file and network activity on Linux hosts with command lines, in the same shape as Windows Sysmon.",
+   "starter": false,
+   "sigma_rules": 168,
+   "sigma_high": 72,
+   "sigma_new": 0,
+   "techniques_all": 113,
+   "kev_cves": [
+    "CVE-2026-145705",
+    "CVE-2026-105519",
+    "CVE-2026-142748",
+    "CVE-2026-111497",
+    "CVE-2026-109618",
+    "CVE-2026-109619",
+    "CVE-2026-24061",
+    "CVE-2025-32463",
+    "CVE-2021-4034",
+    "CVE-2022-22965",
+    "CVE-2022-0543",
+    "CVE-2021-44228"
+   ],
    "rules": 136,
    "alert_grade": 39,
    "anomaly": 86,
@@ -1935,6 +3224,21 @@
    "verify": "auditctl -s shows auditing enabled and auditctl -l lists the rules. Run a command and find it with ausearch -m EXECVE.",
    "why": "52 of 73 are anomaly-grade. Good option where an extra agent is not allowed.",
    "volume": "High",
+   "effort": "Medium",
+   "cost": "Built in",
+   "investigate": "Commands run, by which login user even after sudo or su, and changes to watched files.",
+   "starter": false,
+   "sigma_rules": 54,
+   "sigma_high": 13,
+   "sigma_new": 0,
+   "techniques_all": 69,
+   "kev_cves": [
+    "CVE-2026-123158",
+    "CVE-2026-111497",
+    "CVE-2026-109618",
+    "CVE-2026-109619",
+    "CVE-2026-31431"
+   ],
    "rules": 73,
    "alert_grade": 19,
    "anomaly": 52,
@@ -2050,6 +3354,45 @@
    "verify": "Trigger a harmless test signature and confirm the alert arrives.",
    "why": "29 of 39 are tied to specific CVEs. The fastest source for coverage of newly exploited vulnerabilities.",
    "volume": "Medium",
+   "effort": "High",
+   "cost": "Free software; needs a sensor and a tap or span port",
+   "investigate": "Exploit attempts against exposed services, with source address and payload indicators, including on devices that cannot run an agent.",
+   "starter": false,
+   "sigma_rules": 0,
+   "sigma_high": 0,
+   "sigma_new": 0,
+   "techniques_all": 12,
+   "kev_cves": [
+    "CVE-2026-109618",
+    "CVE-2026-109619",
+    "CVE-2024-1708",
+    "CVE-2024-27199",
+    "CVE-2025-33073",
+    "CVE-2025-53770",
+    "CVE-2025-5777",
+    "CVE-2025-31324",
+    "CVE-2024-29824",
+    "CVE-2024-27198",
+    "CVE-2024-1709",
+    "CVE-2024-21893",
+    "CVE-2023-22527",
+    "CVE-2023-35082",
+    "CVE-2023-29357",
+    "CVE-2023-46805",
+    "CVE-2024-21887",
+    "CVE-2023-36844",
+    "CVE-2023-36845",
+    "CVE-2023-36846",
+    "CVE-2023-36847",
+    "CVE-2023-46747",
+    "CVE-2023-20198",
+    "CVE-2023-40044",
+    "CVE-2023-42793",
+    "CVE-2023-24489",
+    "CVE-2023-35078",
+    "CVE-2023-29298",
+    "CVE-2023-26360"
+   ],
    "rules": 39,
    "alert_grade": 26,
    "anomaly": 11,
@@ -2146,6 +3489,32 @@
    "verify": "Request a unique test URL and find it in the collected logs.",
    "why": "16 of 27 are tied to specific CVEs. Covers exploitation attempts against public applications.",
    "volume": "High",
+   "effort": "Low",
+   "cost": "Built in",
+   "investigate": "Every request to an exposed application: source, path, status and size. Shows the first exploit request and any web shell use.",
+   "starter": false,
+   "sigma_rules": 87,
+   "sigma_high": 72,
+   "sigma_new": 1,
+   "techniques_all": 15,
+   "kev_cves": [
+    "CVE-2026-145705",
+    "CVE-2026-142748",
+    "CVE-2026-109618",
+    "CVE-2026-109619",
+    "CVE-2024-1708",
+    "CVE-2025-24813",
+    "CVE-2024-23897",
+    "CVE-2024-1709",
+    "CVE-2023-22518",
+    "CVE-2022-41040",
+    "CVE-2022-41082",
+    "CVE-2022-22965",
+    "CVE-2021-44228",
+    "CVE-2021-31207",
+    "CVE-2021-34473",
+    "CVE-2021-34523"
+   ],
    "rules": 27,
    "alert_grade": 11,
    "anomaly": 14,
@@ -2236,6 +3605,15 @@
    "verify": "Fail a sign-in on purpose and confirm the event arrives.",
    "why": "MFA fatigue, session hijacking and suspicious administrator activity.",
    "volume": "Low",
+   "effort": "Low",
+   "cost": "Included; retention is limited by the vendor",
+   "investigate": "Sign-ins, MFA events, and administrator and policy changes across every application behind single sign-on.",
+   "starter": false,
+   "sigma_rules": 23,
+   "sigma_high": 5,
+   "sigma_new": 0,
+   "techniques_all": 17,
+   "kev_cves": [],
    "rules": 17,
    "alert_grade": 6,
    "anomaly": 9,
@@ -2307,6 +3685,15 @@
    "verify": "Change and revert a test policy and confirm the administrator event arrives.",
    "why": "All 14 are alert-grade. Covers weakening of MFA policy.",
    "volume": "Low",
+   "effort": "Low",
+   "cost": "Included",
+   "investigate": "MFA approvals and denials per user and device, and any administrator change to MFA policy.",
+   "starter": false,
+   "sigma_rules": 1,
+   "sigma_high": 0,
+   "sigma_new": 0,
+   "techniques_all": 1,
+   "kev_cves": [],
    "rules": 14,
    "alert_grade": 14,
    "anomaly": 0,
@@ -2348,6 +3735,24 @@
    "verify": "Confirm each of the three event types arrives from every firewall.",
    "why": "37 of 58 are anomaly-grade. Connection logs are also essential for investigations.",
    "volume": "High",
+   "effort": "Medium",
+   "cost": "Included with the firewall; SIEM volume cost can be high",
+   "investigate": "Which internal host talked to which external address, when and how much. Essential for scoping data theft and command-and-control.",
+   "starter": false,
+   "sigma_rules": 2,
+   "sigma_high": 1,
+   "sigma_new": 0,
+   "techniques_all": 56,
+   "kev_cves": [
+    "CVE-2026-131524",
+    "CVE-2026-109618",
+    "CVE-2026-109619",
+    "CVE-2025-61884",
+    "CVE-2025-61882",
+    "CVE-2025-20333",
+    "CVE-2025-20362",
+    "CVE-2021-44228"
+   ],
    "rules": 58,
    "alert_grade": 18,
    "anomaly": 37,
@@ -2462,6 +3867,33 @@
    "verify": "Confirm ProcessRollup2 events arrive with the command line populated.",
    "why": "Runs nearly the same rules as 4688 or Sysmon ID 1. The standard alert feed alone does not.",
    "volume": "High",
+   "effort": "Medium",
+   "cost": "Paid add-on",
+   "investigate": "Full process telemetry from every sensor, beyond the alerts the console shows.",
+   "starter": false,
+   "sigma_rules": 0,
+   "sigma_high": 0,
+   "sigma_new": 0,
+   "techniques_all": 178,
+   "kev_cves": [
+    "CVE-2026-145705",
+    "CVE-2026-105519",
+    "CVE-2026-142748",
+    "CVE-2026-109618",
+    "CVE-2026-109619",
+    "CVE-2026-33825",
+    "CVE-2025-59287",
+    "CVE-2025-31161",
+    "CVE-2025-26633",
+    "CVE-2024-37085",
+    "CVE-2023-38831",
+    "CVE-2023-20867",
+    "CVE-2023-23397",
+    "CVE-2022-30190",
+    "CVE-2021-44228",
+    "CVE-2021-34527",
+    "CVE-2021-40444"
+   ],
    "rules": 481,
    "alert_grade": 250,
    "anomaly": 169,
@@ -2591,6 +4023,27 @@
    "verify": "Confirm process activity records arrive with the command line populated.",
    "why": "Another alternative source for the process creation rules. Cisco owns Splunk, so coverage here is deep.",
    "volume": "High",
+   "effort": "Medium",
+   "cost": "Licence dependent",
+   "investigate": "Process and network flow records from endpoints, including when they are off the corporate network.",
+   "starter": false,
+   "sigma_rules": 0,
+   "sigma_high": 0,
+   "sigma_new": 0,
+   "techniques_all": 174,
+   "kev_cves": [
+    "CVE-2026-145705",
+    "CVE-2026-105519",
+    "CVE-2026-142748",
+    "CVE-2026-109618",
+    "CVE-2026-109619",
+    "CVE-2025-26633",
+    "CVE-2024-37085",
+    "CVE-2021-31166",
+    "CVE-2021-44228",
+    "CVE-2021-34527",
+    "CVE-2021-40444"
+   ],
    "rules": 445,
    "alert_grade": 190,
    "anomaly": 194,
@@ -2712,6 +4165,21 @@
    "verify": "Resolve a test domain and confirm Event ID 22.",
    "why": "Command-and-control and DNS-based rules. Filter carefully because volume is high.",
    "volume": "High",
+   "effort": "High",
+   "cost": "Free tool; needs deployment and upkeep",
+   "investigate": "Which process made which network connection or DNS lookup. Links a suspicious address back to the program responsible.",
+   "starter": false,
+   "sigma_rules": 90,
+   "sigma_high": 38,
+   "sigma_new": 0,
+   "techniques_all": 75,
+   "kev_cves": [
+    "CVE-2026-33825",
+    "CVE-2025-33073",
+    "CVE-2023-23397",
+    "CVE-2021-44228",
+    "CVE-2021-34527"
+   ],
    "rules": 45,
    "alert_grade": 16,
    "anomaly": 23,
@@ -2819,6 +4287,19 @@
    "verify": "Confirm Event ID 7 appears for a monitored process.",
    "why": "DLL side-loading and vulnerable driver rules. Very high volume if unfiltered.",
    "volume": "High",
+   "effort": "High",
+   "cost": "Free tool; needs deployment and upkeep",
+   "investigate": "Which DLLs and drivers a process loaded, with hashes and signature status.",
+   "starter": false,
+   "sigma_rules": 136,
+   "sigma_high": 66,
+   "sigma_new": 0,
+   "techniques_all": 59,
+   "kev_cves": [
+    "CVE-2021-41379",
+    "CVE-2021-34527",
+    "CVE-2021-40444"
+   ],
    "rules": 40,
    "alert_grade": 15,
    "anomaly": 18,
@@ -2906,6 +4387,18 @@
    "verify": "Confirm Event ID 10 appears when a diagnostic tool reads a monitored process on a test host.",
    "why": "Credential dumping and process injection.",
    "volume": "Medium",
+   "effort": "Medium",
+   "cost": "Free tool; needs deployment and upkeep",
+   "investigate": "Which process opened or injected into another, including reads of LSASS memory.",
+   "starter": false,
+   "sigma_rules": 64,
+   "sigma_high": 40,
+   "sigma_new": 0,
+   "techniques_all": 38,
+   "kev_cves": [
+    "CVE-2026-33825",
+    "CVE-2021-34527"
+   ],
    "rules": 29,
    "alert_grade": 15,
    "anomaly": 11,
@@ -2979,6 +4472,19 @@
    "verify": "Open an audited file and confirm event 4663.",
    "why": "18 of 22 are anomaly-grade. Scope the SACLs narrowly or volume becomes unmanageable.",
    "volume": "High",
+   "effort": "High",
+   "cost": "Built in",
+   "investigate": "Who opened, changed or deleted specific audited files and folders.",
+   "starter": false,
+   "sigma_rules": 22,
+   "sigma_high": 9,
+   "sigma_new": 0,
+   "techniques_all": 29,
+   "kev_cves": [
+    "CVE-2024-1708",
+    "CVE-2024-1709",
+    "CVE-2021-36934"
+   ],
    "rules": 22,
    "alert_grade": 3,
    "anomaly": 18,
@@ -3061,6 +4567,17 @@
    "verify": "Open a file over a share and confirm event 5145.",
    "why": "Lateral movement over SMB. Event 5145 is very noisy on busy file servers.",
    "volume": "High",
+   "effort": "Medium",
+   "cost": "Built in",
+   "investigate": "Which account reached which file over a network share, and from which address.",
+   "starter": false,
+   "sigma_rules": 21,
+   "sigma_high": 13,
+   "sigma_new": 0,
+   "techniques_all": 19,
+   "kev_cves": [
+    "CVE-2021-36942"
+   ],
    "rules": 8,
    "alert_grade": 5,
    "anomaly": 2,
@@ -3139,6 +4656,15 @@
    "verify": "Check the Microsoft-Windows-NTLM/Operational log on a domain controller for event 8004.",
    "why": "Few rules, but this is also the data needed before NTLM can be retired.",
    "volume": "Medium",
+   "effort": "Low",
+   "cost": "Built in",
+   "investigate": "Which systems and accounts still authenticate with NTLM, and from where.",
+   "starter": false,
+   "sigma_rules": 3,
+   "sigma_high": 0,
+   "sigma_new": 0,
+   "techniques_all": 4,
+   "kev_cves": [],
    "rules": 5,
    "alert_grade": 1,
    "anomaly": 4,
@@ -3171,6 +4697,15 @@
    "verify": "Drop the EICAR test file on a test host and confirm event 1116.",
    "why": "Lets the SIEM correlate antivirus detections with everything else.",
    "volume": "Low",
+   "effort": "Low",
+   "cost": "Built in",
+   "investigate": "What the antivirus detected, where, and whether it was blocked, plus any time protection was turned off.",
+   "starter": false,
+   "sigma_rules": 17,
+   "sigma_high": 13,
+   "sigma_new": 0,
+   "techniques_all": 12,
+   "kev_cves": [],
    "rules": 8,
    "alert_grade": 4,
    "anomaly": 2,
@@ -3252,6 +4787,15 @@
    "verify": "Confirm scheduled query results arrive from each host.",
    "why": "Useful where Sysmon or auditd is not an option.",
    "volume": "Low",
+   "effort": "Medium",
+   "cost": "Free tool; needs deployment and upkeep",
+   "investigate": "Point-in-time host state: installed software, listening ports, logged-in users and persistence items.",
+   "starter": false,
+   "sigma_rules": 0,
+   "sigma_high": 0,
+   "sigma_new": 0,
+   "techniques_all": 17,
+   "kev_cves": [],
    "rules": 20,
    "alert_grade": 7,
    "anomaly": 13,
@@ -3333,6 +4877,18 @@
    "verify": "Fail an SSH login on purpose and find it in the collected logs.",
    "why": "8 of 9 are tied to specific CVEs.",
    "volume": "Medium",
+   "effort": "Low",
+   "cost": "Built in",
+   "investigate": "SSH logins and failures, sudo use, and service errors.",
+   "starter": false,
+   "sigma_rules": 7,
+   "sigma_high": 3,
+   "sigma_new": 0,
+   "techniques_all": 10,
+   "kev_cves": [
+    "CVE-2026-123158",
+    "CVE-2026-31431"
+   ],
    "rules": 9,
    "alert_grade": 3,
    "anomaly": 5,
@@ -3405,6 +4961,15 @@
    "verify": "Change and revert a test repository setting and confirm the event arrives.",
    "why": "All 18 are anomaly-grade. Covers tampering with code protection and pipelines.",
    "volume": "Low",
+   "effort": "Low",
+   "cost": "Streaming needs an Enterprise plan",
+   "investigate": "Who changed repository protections, secrets, deploy keys or workflows, and when.",
+   "starter": false,
+   "sigma_rules": 15,
+   "sigma_high": 4,
+   "sigma_new": 0,
+   "techniques_all": 15,
+   "kev_cves": [],
    "rules": 18,
    "alert_grade": 0,
    "anomaly": 18,
@@ -3446,6 +5011,15 @@
    "verify": "Create a test pod and find the request in the audit log.",
    "why": "All 15 are anomaly-grade. Coverage in this library is thin, so supplement from other rule sets.",
    "volume": "High",
+   "effort": "Medium",
+   "cost": "Built in; managed services charge for log storage",
+   "investigate": "Every API request: who created, changed or opened a shell in which workload.",
+   "starter": false,
+   "sigma_rules": 16,
+   "sigma_high": 0,
+   "sigma_new": 0,
+   "techniques_all": 16,
+   "kev_cves": [],
    "rules": 15,
    "alert_grade": 0,
    "anomaly": 15,
@@ -3509,6 +5083,15 @@
    "verify": "Fail a sign-in on purpose and confirm the event arrives.",
    "why": "Coverage in this library is thin, so supplement from other rule sets.",
    "volume": "Low",
+   "effort": "Low",
+   "cost": "Included",
+   "investigate": "Sign-ins, administrator changes and data access across Workspace and Google Cloud.",
+   "starter": false,
+   "sigma_rules": 26,
+   "sigma_high": 0,
+   "sigma_new": 0,
+   "techniques_all": 19,
+   "kev_cves": [],
    "rules": 10,
    "alert_grade": 4,
    "anomaly": 5,
@@ -3583,6 +5166,23 @@
    "verify": "Confirm both log types arrive from every firewall.",
    "why": "9 of 12 are tied to specific CVEs.",
    "volume": "High",
+   "effort": "Medium",
+   "cost": "Included with the firewall",
+   "investigate": "Threat signatures triggered and traffic allowed or denied, by source, destination and application.",
+   "starter": false,
+   "sigma_rules": 0,
+   "sigma_high": 0,
+   "sigma_new": 0,
+   "techniques_all": 8,
+   "kev_cves": [
+    "CVE-2023-3519",
+    "CVE-2023-20887",
+    "CVE-2022-40684",
+    "CVE-2022-26134",
+    "CVE-2022-1388",
+    "CVE-2022-22954",
+    "CVE-2021-44228"
+   ],
    "rules": 12,
    "alert_grade": 6,
    "anomaly": 3,
@@ -3656,6 +5256,19 @@
    "verify": "Request a unique test URL and find it in the http log.",
    "why": "20 of 21 are anomaly-grade. 10 are tied to specific CVEs.",
    "volume": "High",
+   "effort": "High",
+   "cost": "Free software; needs a sensor",
+   "investigate": "A searchable record of every connection, DNS lookup and HTTP request on the wire, independent of the endpoints.",
+   "starter": false,
+   "sigma_rules": 24,
+   "sigma_high": 8,
+   "sigma_new": 0,
+   "techniques_all": 30,
+   "kev_cves": [
+    "CVE-2026-111497",
+    "CVE-2026-109618",
+    "CVE-2026-109619"
+   ],
    "rules": 21,
    "alert_grade": 1,
    "anomaly": 20,
@@ -3718,6 +5331,17 @@
    "verify": "Make and revert a harmless configuration change and confirm the event arrives.",
    "why": "Network device compromise and configuration tampering.",
    "volume": "Low",
+   "effort": "Low",
+   "cost": "Built in",
+   "investigate": "Logins to network devices and the configuration commands entered.",
+   "starter": false,
+   "sigma_rules": 13,
+   "sigma_high": 4,
+   "sigma_new": 0,
+   "techniques_all": 51,
+   "kev_cves": [
+    "CVE-2018-0171"
+   ],
    "rules": 14,
    "alert_grade": 3,
    "anomaly": 10,
@@ -3810,6 +5434,15 @@
    "verify": "Send a test prompt and confirm the invocation record arrives.",
    "why": "A new area: nearly all rules are anomaly or hunting grade.",
    "volume": "Medium",
+   "effort": "Medium",
+   "cost": "Built in on most platforms; storage is charged",
+   "investigate": "Prompts and responses sent to models, which tools were called, and by which identity.",
+   "starter": false,
+   "sigma_rules": 0,
+   "sigma_high": 0,
+   "sigma_new": 0,
+   "techniques_all": 11,
+   "kev_cves": [],
    "rules": 22,
    "alert_grade": 1,
    "anomaly": 16,
