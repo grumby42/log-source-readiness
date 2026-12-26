@@ -1,0 +1,34 @@
+# Framework references. Titles and identifiers were checked against the publishers' own pages on 2026-12-26:
+#   CIS Controls v8.1 - https://cas.docs.cisecurity.org/en/latest/source/Controls8/
+#   NIST CSF 2.0 (NIST CSWP 29) - https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf
+# Which rows map to which reference is a hand-made judgement, not something either publisher states.
+references:
+  cis:
+    "8.2": Collect Audit Logs
+    "8.5": Collect Detailed Audit Logs
+    "8.6": Collect DNS Query Audit Logs
+    "8.7": Collect URL Request Audit Logs
+    "8.8": Collect Command-Line Audit Logs
+    "8.12": Collect Service Provider Logs
+  csf:
+    PR.PS-04: log records generated and available
+    DE.CM-01: networks and network services monitored
+    DE.CM-03: personnel activity and technology usage monitored
+    DE.CM-06: external service provider activity monitored
+    DE.CM-09: hardware, software, runtime environments and data monitored
+rows:
+  cis:
+    "8.5": [ad-directory-object, file-and-object, file-share]
+    "8.6": [sysmon-network, zeek]
+    "8.7": [web-server, zeek]
+    "8.8": [windows-process-creation, powershell-script-block, sysmon-process-creation, sysmon-for-linux, linux-auditd, crowdstrike, cisco-secure-client, cisco-ios]
+    "8.12": [microsoft-365-unified, microsoft-entra, aws-cloudtrail, okta, cisco-duo, github, google]
+  csf:
+    DE.CM-01: [network-intrusion, firewall-logs, palo-alto, zeek, cisco-ios, sysmon-network]
+    DE.CM-03: [logon-and-credential, kerberos, ntlm, ad-account-and-group, okta, cisco-duo, microsoft-entra, microsoft-365-unified, google, file-and-object, file-share]
+    DE.CM-06: [microsoft-365-unified, microsoft-entra, aws-cloudtrail, okta, cisco-duo, github, google]
+    DE.CM-09: [windows-process-creation, powershell-script-block, windows-system-log-service, audit-policy-change, ad-directory-object, sysmon-process-creation, sysmon-registry, sysmon-file, sysmon-network, sysmon-driver, sysmon-process-access, scheduled-task, sysmon-for-linux, linux-auditd, linux-syslog, osquery, microsoft-defender, vmware-esxi, crowdstrike, cisco-secure-client, kubernetes, web-server, ai-and-llm]
+# Every row also maps to CIS 8.2 and NIST CSF PR.PS-04.
+all_rows:
+  cis: ["8.2"]
+  csf: ["PR.PS-04"]

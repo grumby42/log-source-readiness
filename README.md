@@ -12,6 +12,10 @@ For each log source the page shows:
 - which known-exploited vulnerabilities (CISA KEV) have rules that need it
 - the MITRE ATT&CK tactics, techniques and data components it covers
 
+- the CIS Controls v8.1 safeguards and NIST CSF 2.0 subcategories it supports
+
+An investigation lookup shows which log sources the published rules depend on for nine incident types and for every named threat, malware family and campaign that Splunk groups rules under. Pack definitions are in `config/packs.yml` and use only labels the rule authors applied (analytic story names or ATT&CK technique IDs). Framework mappings are in `config/frameworks.yml`.
+
 A starter set marks the sources that need no new agents or sensors. Searching a CVE ID filters the checklist to the sources that matter for that vulnerability.
 
 ## What is here
@@ -49,6 +53,8 @@ python scripts/build.py --content /tmp/content --attack /tmp/enterprise-attack.j
 
 - Splunk: only rules with status `production` are counted.
 - Sigma: rules in `rules`, `rules-emerging-threats` and `rules-threat-hunting` are counted, matched to rows by log source and, for the Windows Security and System logs, by event ID. Sigma log sources that no row matches are listed under `sigma.unmapped` in `data.json`.
+- A rule is tied to a CVE, a named threat or an incident type only where its author labelled it that way. Unlabelled rules can still be relevant, and a label is not proof of detection.
+- Framework identifiers and titles were checked against the publishers' pages. Which row maps to which reference is this project's judgement. Use of the CIS Controls is subject to CIS's own licence terms.
 - Known-exploited means the CVE named on a rule is in the CISA KEV catalog on the build date.
 - The build stops without publishing if a source returns implausibly little data, and warns in the Actions log about malformed CVE IDs or retired ATT&CK technique IDs upstream.
 - "Rules unlocked" is the number of rules that can run on a source. Many rules accept several sources, so rows overlap and must not be added together.

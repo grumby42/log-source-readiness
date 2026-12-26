@@ -105,6 +105,8 @@ def main():
     ap.add_argument("--content", required=True)
     ap.add_argument("--attack", required=True)
     ap.add_argument("--config", default="config/sources.yml")
+    ap.add_argument("--packs", default="config/packs.yml")
+    ap.add_argument("--frameworks", default="config/frameworks.yml")
     ap.add_argument("--out", default="docs")
     ap.add_argument("--sigma", default="")
     ap.add_argument("--sigma-commit", default="")
@@ -162,6 +164,31 @@ def main():
             sys.exit(f"Only {len(kev)} KEV entries found; refusing to publish.")
     exploited = {}
 
+    fw = load_yaml(a.frameworks) if os.path.exists(a.frameworks) else {"references": {}, "rows": {}, "all_rows": {}}
+    row_ids = {s["id"] for s in cfg}
+    for kind, m in (fw.get("rows") or {}).items():
+        for ref, ids in m.items():
+            if ref not in fw["references"].get(kind, {}):
+                sys.exit(f"frameworks.yml: {kind} {ref} has no reference title")
+            bad = set(ids) - row_ids
+            if bad:
+                sys.exit(f"frameworks.yml: unknown row ids {sorted(bad)}")
+
+    def refs_for(kind, rid):
+        out = list((fw.get("all_rows") or {}).get(kind, []))
+        out += [ref for ref, ids in (fw.get("rows") or {}).get(kind, {}).items() if rid in ids]
+        return [{"id": r, "title": fw["references"][kind][r]} for r in out]
+
+    story_cat = {}
+    for f in glob.glob(os.path.join(a.content, "stories", "*.yml")):
+        try:
+            d = load_yaml(f)
+        except Exception:
+            continue
+        if isinstance(d, dict) and d.get("name"):
+            story_cat[d["name"]] = d.get("category") or []
+    rule_rows = collections.defaultdict(list)
+
     cutoff = (now - datetime.timedelta(days=a.recent_days)).date().isoformat()
     unknown_ids = set()
     matched_names = set()
@@ -176,6 +203,8 @@ def main():
                 rules.append(r)
                 names |= hit
         matched_names |= names
+        for r in rules:
+            rule_rows[id(r)].append(len(rows))
         types = collections.Counter(r.get("type") for r in rules)
         tac = collections.Counter()
         techs = set()
@@ -217,6 +246,7 @@ def main():
             "why": src["why"], "volume": src["volume"],
             "effort": src.get("effort", ""), "cost": src.get("cost", ""), "investigate": src.get("investigate", ""),
             "starter": bool(src.get("starter")),
+            "cis": refs_for("cis", src["id"]), "csf": refs_for("csf", src["id"]),
             "sigma_rules": len(srules),
             "sigma_high": sum(1 for sr in srules if sr["level"] in ("high", "critical")),
             "sigma_new": sum(1 for sr in srules if sr["date"].replace("/", "-") >= cutoff),
@@ -236,6 +266,56 @@ def main():
     recent_all = [r for r in prod if str(r.get("creation_date") or "") >= cutoff]
     cve_all = sorted({str(c) for r in prod for c in (r.get("cve") or [])})
     cve_bad = [c for c in cve_all if not re.fullmatch(r"CVE-(1999|20[0-9]{2})-[0-9]{4,7}", c) or int(c[4:8]) > now.year]
+    starter_idx = {i for i, r in enumerate(rows) if r["starter"]}
+
+    def summarise(rule_list):
+        per = collections.Counter()
+        alert = collections.Counter()
+        for r in rule_list:
+            for i in rule_rows.get(id(r), []):
+                per[i] += 1
+                if r.get("type") == "TTP":
+                    alert[i] += 1
+        return {"rules": len(rule_list),
+                "alert_grade": sum(1 for r in rule_list if r.get("type") == "TTP"),
+                "starter_rules": sum(1 for r in rule_list if starter_idx & set(rule_rows.get(id(r), []))),
+                "no_row": sum(1 for r in rule_list if not rule_rows.get(id(r))),
+                "kev_cves": sorted({c for r in rule_list for c in (r.get("cve") or []) if c in kev}),
+                "sources": [[i, n, alert[i]] for i, n in per.most_common()]}
+
+    by_story = collections.defaultdict(list)
+    for r in prod:
+        for st in r.get("analytic_story") or []:
+            by_story[st].append(r)
+    stories = []
+    for name in sorted(by_story, key=str.lower):
+        e = summarise(by_story[name])
+        e.update(name=name, category=story_cat.get(name, []))
+        stories.append(e)
+
+    packs = []
+    for pk in (load_yaml(a.packs).get("packs") if os.path.exists(a.packs) else []):
+        if pk.get("stories"):
+            missing = [n for n in pk["stories"] if n not in by_story]
+            if missing:
+                print(f"::warning::pack {pk['id']}: story names not found upstream: {', '.join(missing)}")
+            names = [n for n in pk["stories"] if n in by_story]
+            sel = {id(r): r for n in names for r in by_story[n]}
+            basis = "Rules Splunk assigned to these analytic stories: " + "; ".join(names)
+        elif pk.get("story_regex"):
+            rx = re.compile(pk["story_regex"])
+            names = sorted(n for n in by_story if rx.search(n))
+            sel = {id(r): r for n in names for r in by_story[n]}
+            basis = f"Rules Splunk assigned to the {len(names)} analytic stories whose name contains the pack keyword: " + "; ".join(names)
+        else:
+            want = set(pk.get("techniques") or [])
+            sel = {id(r): r for r in prod if want & set(r.get("mitre_attack_id") or [])}
+            basis = "Rules Splunk mapped to ATT&CK technique " + ", ".join(
+                f"{t} ({tech[t]['name']})" if t in tech else t for t in sorted(want))
+        e = summarise(list(sel.values()))
+        e.update(id=pk["id"], name=pk["name"], basis=basis)
+        packs.append(e)
+
     exploited_list = sorted(exploited.values(), key=lambda e: (e["added"] or "", e["cve"]), reverse=True)
     for e in exploited_list:
         e["rules"] = len(e["rules"])
@@ -253,6 +333,9 @@ def main():
              "commit": a.commit[:7], "commit_date": a.commit_date, "rules": len(prod)},
         ] + ([{"name": "Sigma", "url": "https://github.com/SigmaHQ/sigma", "license": "Detection Rule License 1.1",
                "commit": a.sigma_commit[:7], "commit_date": a.sigma_date, "rules": len(sigma_rules)}] if sigma_rules else []),
+        "packs": packs,
+        "stories": stories,
+        "frameworks": {"cis": "CIS Controls v8.1", "csf": "NIST CSF 2.0"},
         "kev": kev_meta,
         "exploited": exploited_list,
         "sigma": {"rules": len(sigma_rules), "mapped": sum(sigma_used), "techniques": len(sig_tech), "retired_or_unknown_technique_ids": len(sigma_retired),
@@ -280,13 +363,14 @@ def main():
                     "How to verify", "Why it matters", "What an investigator gets", "Effort", "Cost", "Starter set",
                     "Sigma rules", "Sigma high or critical", "Alert-grade rules", "Anomaly rules", "Hunting rules",
                     "CVE-linked rules", "Known-exploited CVEs", "ATT&CK techniques", "ATT&CK tactics",
-                    "ATT&CK data components", "Log volume"])
+                    "ATT&CK data components", "CIS Controls v8.1", "NIST CSF 2.0", "Log volume"])
         for r in rows:
             w.writerow([r["priority"], r["name"], r["environment"], "", r["rules"], r["turn_on"], r["verify"], r["why"],
                         r["investigate"], r["effort"], r["cost"], "Yes" if r["starter"] else "",
                         r["sigma_rules"], r["sigma_high"],
                         r["alert_grade"], r["anomaly"], r["hunting"], r["cve_rules"], "; ".join(r["kev_cves"]), r["techniques_all"],
-                        "; ".join(t["name"] for t in r["tactics"]), "; ".join(r["data_components"]), r["volume"]])
+                        "; ".join(t["name"] for t in r["tactics"]), "; ".join(r["data_components"]),
+                        "; ".join(x["id"] for x in r["cis"]), "; ".join(x["id"] for x in r["csf"]), r["volume"]])
     for label, items in (("retired ATT&CK IDs", data["totals"]["retired_technique_ids"]),
                          ("unknown ATT&CK IDs", data["totals"]["unknown_technique_ids"]),
                          ("malformed CVE IDs", cve_bad)):

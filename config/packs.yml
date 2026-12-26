@@ -1,0 +1,31 @@
+# Investigation packs. Each pack is defined only by labels the upstream authors put on their own rules:
+# Splunk analytic story names (exact), a pattern over story names, or MITRE ATT&CK technique IDs.
+# Nothing here assigns a rule to a pack by judgement.
+packs:
+- id: ransomware
+  name: Ransomware
+  story_regex: "(?i)ransomware"
+- id: m365-entra-account-takeover
+  name: Microsoft 365 and Entra account takeover
+  stories: ["Office 365 Account Takeover", "Office 365 Collection Techniques", "Office 365 Persistence Mechanisms", "Azure Active Directory Account Takeover", "Azure Active Directory Persistence", "Azure Active Directory Privilege Escalation"]
+- id: aws-account-compromise
+  name: AWS account compromise
+  stories: ["AWS Identity and Access Management Account Takeover", "AWS IAM Privilege Escalation", "AWS Defense Evasion", "Suspicious AWS Login Activities", "Suspicious AWS S3 Activities"]
+- id: active-directory-attack
+  name: Active Directory attack
+  stories: ["Active Directory Discovery", "Active Directory Lateral Movement", "Active Directory Kerberos Attacks", "Active Directory Privilege Escalation", "Active Directory Password Spraying", "Sneaky Active Directory Persistence Tricks"]
+- id: exploited-public-application
+  name: Exploited internet-facing application
+  techniques: ["T1190"]
+- id: windows-host-compromise
+  name: Windows host compromise
+  stories: ["Compromised Windows Host", "Windows Post-Exploitation", "Living Off The Land"]
+- id: linux-host-compromise
+  name: Linux host compromise
+  stories: ["Linux Post-Exploitation", "Linux Privilege Escalation", "Linux Persistence Techniques", "Linux Living Off The Land"]
+- id: data-theft-and-insider
+  name: Data theft and insider activity
+  stories: ["Data Exfiltration", "Insider Threat"]
+- id: esxi-compromise
+  name: VMware ESXi compromise
+  stories: ["ESXi Post Compromise"]
