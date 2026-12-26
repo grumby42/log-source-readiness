@@ -62,6 +62,7 @@ a{color:var(--acc)}
 .btn{font:inherit;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:var(--chip);color:var(--ink);cursor:pointer}
 .qs{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;margin-top:8px;font-size:.85rem}
 .qs select,#gapname{font:inherit;padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%}
+#exp h3{font-size:.92rem;margin:14px 0 2px}#exp ul{margin:4px 0 0;padding-left:18px}#exp li{margin:3px 0}#exp select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%}
 #gap h3{font-size:.92rem;margin:14px 0 2px}
 #gap .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
 @media (max-width:640px){
@@ -86,6 +87,7 @@ body.printrep main>*:not(#gap){display:none}body.printrep .noprint{display:none}
 <div class="panel" id="start"></div>
 <details class="panel" id="kev"><summary>Known-exploited vulnerabilities with published detections</summary><div id="kevbody"></div></details>
 <details class="panel" id="ret"><summary>How long should logs be kept?</summary><div id="retbody"></div></details>
+<details class="panel" id="exp"><summary>What evidence disappears first?</summary><div id="expbody"></div></details>
 <div class="panel" id="packs"><h2>What do I need for this investigation or threat?</h2>
 <p>Pick an incident type, or a named threat, malware family or campaign. The list shows which log sources the published rules for it depend on. Every grouping comes from labels the rule authors applied, not from this page.</p>
 <p><select id="pk" aria-label="Investigation pack or named threat" style="font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%"><option value="">Choose a pack or a named threat</option></select></p>
@@ -223,6 +225,16 @@ fetch("data.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(
     stack(T);sc.appendChild(T);O.appendChild(sc);
     var pr=el("div","rl");pr.style.marginTop="10px";var key=PK.value,ix=parseInt(key.slice(1),10);
     rulesButton(pr,"Show the "+x.rules+" Splunk rules in this grouping",function(R){return key.charAt(0)==="p"?R.packs[x.id]:R.stories[x.name]});O.appendChild(pr)});
+  var XB=$("expbody");XB.appendChild(el("p",null,"For responders at the start of an incident: what each log source keeps on its own if nobody has been forwarding it, most fragile first. Preserve the top groups before anything else."));
+  var xl=el("label",null,"Show only sources used by: "),xs=el("select");xs.setAttribute("aria-label","Limit to an investigation");var xo=el("option",null,"All sources");xo.value="";xs.appendChild(xo);(d.packs||[]).forEach(function(p,i){var o=el("option",null,p.name);o.value=String(i);xs.appendChild(o)});xl.appendChild(xs);XB.appendChild(xl);var XO=el("div");XB.appendChild(XO);
+  var XG=[["size","No fixed deadline: overwritten when a small local store fills","These can be lost first, and faster on a busy system. Copy the log files off affected hosts and devices before they roll over."],["days","Fixed deadline: the service deletes records after a set period","Export from the service before the period ends. Shortest first."],["rotation","Rotated on a schedule set on the host or sensor","Read the rotation settings on the system to learn how far back the files go."],["collector","Exists only where it was being collected","If nothing was collecting before the incident, there is no record to recover."],["unknown","Default retention not checked","Treat as fragile until confirmed with the vendor's documentation."]];
+  function drawExp(){XO.textContent="";var only=null;if(xs.value!==""){only={};d.packs[+xs.value].sources.forEach(function(r){only[r[0]]=1})}
+    XG.forEach(function(g){var rows=d.sources.map(function(s,i){return [s,i]}).filter(function(r){return (r[0].expiry||{}).kind===g[0]&&(!only||only[r[1]])});if(!rows.length)return;
+      if(g[0]==="days")rows.sort(function(a,b){return a[0].expiry.days-b[0].expiry.days});
+      XO.appendChild(el("h3",null,g[1]+" ("+rows.length+")"));XO.appendChild(el("p","sub",g[2]));var ul=el("ul");
+      rows.forEach(function(r){var s=r[0],li=el("li"),b=el("button","link",s.name);b.type="button";b.addEventListener("click",function(){$("q").value=s.name;$("fv").value="";$("fe").value="";$("ft").value="";draw();$("list").scrollIntoView({behavior:"smooth"})});li.appendChild(b);li.appendChild(document.createTextNode(": "+s.expiry.label+"."));ul.appendChild(li)});XO.appendChild(ul)});
+    if(!XO.firstChild)XO.appendChild(el("p","sub","No ranked source for this selection."))}
+  xs.addEventListener("change",drawExp);drawExp();
   var G=$("gap");G.appendChild(el("h2",null,"Client gap report"));
   G.appendChild(el("p","noprint","Set a status for each log source, then build a one-page summary: which investigations the published rules can support today, and which three sources would add the most. Statuses stay in this browser; nothing is sent anywhere."));
   var qd=document.createElement("details");qd.className="noprint";qd.style.marginTop="8px";qd.appendChild(el("summary",null,"Set statuses quickly"));var qg=el("div","qs");qd.appendChild(qg);G.appendChild(qd);

@@ -1,6 +1,6 @@
 {
- "build_id": "LSRC-20261226-0633Z",
- "generated_utc": "2026-12-26 06:33 UTC",
+ "build_id": "LSRC-20261226-0638Z",
+ "generated_utc": "2026-12-26 06:38 UTC",
  "source": {
   "name": "Splunk Security Content",
   "url": "https://github.com/splunk/security_content",
@@ -19529,11 +19529,11 @@
    "rules": 1
   },
   {
-   "name": "Windows Event Log Printservice 4909",
+   "name": "Windows Event Log Printservice 808",
    "rules": 1
   },
   {
-   "name": "Windows Event Log Printservice 808",
+   "name": "Windows Event Log Printservice 4909",
    "rules": 1
   },
   {
@@ -19593,6 +19593,10 @@
    "investigate": "What ran, when, under which account, with what arguments, and which process started it. The backbone of any host timeline.",
    "starter": true,
    "retention": "Kept only in the local Security log, which overwrites its oldest events when full. Microsoft documents a 20 MB default maximum size, which a busy system can fill quickly. Forward events off the host or raise the size.",
+   "expiry": {
+    "kind": "size",
+    "label": "Overwritten when the local log fills (20 MB default)"
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -19860,6 +19864,10 @@
    "investigate": "The actual script content that ran, including code that was obfuscated or downloaded and never saved to disk.",
    "starter": true,
    "retention": "Kept only in the local PowerShell Operational log, which overwrites when full. A community source reports a 15 MB default; Microsoft's figure was not found.",
+   "expiry": {
+    "kind": "size",
+    "label": "Overwritten when the local log fills (default size not confirmed)"
+   },
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
@@ -20016,6 +20024,10 @@
    "investigate": "Who created, enabled or changed an account, who was added to a privileged group, and when.",
    "starter": true,
    "retention": "Kept only in the local Security log, which overwrites its oldest events when full. Microsoft documents a 20 MB default maximum size, which a busy system can fill quickly. Forward events off the host or raise the size.",
+   "expiry": {
+    "kind": "size",
+    "label": "Overwritten when the local log fills (20 MB default)"
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -20195,6 +20207,10 @@
    "investigate": "Exactly which directory attribute or Group Policy object changed, the old and new values, and who changed it.",
    "starter": false,
    "retention": "Kept only in the local Security log, which overwrites its oldest events when full. Microsoft documents a 20 MB default maximum size, which a busy system can fill quickly. Forward events off the host or raise the size.",
+   "expiry": {
+    "kind": "size",
+    "label": "Overwritten when the local log fills (20 MB default)"
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -20336,6 +20352,10 @@
    "investigate": "Which services were installed or reconfigured, with the binary path, which often names the attacker's tool.",
    "starter": true,
    "retention": "Kept only in the local System log, which overwrites its oldest events when full. Microsoft documents a 20 MB default maximum size. Forward events off the host.",
+   "expiry": {
+    "kind": "size",
+    "label": "Overwritten when the local log fills (20 MB default)"
+   },
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
@@ -20447,6 +20467,10 @@
    "investigate": "Whether and when logging was switched off or logs were cleared, and by which account. Marks the gap in every other timeline.",
    "starter": true,
    "retention": "Kept only in the local Security log, which overwrites its oldest events when full. Microsoft documents a 20 MB default maximum size, which a busy system can fill quickly. Forward events off the host or raise the size.",
+   "expiry": {
+    "kind": "size",
+    "label": "Overwritten when the local log fills (20 MB default)"
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -20556,6 +20580,11 @@
    "investigate": "Mailbox access, inbox rule changes, file downloads and sharing, and administrator actions. The main evidence source for business email compromise.",
    "starter": true,
    "retention": "180 days by default for Audit (Standard); 90 days for records created before 17 October 2023. Longer retention depends on licence and retention policies.",
+   "expiry": {
+    "kind": "days",
+    "label": "180 days on Audit (Standard)",
+    "days": 180
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -20719,6 +20748,11 @@
    "investigate": "Where each sign-in came from, whether MFA was satisfied, which application was used, and which consent or role changes followed.",
    "starter": true,
    "retention": "7 days on Entra ID Free; 30 days on P1 or P2, for both audit and sign-in logs. Export them to keep longer.",
+   "expiry": {
+    "kind": "days",
+    "label": "7 days on Entra ID Free; 30 days on P1 or P2",
+    "days": 7
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -20873,6 +20907,11 @@
    "investigate": "Which identity made each API call, from which address, and what it changed. Lets you scope a stolen access key.",
    "starter": true,
    "retention": "Event history keeps 90 days of management events, per Region, at no charge to view. It holds no data events. Create a trail to keep more.",
+   "expiry": {
+    "kind": "days",
+    "label": "90 days of management events; data events are not kept at all without a trail",
+    "days": 90
+   },
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
@@ -21119,6 +21158,10 @@
    "investigate": "Logins to the host, shell and SSH being enabled, and virtual machines being powered off or encrypted, on systems that carry no endpoint agent.",
    "starter": false,
    "retention": "Local logs rotate at a small size (the documented example shows 8 files of 1,024 KiB), so forward them. Retention on the syslog server is controlled there, not by ESXi.",
+   "expiry": {
+    "kind": "size",
+    "label": "Local logs rotate at a small size"
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -21237,6 +21280,10 @@
    "investigate": "Who logged on to what, from where, by which logon type, and what failed. Needed to trace lateral movement and scope compromised accounts.",
    "starter": true,
    "retention": "Kept only in the local Security log, which overwrites its oldest events when full. Microsoft documents a 20 MB default maximum size, which a busy system can fill quickly. Forward events off the host or raise the size.",
+   "expiry": {
+    "kind": "size",
+    "label": "Overwritten when the local log fills (20 MB default)"
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -21359,6 +21406,10 @@
    "investigate": "Everything 4688 gives plus file hashes and the parent command line, which let you match known malware and rebuild process trees.",
    "starter": false,
    "retention": "Kept only in the local Sysmon Operational log, which overwrites when full. Its default size was not checked. Forward events off the host.",
+   "expiry": {
+    "kind": "size",
+    "label": "Overwritten when the local log fills (default size not checked)"
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -21629,6 +21680,10 @@
    "investigate": "Which process set which registry value, used to find persistence and disabled security controls.",
    "starter": false,
    "retention": "Kept only in the local Sysmon Operational log, which overwrites when full. Its default size was not checked. Forward events off the host.",
+   "expiry": {
+    "kind": "size",
+    "label": "Overwritten when the local log fills (default size not checked)"
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -21769,6 +21824,10 @@
    "investigate": "Which process wrote or deleted which file, and when. Shows payload drops, staging and clean-up.",
    "starter": false,
    "retention": "Kept only in the local Sysmon Operational log, which overwrites when full. Its default size was not checked. Forward events off the host.",
+   "expiry": {
+    "kind": "size",
+    "label": "Overwritten when the local log fills (default size not checked)"
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -21951,6 +22010,10 @@
    "investigate": "Which account requested tickets for which service, from which address, and with what encryption type.",
    "starter": false,
    "retention": "Kept only in the local Security log, which overwrites its oldest events when full. Microsoft documents a 20 MB default maximum size, which a busy system can fill quickly. Forward events off the host or raise the size.",
+   "expiry": {
+    "kind": "size",
+    "label": "Overwritten when the local log fills (20 MB default)"
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -22082,6 +22145,10 @@
    "investigate": "Task name, command and creator for every scheduled task created or changed.",
    "starter": false,
    "retention": "Kept only in the local Security log, which overwrites its oldest events when full. Microsoft documents a 20 MB default maximum size, which a busy system can fill quickly. Forward events off the host or raise the size.",
+   "expiry": {
+    "kind": "size",
+    "label": "Overwritten when the local log fills (20 MB default)"
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -22176,6 +22243,10 @@
    "investigate": "Process, file and network activity on Linux hosts with command lines, in the same shape as Windows Sysmon.",
    "starter": false,
    "retention": "Events live in the system's syslog files, so they are kept only as long as local syslog rotation allows. Forward syslog off the host.",
+   "expiry": {
+    "kind": "rotation",
+    "label": "As long as local syslog rotation allows"
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -22393,6 +22464,10 @@
    "investigate": "Commands run, by which login user even after sudo or su, and changes to watched files.",
    "starter": false,
    "retention": "Local files in /var/log/audit rotate by size. Whether old files are overwritten depends on max_log_file_action in auditd.conf; Red Hat suggests keep_logs where records must not be lost. Default sizes were not checked.",
+   "expiry": {
+    "kind": "size",
+    "label": "Local files rotate by size; overwrite behaviour depends on auditd.conf"
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -22564,6 +22639,10 @@
    "investigate": "Exploit attempts against exposed services, with source address and payload indicators, including on devices that cannot run an agent.",
    "starter": false,
    "retention": "eve.json grows until it is rotated; rotation and how many files to keep are set by the operator. Forward it off the sensor.",
+   "expiry": {
+    "kind": "rotation",
+    "label": "Until the operator's rotation removes it"
+   },
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
@@ -22732,6 +22811,10 @@
    "investigate": "Every request to an exposed application: source, path, status and size. Shows the first exploit request and any web shell use.",
    "starter": false,
    "retention": "Kept in local files until rotated; rotation is set per server and was not checked. Forward logs off internet-facing hosts, because an attacker who gets in can edit them.",
+   "expiry": {
+    "kind": "rotation",
+    "label": "Until the server's log rotation removes it"
+   },
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
@@ -22990,6 +23073,11 @@
    "investigate": "Sign-ins, MFA events, and administrator and policy changes across every application behind single sign-on.",
    "starter": false,
    "retention": "Okta keeps a 90-day sliding window of System Log events. Export or stream them to keep more.",
+   "expiry": {
+    "kind": "days",
+    "label": "90 days",
+    "days": 90
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -23115,6 +23203,11 @@
    "investigate": "MFA approvals and denials per user and device, and any administrator change to MFA policy.",
    "starter": false,
    "retention": "Duo's reports and API reach back up to 180 days. Collect the logs to keep more.",
+   "expiry": {
+    "kind": "days",
+    "label": "180 days",
+    "days": 180
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -23206,6 +23299,10 @@
    "investigate": "Which internal host talked to which external address, when and how much. Essential for scoping data theft and command-and-control.",
    "starter": false,
    "retention": "On-box retention was not checked. Forward events off the firewall.",
+   "expiry": {
+    "kind": "unknown",
+    "label": "On-box retention not checked"
+   },
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
@@ -23371,6 +23468,11 @@
    "investigate": "Who created, changed or deleted which Azure resource, from which address, including role assignments and network rule changes.",
    "starter": false,
    "retention": "Azure keeps activity log events for 90 days and then deletes them. Export them with a diagnostic setting to keep more.",
+   "expiry": {
+    "kind": "days",
+    "label": "90 days",
+    "days": 90
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -23493,6 +23595,10 @@
    "investigate": "Full process telemetry from every sensor, beyond the alerts the console shows.",
    "starter": false,
    "retention": "Retention in the hosted bucket was not checked. Pull the data into your own storage.",
+   "expiry": {
+    "kind": "unknown",
+    "label": "Hosted bucket retention not checked"
+   },
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
@@ -23690,6 +23796,10 @@
    "investigate": "Process and network flow records from endpoints, including when they are off the corporate network.",
    "starter": false,
    "retention": "Set by the collector and SIEM. On-endpoint caching behaviour was not checked.",
+   "expiry": {
+    "kind": "collector",
+    "label": "Exists only in your collector"
+   },
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
@@ -23869,6 +23979,10 @@
    "investigate": "Which process made which network connection or DNS lookup. Links a suspicious address back to the program responsible.",
    "starter": false,
    "retention": "Kept only in the local Sysmon Operational log, which overwrites when full. Its default size was not checked. Forward events off the host.",
+   "expiry": {
+    "kind": "size",
+    "label": "Overwritten when the local log fills (default size not checked)"
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -24028,6 +24142,10 @@
    "investigate": "Which DLLs and drivers a process loaded, with hashes and signature status.",
    "starter": false,
    "retention": "Kept only in the local Sysmon Operational log, which overwrites when full. Its default size was not checked. Forward events off the host.",
+   "expiry": {
+    "kind": "size",
+    "label": "Overwritten when the local log fills (default size not checked)"
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -24167,6 +24285,10 @@
    "investigate": "Which process opened or injected into another, including reads of LSASS memory.",
    "starter": false,
    "retention": "Kept only in the local Sysmon Operational log, which overwrites when full. Its default size was not checked. Forward events off the host.",
+   "expiry": {
+    "kind": "size",
+    "label": "Overwritten when the local log fills (default size not checked)"
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -24283,6 +24405,10 @@
    "investigate": "Who opened, changed or deleted specific audited files and folders.",
    "starter": false,
    "retention": "Kept only in the local Security log, which overwrites its oldest events when full. Microsoft documents a 20 MB default maximum size, which a busy system can fill quickly. Forward events off the host or raise the size.",
+   "expiry": {
+    "kind": "size",
+    "label": "Overwritten when the local log fills (20 MB default)"
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -24417,6 +24543,10 @@
    "investigate": "Which account reached which file over a network share, and from which address.",
    "starter": false,
    "retention": "Kept only in the local Security log, which overwrites its oldest events when full. Microsoft documents a 20 MB default maximum size, which a busy system can fill quickly. Forward events off the host or raise the size.",
+   "expiry": {
+    "kind": "size",
+    "label": "Overwritten when the local log fills (20 MB default)"
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -24553,6 +24683,10 @@
    "investigate": "Which systems and accounts still authenticate with NTLM, and from where.",
    "starter": false,
    "retention": "Kept only in a local operational log, which overwrites when full. Its default size was not checked. Forward events off the host.",
+   "expiry": {
+    "kind": "size",
+    "label": "Overwritten when the local log fills (default size not checked)"
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -24627,6 +24761,10 @@
    "investigate": "What the antivirus detected, where, and whether it was blocked, plus any time protection was turned off.",
    "starter": false,
    "retention": "Kept only in a local operational log, which overwrites when full. Its default size was not checked. Forward events off the host.",
+   "expiry": {
+    "kind": "size",
+    "label": "Overwritten when the local log fills (default size not checked)"
+   },
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
@@ -24750,6 +24888,10 @@
    "investigate": "Point-in-time host state: installed software, listening ports, logged-in users and persistence items.",
    "starter": false,
    "retention": "A local file that grows until rotated; rotation was not checked. Forward it off the host.",
+   "expiry": {
+    "kind": "rotation",
+    "label": "Until rotated; rotation not checked"
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -24873,6 +25015,10 @@
    "investigate": "SSH logins and failures, sudo use, and service errors.",
    "starter": false,
    "retention": "Rotated locally by logrotate; a commonly cited default keeps about four weeks. Read the active logrotate configuration to be sure.",
+   "expiry": {
+    "kind": "rotation",
+    "label": "Set by logrotate on the host"
+   },
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
@@ -24995,6 +25141,11 @@
    "investigate": "Who changed repository protections, secrets, deploy keys or workflows, and when.",
    "starter": false,
    "retention": "GitHub Enterprise Cloud keeps most audit events for 180 days and Git events for 7 days. GitHub Enterprise Server keeps audit logs indefinitely unless configured otherwise.",
+   "expiry": {
+    "kind": "days",
+    "label": "Git events 7 days; other audit events 180 days (Enterprise Cloud)",
+    "days": 7
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -25082,6 +25233,10 @@
    "investigate": "Every API request: who created, changed or opened a shell in which workload.",
    "starter": false,
    "retention": "Self-managed: a local file rotated by the API server's audit log flags. Managed services: set by the cloud provider's log service. Defaults were not checked.",
+   "expiry": {
+    "kind": "rotation",
+    "label": "Set by API server flags or the cloud provider"
+   },
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
@@ -25187,6 +25342,10 @@
    "investigate": "Sign-ins, administrator changes and data access across Workspace and Google Cloud.",
    "starter": false,
    "retention": "Depends on the log bucket the logs are stored in. Default periods were not checked.",
+   "expiry": {
+    "kind": "unknown",
+    "label": "Depends on the log bucket; defaults not checked"
+   },
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
@@ -25311,6 +25470,10 @@
    "investigate": "Threat signatures triggered and traffic allowed or denied, by source, destination and application.",
    "starter": false,
    "retention": "Local log storage on the firewall is limited and the oldest logs are deleted as it fills, so forward them.",
+   "expiry": {
+    "kind": "size",
+    "label": "Oldest logs deleted as firewall storage fills"
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -25434,6 +25597,10 @@
    "investigate": "A searchable record of every connection, DNS lookup and HTTP request on the wire, independent of the endpoints.",
    "starter": false,
    "retention": "Written to local files on the sensor. Rotation and archive retention were not checked. Forward logs off the sensor.",
+   "expiry": {
+    "kind": "rotation",
+    "label": "Rotation on the sensor not checked"
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -25557,6 +25724,10 @@
    "investigate": "Logins to network devices and the configuration commands entered.",
    "starter": false,
    "retention": "The on-device configuration log is a small circular buffer, so it is only useful once sent to syslog. Buffer size defaults were not checked.",
+   "expiry": {
+    "kind": "size",
+    "label": "Small circular buffer on the device"
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -25697,6 +25868,10 @@
    "investigate": "Prompts and responses sent to models, which tools were called, and by which identity.",
    "starter": false,
    "retention": "Bedrock invocation logs are kept in the destination you choose until you remove them; retention there is yours to set. Other platforms were not checked.",
+   "expiry": {
+    "kind": "collector",
+    "label": "Nothing exists until logging is enabled; then kept where you send it"
+   },
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
@@ -25810,6 +25985,10 @@
    "investigate": "Which user and device requested which URL, when, and whether it was allowed. Shows the download that started an infection and any later beaconing.",
    "starter": false,
    "retention": "Kept in local files until rotated; rotation was not checked. Cloud-delivered gateways set their own retention, which was not checked.",
+   "expiry": {
+    "kind": "rotation",
+    "label": "Until rotated; rotation not checked"
+   },
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
@@ -25917,6 +26096,10 @@
    "investigate": "What ran on a Mac, with what arguments, under which user and parent process.",
    "starter": false,
    "retention": "Nothing is kept unless an agent or tool is collecting. Retention is then set by that agent and the SIEM.",
+   "expiry": {
+    "kind": "collector",
+    "label": "Nothing exists unless an agent is collecting"
+   },
    "verification": {
     "status": "checked",
     "date": "2026-12-26",
@@ -25985,6 +26168,10 @@
    "investigate": "Each PowerShell command as it ran, with the values passed to it.",
    "starter": false,
    "retention": "Kept only in the local PowerShell Operational log, which overwrites when full. A community source reports a 15 MB default; Microsoft's figure was not found.",
+   "expiry": {
+    "kind": "size",
+    "label": "Overwritten when the local log fills (default size not confirmed)"
+   },
    "verification": {
     "status": "partly",
     "date": "2026-12-26",

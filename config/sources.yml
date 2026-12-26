@@ -32,6 +32,9 @@ sources:
     - &id002
       title: 'Microsoft: auditpol get'
       url: https://learn.microsoft.com/windows-server/administration/windows-commands/auditpol-get
+  expiry:
+    kind: size
+    label: Overwritten when the local log fills (20 MB default)
 - id: powershell-script-block
   priority: 1
   name: PowerShell script block logging (4104)
@@ -59,6 +62,9 @@ sources:
       url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging
     - title: 'Microsoft: about_Logging_Windows (PowerShell 7)'
       url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging_windows
+  expiry:
+    kind: size
+    label: Overwritten when the local log fills (default size not confirmed)
 - id: ad-account-and-group
   priority: 1
   name: AD account and group management (4720 to 4781)
@@ -112,6 +118,9 @@ sources:
     - *id002
     - title: 'Microsoft: Audit Computer Account Management'
       url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/audit-computer-account-management
+  expiry:
+    kind: size
+    label: Overwritten when the local log fills (20 MB default)
 - id: ad-directory-object
   priority: 1
   name: AD directory object changes (5136, 5137, 5141, 4662)
@@ -144,6 +153,9 @@ sources:
       url: https://learn.microsoft.com/windows/security/threat-protection/auditing/audit-directory-service-changes
     - *id001
     - *id002
+  expiry:
+    kind: size
+    label: Overwritten when the local log fills (20 MB default)
 - id: windows-system-log-service
   priority: 1
   name: Windows System log service events (7045, 7036, 7040)
@@ -176,6 +188,9 @@ sources:
     - *id001
     - title: 'Microsoft (archived blog): Using SCOM to detect service creation'
       url: https://learn.microsoft.com/en-nz/archive/blogs/nathangau/using-scom-to-detect-service-creation
+  expiry:
+    kind: size
+    label: Overwritten when the local log fills (20 MB default)
 - id: audit-policy-change
   priority: 1
   name: Audit policy change and log clearing (1100, 1102, 4703, 4719)
@@ -218,6 +233,9 @@ sources:
       url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4703
     - title: 'Microsoft: Other Events (1100, 1102)'
       url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/other-events
+  expiry:
+    kind: size
+    label: Overwritten when the local log fills (20 MB default)
 - id: microsoft-365-unified
   priority: 1
   name: Microsoft 365 unified audit log
@@ -242,6 +260,10 @@ sources:
     sources:
     - title: 'Microsoft: Turn auditing on or off'
       url: https://learn.microsoft.com/purview/audit-log-enable-disable
+  expiry:
+    kind: days
+    label: 180 days on Audit (Standard)
+    days: 180
 - id: microsoft-entra
   priority: 1
   name: Microsoft Entra ID sign-in and audit logs
@@ -275,6 +297,10 @@ sources:
       url: https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-reports-data-retention
     - title: 'Microsoft: Configure Microsoft Entra diagnostic settings'
       url: https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-configure-diagnostic-settings
+  expiry:
+    kind: days
+    label: 7 days on Entra ID Free; 30 days on P1 or P2
+    days: 7
 - id: aws-cloudtrail
   priority: 1
   name: AWS CloudTrail
@@ -308,6 +334,10 @@ sources:
       url: https://aws.amazon.com/cloudtrail/pricing/
     - title: 'AWS: Managing CloudTrail trail costs'
       url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-trail-manage-costs.html
+  expiry:
+    kind: days
+    label: 90 days of management events; data events are not kept at all without a trail
+    days: 90
 - id: vmware-esxi
   priority: 1
   name: VMware ESXi syslog
@@ -331,6 +361,9 @@ sources:
     sources:
     - title: 'Broadcom: Configuring syslog on ESXi'
       url: https://knowledge.broadcom.com/external/article/318939/configuring-syslog-on-esxi.html
+  expiry:
+    kind: size
+    label: Local logs rotate at a small size
 - id: logon-and-credential
   priority: 1
   name: Logon and credential validation (4624, 4625, 4648, 4672, 4776)
@@ -370,6 +403,9 @@ sources:
       url: https://cortex-docs.paloaltonetworks.com/cortex-xdr/reference-and-developer-docs/microsoft-windows-security-auditing-setup/enable-security-auditing-event-ids/set-up-local-machine-security-auditing-with-gpo
     - title: 'Microsoft: Event 4672'
       url: https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4672
+  expiry:
+    kind: size
+    label: Overwritten when the local log fills (20 MB default)
 - id: sysmon-process-creation
   priority: 2
   name: Sysmon process creation (Event ID 1)
@@ -400,6 +436,9 @@ sources:
       url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sysmon
     - title: 'Microsoft: How to enable built-in Sysmon'
       url: https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/how-to-enable-sysmon
+  expiry:
+    kind: size
+    label: Overwritten when the local log fills (default size not checked)
 - id: sysmon-registry
   priority: 2
   name: Sysmon registry events (IDs 12, 13, 14)
@@ -430,6 +469,9 @@ sources:
     not_confirmed: ''
     sources:
     - *id003
+  expiry:
+    kind: size
+    label: Overwritten when the local log fills (default size not checked)
 - id: sysmon-file
   priority: 2
   name: Sysmon file events (IDs 11, 15, 23, 26)
@@ -458,6 +500,9 @@ sources:
     not_confirmed: ''
     sources:
     - *id003
+  expiry:
+    kind: size
+    label: Overwritten when the local log fills (default size not checked)
 - id: kerberos
   priority: 2
   name: Kerberos ticket events (4768, 4769, 4771)
@@ -491,6 +536,9 @@ sources:
       url: https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4769
     - *id002
     - *id001
+  expiry:
+    kind: size
+    label: Overwritten when the local log fills (20 MB default)
 - id: scheduled-task
   priority: 2
   name: Scheduled task events (4698 to 4702)
@@ -523,6 +571,9 @@ sources:
     - title: 'Microsoft: Audit Other Object Access Events'
       url: https://learn.microsoft.com/windows/security/threat-protection/auditing/audit-other-object-access-events
     - *id001
+  expiry:
+    kind: size
+    label: Overwritten when the local log fills (20 MB default)
 - id: sysmon-for-linux
   priority: 2
   name: Sysmon for Linux (IDs 1, 3, 5, 11)
@@ -554,6 +605,9 @@ sources:
       url: https://github.com/Sysinternals/SysmonForLinux
     - title: 'Microsoft: Technique coverage with Sysmon for Linux'
       url: https://techcommunity.microsoft.com/blog/microsoftsentinelblog/mitre-attck-technique-coverage-with-sysmon-for-linux/2858219
+  expiry:
+    kind: rotation
+    label: As long as local syslog rotation allows
 - id: linux-auditd
   priority: 2
   name: Linux auditd
@@ -583,6 +637,9 @@ sources:
       url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/security_hardening/auditing-the-system_security-hardening
     - title: 'Red Hat: Configure Linux auditing with auditd'
       url: https://www.redhat.com/en/blog/configure-linux-auditing-auditd
+  expiry:
+    kind: size
+    label: Local files rotate by size; overwrite behaviour depends on auditd.conf
 - id: network-intrusion
   priority: 2
   name: Network intrusion detection (Suricata)
@@ -608,6 +665,9 @@ sources:
       url: https://docs.suricata.io/en/latest/output/eve/eve-json-output.html
     - title: 'Elastic: Suricata integration (secondary source)'
       url: https://www.elastic.co/guide/en/integrations/current/suricata.html
+  expiry:
+    kind: rotation
+    label: Until the operator's rotation removes it
 - id: web-server
   priority: 2
   name: Web server access logs (Nginx, Apache, IIS)
@@ -636,6 +696,9 @@ sources:
       url: https://technet.microsoft.com/ar-sa/library/cc786596(v=ws.10)
     - title: 'Splunk: Web server logs (secondary source)'
       url: https://www.splunk.com/en_us/blog/learn/web-server-logs.html
+  expiry:
+    kind: rotation
+    label: Until the server's log rotation removes it
 - id: okta
   priority: 2
   name: Okta system log
@@ -664,6 +727,10 @@ sources:
       url: https://support.okta.com/help/s/article/Exporting-Okta-Log-Data
     - title: 'Okta: Log streaming'
       url: https://help.okta.com/oie/en-us/content/Topics/reports/log-streaming/about-log-streams.htm
+  expiry:
+    kind: days
+    label: 90 days
+    days: 90
 - id: cisco-duo
   priority: 2
   name: Cisco Duo administrator and activity logs
@@ -691,6 +758,10 @@ sources:
       url: https://duo.com/docs/administration-reporting
     - title: 'Duo: Admin API'
       url: https://www.duo.com/docs/adminapi
+  expiry:
+    kind: days
+    label: 180 days
+    days: 180
 - id: firewall-logs
   priority: 2
   name: Firewall logs (Cisco Secure Firewall, ASA)
@@ -717,6 +788,9 @@ sources:
       url: https://secure.cisco.com/secure-firewall/docs/logging-best-practices
     - title: 'Cisco: Send security event syslog messages from FTD devices'
       url: https://docs.manage.security.cisco.com/t_send-security-event-syslog-messages-from-ftd-devices.html
+  expiry:
+    kind: unknown
+    label: On-box retention not checked
 - id: azure-activity-log
   priority: 2
   name: Azure activity log
@@ -742,6 +816,10 @@ sources:
     sources:
     - title: 'Microsoft: Activity log in Azure Monitor'
       url: https://learn.microsoft.com/en-us/azure/azure-monitor/platform/activity-log
+  expiry:
+    kind: days
+    label: 90 days
+    days: 90
 - id: crowdstrike
   priority: 3
   name: CrowdStrike Falcon raw telemetry (ProcessRollup2)
@@ -769,6 +847,9 @@ sources:
       url: https://docs.splunk.com/Documentation/AddOns/latest/CrowdstrikeFDR
     - title: 'Datadog: CrowdStrike FDR integration (secondary source)'
       url: https://docs.datadoghq.com/integrations/crowdstrike-fdr/
+  expiry:
+    kind: unknown
+    label: Hosted bucket retention not checked
 - id: cisco-secure-client
   priority: 3
   name: Cisco Secure Client endpoint and network visibility
@@ -794,6 +875,9 @@ sources:
       url: https://www.cisco.com/c/en/us/support/docs/security/anyconnect-secure-mobility-client/200600-Install-and-Configure-Cisco-Network-Visi.html
     - title: 'Cisco: Troubleshoot NVM telemetry ingest'
       url: https://www.cisco.com/c/en/us/support/docs/security/secure-network-analytics/217925-troubleshoot-anyconnect-network-visibili.html
+  expiry:
+    kind: collector
+    label: Exists only in your collector
 - id: sysmon-network
   priority: 3
   name: Sysmon network and DNS (IDs 3, 22)
@@ -820,6 +904,9 @@ sources:
     not_confirmed: ''
     sources:
     - *id003
+  expiry:
+    kind: size
+    label: Overwritten when the local log fills (default size not checked)
 - id: sysmon-driver
   priority: 3
   name: Sysmon driver and image loads (IDs 6, 7)
@@ -846,6 +933,9 @@ sources:
     not_confirmed: ''
     sources:
     - *id003
+  expiry:
+    kind: size
+    label: Overwritten when the local log fills (default size not checked)
 - id: sysmon-process-access
   priority: 3
   name: Sysmon process access, remote threads and pipes (IDs 8, 10, 17, 18)
@@ -874,6 +964,9 @@ sources:
     not_confirmed: ''
     sources:
     - *id003
+  expiry:
+    kind: size
+    label: Overwritten when the local log fills (default size not checked)
 - id: file-and-object
   priority: 3
   name: File and object access (4663)
@@ -903,6 +996,9 @@ sources:
     - title: 'Microsoft: Event 4663'
       url: https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4663
     - *id001
+  expiry:
+    kind: size
+    label: Overwritten when the local log fills (20 MB default)
 - id: file-share
   priority: 3
   name: File share access (5140, 5145)
@@ -934,6 +1030,9 @@ sources:
     - *id001
     - title: 'Microsoft: Audit File Share'
       url: https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/audit-file-share
+  expiry:
+    kind: size
+    label: Overwritten when the local log fills (20 MB default)
 - id: ntlm
   priority: 3
   name: NTLM auditing (NTLM Operational 8004 to 8006)
@@ -961,6 +1060,9 @@ sources:
       url: https://techcommunity.microsoft.com/blog/askds/ntlm-blocking-and-you-application-analysis-and-auditing-methodologies-in-windows/397191
     - title: 'Microsoft: NTLM auditing enhancements in Windows 11 24H2 and later'
       url: https://support.microsoft.com/help/5064479
+  expiry:
+    kind: size
+    label: Overwritten when the local log fills (default size not checked)
 - id: microsoft-defender
   priority: 3
   name: Microsoft Defender alerts and events
@@ -988,6 +1090,9 @@ sources:
       url: https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus
     - title: 'Microsoft: Windows Defender events'
       url: https://technet.microsoft.com/library/dn913615.aspx
+  expiry:
+    kind: size
+    label: Overwritten when the local log fills (default size not checked)
 - id: osquery
   priority: 3
   name: osquery results
@@ -1013,6 +1118,9 @@ sources:
       url: https://osquery.readthedocs.io/en/4.5.1/deployment/logging/
     - title: 'Red Hat: How to schedule Osquery'
       url: https://www.redhat.com/en/blog/osquery-scheduled-queries
+  expiry:
+    kind: rotation
+    label: Until rotated; rotation not checked
 - id: linux-syslog
   priority: 3
   name: Linux syslog (messages, secure)
@@ -1046,6 +1154,9 @@ sources:
       url: https://www.elastic.co/de/blog/grokking-the-linux-authorization-logs
     - title: 'SOC Prime: Where to find sshd logs (secondary source)'
       url: https://socprime.com/blog/where-to-find-ssh-sshd-logs-on-linux-and-how-to-export-them/
+  expiry:
+    kind: rotation
+    label: Set by logrotate on the host
 - id: github
   priority: 3
   name: GitHub audit log
@@ -1072,6 +1183,10 @@ sources:
       url: https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/security-and-compliance/audit-log-for-an-enterprise
     - title: 'GitHub: Access, capture and consume your audit logs'
       url: https://resources.github.com/learn/pathways/administration-governance/essentials/access-capture-consume-audit-logs
+  expiry:
+    kind: days
+    label: Git events 7 days; other audit events 180 days (Enterprise Cloud)
+    days: 7
 - id: kubernetes
   priority: 3
   name: Kubernetes audit log
@@ -1098,6 +1213,9 @@ sources:
       url: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
     - title: 'AWS: Send EKS control plane logs to CloudWatch Logs'
       url: https://docs.aws.amazon.com/eks/latest/userguide/api-server-flags.html
+  expiry:
+    kind: rotation
+    label: Set by API server flags or the cloud provider
 - id: google
   priority: 3
   name: Google Workspace and Google Cloud audit logs
@@ -1124,6 +1242,9 @@ sources:
       url: https://docs.cloud.google.com/logging/docs/audit/best-practices
     - title: 'Google Cloud: Audit logs for Google Workspace'
       url: https://docs.cloud.google.com/logging/docs/audit/gsuite-audit-logging
+  expiry:
+    kind: unknown
+    label: Depends on the log bucket; defaults not checked
 - id: palo-alto
   priority: 3
   name: Palo Alto threat and traffic logs
@@ -1149,6 +1270,9 @@ sources:
       url: https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/monitoring/use-syslog-for-monitoring/configure-syslog-monitoring
     - title: 'Palo Alto Networks: Configure log forwarding'
       url: https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/monitoring/configure-log-forwarding
+  expiry:
+    kind: size
+    label: Oldest logs deleted as firewall storage fills
 - id: zeek
   priority: 3
   name: Zeek network logs
@@ -1175,6 +1299,9 @@ sources:
       url: https://docs.zeek.org/en/master/scripts/policy/tuning/json-logs.zeek.html
     - title: 'Zeek: conn.log'
       url: https://docs.zeek.org/logs/conn.html
+  expiry:
+    kind: rotation
+    label: Rotation on the sensor not checked
 - id: cisco-ios
   priority: 3
   name: Cisco IOS device logs
@@ -1202,6 +1329,9 @@ sources:
       url: https://www.cisco.com/en/US/docs/ios/fundamentals/command/reference/cf_l1.html
     - title: 'Cisco: Configuring system message logging'
       url: https://www.cisco.com/en/US/docs/switches/metro/me3600x_3800x/trash/swlog.html
+  expiry:
+    kind: size
+    label: Small circular buffer on the device
 - id: ai-and-llm
   priority: 3
   name: AI and LLM platform logs (Bedrock, Ollama, MCP servers, Microsoft 365 Copilot)
@@ -1225,6 +1355,9 @@ sources:
     sources:
     - title: 'AWS: Monitor model invocation (Amazon Bedrock)'
       url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html
+  expiry:
+    kind: collector
+    label: Nothing exists until logging is enabled; then kept where you send it
 - id: web-proxy
   priority: 3
   name: Web proxy or secure web gateway logs
@@ -1253,6 +1386,9 @@ sources:
       url: https://www.squid-cache.org/Doc/config/logformat
     - title: 'Squid: Log formats'
       url: https://wiki.squid-cache.org/Features/LogFormat
+  expiry:
+    kind: rotation
+    label: Until rotated; rotation not checked
 - id: macos-process-execution
   priority: 3
   name: macOS process execution
@@ -1280,6 +1416,9 @@ sources:
       url: https://developer.apple.com/videos/play/wwdc2022/110345
     - title: 'Trail of Bits: osquery 5 with EndpointSecurity on macOS'
       url: https://blog.trailofbits.com/2021/11/10/announcing-osquery-5-now-with-endpointsecurity-on-macos/
+  expiry:
+    kind: collector
+    label: Nothing exists unless an agent is collecting
 - id: powershell-module-logging
   priority: 3
   name: PowerShell module logging (4103)
@@ -1307,3 +1446,6 @@ sources:
       url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging_windows
     - title: 'Elastic: Winlogbeat PowerShell module (secondary source for 4103)'
       url: https://www.elastic.co/guide/en/beats/winlogbeat/8.3/winlogbeat-module-powershell.html
+  expiry:
+    kind: size
+    label: Overwritten when the local log fills (default size not confirmed)

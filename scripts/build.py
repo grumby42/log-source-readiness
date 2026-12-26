@@ -105,6 +105,15 @@ def sigma_match(rule, matchers):
     return False
 
 
+def check_expiry(src):
+    e = src.get("expiry") or {"kind": "unknown", "label": "Not checked"}
+    if e.get("kind") not in ("size", "days", "rotation", "collector", "unknown") or not e.get("label"):
+        sys.exit("Row %s has an invalid expiry entry" % src.get("id"))
+    if e["kind"] == "days" and not isinstance(e.get("days"), int):
+        sys.exit("Row %s: expiry kind 'days' needs a whole number of days" % src.get("id"))
+    return e
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--content", required=True)
@@ -279,6 +288,7 @@ def main():
             "effort": src.get("effort", ""), "cost": src.get("cost", ""), "investigate": src.get("investigate", ""),
             "starter": bool(src.get("starter")),
             "retention": src.get("retention", ""),
+            "expiry": check_expiry(src),
             "verification": src.get("verification") or {"status": "not", "date": "", "confirmed": "", "not_confirmed": "", "sources": []},
             "cis": refs_for("cis", src["id"]), "csf": refs_for("csf", src["id"]),
             "sigma_rules": len(srules),
