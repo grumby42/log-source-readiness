@@ -1,6 +1,6 @@
 {
- "build_id": "LSRC-20261226-0638Z",
- "generated_utc": "2026-12-26 06:38 UTC",
+ "build_id": "LSRC-20261226-0640Z",
+ "generated_utc": "2026-12-26 06:40 UTC",
  "source": {
   "name": "Splunk Security Content",
   "url": "https://github.com/splunk/security_content",
@@ -19529,11 +19529,11 @@
    "rules": 1
   },
   {
-   "name": "Windows Event Log Printservice 808",
+   "name": "Windows Event Log Printservice 4909",
    "rules": 1
   },
   {
-   "name": "Windows Event Log Printservice 4909",
+   "name": "Windows Event Log Printservice 808",
    "rules": 1
   },
   {
