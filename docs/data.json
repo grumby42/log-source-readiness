@@ -1,6 +1,6 @@
 {
- "build_id": "LSRC-20261226-0721Z",
- "generated_utc": "2026-12-26 07:21 UTC",
+ "build_id": "LSRC-20261226-0732Z",
+ "generated_utc": "2026-12-26 07:32 UTC",
  "source": {
   "name": "Splunk Security Content",
   "url": "https://github.com/splunk/security_content",
@@ -19339,7 +19339,7 @@
  ],
  "sigma": {
   "rules": 3779,
-  "mapped": 3399,
+  "mapped": 3423,
   "techniques": 398,
   "retired_or_unknown_technique_ids": 0,
   "unmapped": [
@@ -19350,10 +19350,6 @@
    {
     "logsource": "windows / application",
     "rules": 32
-   },
-   {
-    "logsource": "opencanary / application",
-    "rules": 24
    },
    {
     "logsource": "windows / system",
@@ -19402,6 +19398,10 @@
    {
     "logsource": "windows / msexchange-management",
     "rules": 8
+   },
+   {
+    "logsource": "fortigate / event",
+    "rules": 7
    }
   ]
  },
@@ -19545,11 +19545,11 @@
    "rules": 1
   },
   {
-   "name": "Windows Event Log System 4720",
+   "name": "Windows Event Log System 4726",
    "rules": 1
   },
   {
-   "name": "Windows Event Log System 4726",
+   "name": "Windows Event Log System 4720",
    "rules": 1
   },
   {
@@ -19945,7 +19945,7 @@
    "cost": "Built in",
    "investigate": "The actual script content that ran, including code that was obfuscated or downloaded and never saved to disk.",
    "starter": true,
-   "retention": "Kept only in the local PowerShell Operational log, which overwrites when full. A community source reports a 15 MB default; Microsoft's figure was not found.",
+   "retention": "Kept only in the local PowerShell Operational log, which overwrites when full. Yamato Security's guide gives a 15 MB default; Microsoft's figure was not found.",
    "expiry": {
     "kind": "size",
     "label": "Overwritten when the local log fills (default size not confirmed)"
@@ -19953,8 +19953,8 @@
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
-    "confirmed": "The policy name and path, event 4104, the Microsoft-Windows-PowerShell/Operational log, and the separate PowerShell 7 channel.",
-    "not_confirmed": "The default size of the PowerShell Operational log.",
+    "confirmed": "The policy name and path, event 4104, the Microsoft-Windows-PowerShell/Operational log, and the separate PowerShell 7 channel. A third-party guide (Yamato Security) gives 15 MB as the default size of the PowerShell log.",
+    "not_confirmed": "Microsoft's own figure for the default size of the PowerShell Operational log.",
     "sources": [
      {
       "title": "Microsoft: about_Logging (Windows PowerShell 5.1)",
@@ -19963,6 +19963,10 @@
      {
       "title": "Microsoft: about_Logging_Windows (PowerShell 7)",
       "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging_windows"
+     },
+     {
+      "title": "Yamato Security: EnableWindowsLogSettings (third-party)",
+      "url": "https://github.com/yamato-security/enablewindowslogsettings"
      }
     ]
    },
@@ -20540,8 +20544,8 @@
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
-    "confirmed": "Events 7036 and 7040 come from the Service Control Manager in the System log (third-party documentation). A Microsoft blog states that creating a service generates event 7045 in the System log and that it is not a Security log event.",
-    "not_confirmed": "That these events need no setting to be logged (third-party sources only), and the meanings of 7036 and 7040 (third-party sources only).",
+    "confirmed": "Events 7036 and 7040 come from the Service Control Manager in the System log (third-party documentation). A Microsoft blog states that creating a service generates event 7045 in the System log and that it is not a Security log event. Yamato Security's guide lists 7045 (service installation) in the System log and gives that log as enabled by default at 20 MB.",
+    "not_confirmed": "A Microsoft statement that these events need no audit setting. Microsoft's Defender for Identity guidance lists 7045 beside the Audit Security System Extension policy, so confirm on a test host that 7045 arrives before relying on it.",
     "sources": [
      {
       "title": "Logpoint: Windows event log collection (secondary source)",
@@ -20554,6 +20558,14 @@
      {
       "title": "Microsoft (archived blog): Using SCOM to detect service creation",
       "url": "https://learn.microsoft.com/en-nz/archive/blogs/nathangau/using-scom-to-detect-service-creation"
+     },
+     {
+      "title": "Yamato Security: EnableWindowsLogSettings (third-party)",
+      "url": "https://github.com/yamato-security/enablewindowslogsettings"
+     },
+     {
+      "title": "Microsoft: Configure audit policies for Windows event logs (Defender for Identity)",
+      "url": "https://learn.microsoft.com/en-us/defender-for-identity/configure-windows-event-collection"
      }
     ]
    },
@@ -23656,7 +23668,7 @@
    "priority": 2,
    "name": "Web server access logs (Nginx, Apache, IIS)",
    "environment": "Internet-facing applications",
-   "turn_on": "Forward access and error logs from internet-facing web servers and reverse proxies, with full URI, user agent and status code.",
+   "turn_on": "Forward access and error logs from internet-facing web servers and reverse proxies, with full URI, user agent and status code. On Apache, use the combined format: the common format has no user agent. On IIS the default folder is %SystemDrive%\\inetpub\\logs\\LogFiles.",
    "verify": "Request a unique test URL and find it in the collected logs.",
    "why": "Many of these rules are tied to specific CVEs. Covers exploitation attempts against public applications. The default formats record the request line, status and user agent but not request bodies, so attacks delivered in a POST body will not be visible.",
    "volume": "High",
@@ -23664,16 +23676,16 @@
    "cost": "Built in",
    "investigate": "Every request to an exposed application: source, path, status and size. Shows the first exploit request and any web shell use.",
    "starter": false,
-   "retention": "Kept in local files until rotated; rotation is set per server and was not checked. Forward logs off internet-facing hosts, because an attacker who gets in can edit them.",
+   "retention": "IIS keeps its log files until you delete them. Apache and Nginx files stay until the host's log rotation removes them, which is set per server. Forward logs off internet-facing hosts, because an attacker who gets in can edit them.",
    "expiry": {
     "kind": "rotation",
     "label": "Until the server's log rotation removes it"
    },
    "verification": {
-    "status": "partly",
+    "status": "checked",
     "date": "2026-12-26",
-    "confirmed": "Nginx logs to access.log in the combined format by default, and IIS uses the W3C Extended format by default with selectable fields.",
-    "not_confirmed": "Apache's default format and the IIS default log folder come from third-party sources. The Microsoft IIS page found dates from Windows Server 2003.",
+    "confirmed": "Nginx logs to access.log in the combined format by default, and IIS uses the W3C Extended format by default with selectable fields. Apache's documentation gives the common and combined log formats, shows that only the combined format records the user agent, and names CustomLog as the directive that sets the access log. Microsoft gives %SystemDrive%\\inetpub\\logs\\LogFiles as the default IIS log folder and says old log files are not removed automatically.",
+    "not_confirmed": "",
     "sources": [
      {
       "title": "Nginx: ngx_http_log_module",
@@ -23686,6 +23698,14 @@
      {
       "title": "Splunk: Web server logs (secondary source)",
       "url": "https://www.splunk.com/en_us/blog/learn/web-server-logs.html"
+     },
+     {
+      "title": "Apache HTTP Server: Log files",
+      "url": "https://httpd.apache.org/docs/2.4/logs.html"
+     },
+     {
+      "title": "Microsoft: Managing IIS log file storage",
+      "url": "https://learn.microsoft.com/en-us/iis/manage/provisioning-and-managing-iis/managing-iis-log-file-storage"
      }
     ]
    },
@@ -24293,7 +24313,7 @@
    "priority": 2,
    "name": "Firewall logs (Cisco Secure Firewall, ASA)",
    "environment": "Network",
-   "turn_on": "Secure Firewall Threat Defense: send security events (connection, Security Intelligence, intrusion, file and malware) to the SIEM by syslog or eStreamer. Cisco treats threat events as the first priority. File and malware events are a single on-or-off choice over syslog.",
+   "turn_on": "Secure Firewall Threat Defense: send security events (connection, Security Intelligence, intrusion, file and malware) to the SIEM by syslog or eStreamer. Cisco treats threat events as the first priority. File and malware events are a single on-or-off choice over syslog. On ASA: logging enable, then logging host with the interface and the syslog server's address, and logging trap to set the severity sent.",
    "verify": "Confirm each of the three event types arrives from every firewall.",
    "why": "Mostly anomaly-grade rules. Connection logs are also essential for investigations.",
    "volume": "High",
@@ -24301,16 +24321,16 @@
    "cost": "Included with the firewall; SIEM volume cost can be high",
    "investigate": "Which internal host talked to which external address, when and how much. Essential for scoping data theft and command-and-control.",
    "starter": false,
-   "retention": "On-box retention was not checked. Forward events off the firewall.",
+   "retention": "The ASA's internal log buffer defaults to 4 KB and overwrites its oldest entries when full, so forward events off the firewall. On-box retention for Threat Defense was not checked.",
    "expiry": {
-    "kind": "unknown",
-    "label": "On-box retention not checked"
+    "kind": "size",
+    "label": "ASA internal buffer is 4 KB by default and overwrites its oldest entries"
    },
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
-    "confirmed": "For Secure Firewall Threat Defense: security events are connection, Security Intelligence, intrusion, and file and malware events; they can be sent by syslog or eStreamer; and Cisco ranks threat events as the top priority for external logging.",
-    "not_confirmed": "ASA logging commands, and default on-box retention.",
+    "confirmed": "For Secure Firewall Threat Defense: security events are connection, Security Intelligence, intrusion, and file and malware events; they can be sent by syslog or eStreamer; and Cisco ranks threat events as the top priority for external logging. Cisco's ASA configuration guide gives logging enable, logging host with an interface and server address, and logging trap for the severity sent. It gives a 4 KB default for the internal log buffer, which overwrites its oldest entries when full.",
+    "not_confirmed": "On-box retention for Secure Firewall Threat Defense.",
     "sources": [
      {
       "title": "Cisco: Secure Firewall logging best practices",
@@ -24319,6 +24339,10 @@
      {
       "title": "Cisco: Send security event syslog messages from FTD devices",
       "url": "https://docs.manage.security.cisco.com/t_send-security-event-syslog-messages-from-ftd-devices.html"
+     },
+     {
+      "title": "Cisco: ASA general operations configuration guide, logging",
+      "url": "https://www.cisco.com/c/en/us/td/docs/security/asa/asa918/configuration/general/asa-918-general-config/monitor-syslog.html"
      }
     ]
    },
@@ -26176,16 +26200,16 @@
    "cost": "Built in",
    "investigate": "What the antivirus detected, where, and whether it was blocked, plus any time protection was turned off.",
    "starter": false,
-   "retention": "Kept only in a local operational log, which overwrites when full. Its default size was not checked. Forward events off the host.",
+   "retention": "Kept only in the local Windows Defender Operational log, which overwrites when full. Yamato Security's guide gives a 1 MB default, so it can roll over quickly. Forward events off the host.",
    "expiry": {
     "kind": "size",
-    "label": "Overwritten when the local log fills (default size not checked)"
+    "label": "Overwritten when the local log fills (1 MB default, per a third-party guide)"
    },
    "verification": {
-    "status": "partly",
+    "status": "checked",
     "date": "2026-12-26",
-    "confirmed": "The Windows Defender Operational log location, and event 5001 (real-time protection disabled). Microsoft's event table lists 1116 as the antimalware platform detecting malware or other potentially unwanted software.",
-    "not_confirmed": "The EICAR test step, and the default size of the log.",
+    "confirmed": "The Windows Defender Operational log location, and event 5001 (real-time protection disabled). Microsoft's event table lists 1116 as the antimalware platform detecting malware or other potentially unwanted software. Microsoft documents the EICAR test file as the way to validate Defender Antivirus detection. The 1 MB default size of the Defender Operational log comes from a third-party guide (Yamato Security).",
+    "not_confirmed": "",
     "sources": [
      {
       "title": "Microsoft: Troubleshoot Microsoft Defender Antivirus (event log)",
@@ -26194,6 +26218,14 @@
      {
       "title": "Microsoft: Windows Defender events",
       "url": "https://technet.microsoft.com/library/dn913615.aspx"
+     },
+     {
+      "title": "Microsoft: Antimalware detection test with EICAR",
+      "url": "https://learn.microsoft.com/en-us/defender-endpoint/validate-antimalware"
+     },
+     {
+      "title": "Yamato Security: EnableWindowsLogSettings (third-party)",
+      "url": "https://github.com/yamato-security/enablewindowslogsettings"
      }
     ]
    },
@@ -26728,7 +26760,7 @@
    "priority": 3,
    "name": "Kubernetes audit log",
    "environment": "Kubernetes",
-   "turn_on": "Self-managed: start the API server with --audit-policy-file and --audit-log-path; without a policy file no audit events are logged. Amazon EKS: turn on the audit log type under control plane logging, which is off by default. Other managed services have their own setting.",
+   "turn_on": "Self-managed: start the API server with --audit-policy-file and --audit-log-path; without a policy file no audit events are logged. Amazon EKS: turn on the audit log type under control plane logging, which is off by default. Other managed services have their own setting. On AKS, create a diagnostic setting that includes kube-audit, or kube-audit-admin, which leaves out get and list requests to cut volume; nothing is collected without one. On GKE, Admin Activity logs are always on; turn on Data Access logs if you need read activity.",
    "verify": "Create a test pod and find the request in the audit log.",
    "why": "Anomaly-grade rules. Splunk's coverage is thin, so compare the Sigma count.",
    "volume": "High",
@@ -26736,16 +26768,16 @@
    "cost": "Built in; managed services charge for log storage",
    "investigate": "Every API request: who created, changed or opened a shell in which workload.",
    "starter": false,
-   "retention": "Self-managed: a local file rotated by the API server's audit log flags. Managed services: set by the cloud provider's log service. Defaults were not checked.",
+   "retention": "Self-managed: a local file rotated by the API server's audit log flags. AKS: set by the destination you choose in the diagnostic setting. GKE: Google Cloud's log buckets, which keep Admin Activity logs 400 days and Data Access logs 30 days by default.",
    "expiry": {
     "kind": "rotation",
     "label": "Set by API server flags or the cloud provider"
    },
    "verification": {
-    "status": "partly",
+    "status": "checked",
     "date": "2026-12-26",
-    "confirmed": "The API server logs no audit events unless an audit policy file is supplied, the --audit-policy-file and --audit-log-path flags, and that Amazon EKS control plane logs are off by default, enabled per log type and charged through CloudWatch.",
-    "not_confirmed": "Azure AKS and Google GKE were not checked.",
+    "confirmed": "The API server logs no audit events unless an audit policy file is supplied, the --audit-policy-file and --audit-log-path flags, and that Amazon EKS control plane logs are off by default, enabled per log type and charged through CloudWatch. Microsoft says AKS control plane logs are not collected until a diagnostic setting routes them somewhere, and lists the kube-audit and kube-audit-admin categories. Google says GKE Admin Activity audit logs are always on, Data Access logs are off by default, and both go to Cloud Logging.",
+    "not_confirmed": "",
     "sources": [
      {
       "title": "Kubernetes: Auditing",
@@ -26754,6 +26786,14 @@
      {
       "title": "AWS: Send EKS control plane logs to CloudWatch Logs",
       "url": "https://docs.aws.amazon.com/eks/latest/userguide/api-server-flags.html"
+     },
+     {
+      "title": "Microsoft: Monitor Azure Kubernetes Service",
+      "url": "https://learn.microsoft.com/en-us/azure/aks/monitor-aks"
+     },
+     {
+      "title": "Google Cloud: GKE audit logging",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/audit-logging"
      }
     ]
    },
@@ -26886,17 +26926,17 @@
    "cost": "Included",
    "investigate": "Sign-ins, administrator changes and data access across Workspace and Google Cloud.",
    "starter": false,
-   "retention": "Google Cloud keeps Admin Activity, System Event and Workspace admin and login audit logs for 400 days in the _Required bucket, which cannot be changed. Data Access logs go to the _Default bucket, kept 30 days unless you set a longer period.",
+   "retention": "Google Cloud keeps Admin Activity, System Event and Workspace admin and login audit logs for 400 days in the _Required bucket, which cannot be changed. Data Access logs go to the _Default bucket, kept 30 days unless you set a longer period. Google Workspace keeps most audit log events for 6 months, which administrators cannot change.",
    "expiry": {
     "kind": "days",
     "days": 30,
-    "label": "Data Access logs 30 days; Admin Activity logs 400 days"
+    "label": "Google Cloud Data Access logs 30 days; Workspace audit events 6 months; Cloud Admin Activity logs 400 days"
    },
    "verification": {
-    "status": "partly",
+    "status": "checked",
     "date": "2026-12-26",
-    "confirmed": "Google Cloud Admin Activity audit logs are always written and cannot be disabled; Data Access audit logs are off by default (except BigQuery) and are charged. Workspace audit logs reach Google Cloud only when Workspace data sharing is enabled. Google's documentation gives 400 days for the _Required bucket and 30 days by default for the _Default bucket, and lists which audit logs go to each.",
-    "not_confirmed": "Collection through the Workspace Reports API.",
+    "confirmed": "Google Cloud Admin Activity audit logs are always written and cannot be disabled; Data Access audit logs are off by default (except BigQuery) and are charged. Workspace audit logs reach Google Cloud only when Workspace data sharing is enabled. Google's documentation gives 400 days for the _Required bucket and 30 days by default for the _Default bucket, and lists which audit logs go to each. Google says Workspace keeps most audit and investigation log events for 6 months, that administrators cannot change this, and that the same period applies to audit data retrieved with the Admin SDK Reports API.",
+    "not_confirmed": "",
     "sources": [
      {
       "title": "Google Cloud: Best practices for Cloud Audit Logs",
@@ -26909,6 +26949,10 @@
      {
       "title": "Google Cloud: Log buckets and retention",
       "url": "https://docs.cloud.google.com/logging/docs/store-log-entries"
+     },
+     {
+      "title": "Google Workspace: Data retention and lag times",
+      "url": "https://knowledge.workspace.google.com/admin/reports/data-retention-and-lag-times"
      }
     ]
    },
@@ -27940,7 +27984,7 @@
    "cost": "Built in",
    "investigate": "Each PowerShell command as it ran, with the values passed to it.",
    "starter": false,
-   "retention": "Kept only in the local PowerShell Operational log, which overwrites when full. A community source reports a 15 MB default; Microsoft's figure was not found.",
+   "retention": "Kept only in the local PowerShell Operational log, which overwrites when full. Yamato Security's guide gives a 15 MB default; Microsoft's figure was not found.",
    "expiry": {
     "kind": "size",
     "label": "Overwritten when the local log fills (default size not confirmed)"
@@ -27948,8 +27992,8 @@
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
-    "confirmed": "The Turn on Module Logging policy and the * module name, and that module logging records pipeline execution for the named modules.",
-    "not_confirmed": "That module logging writes event 4103 to the PowerShell Operational log (Elastic's documentation only, not Microsoft's).",
+    "confirmed": "The Turn on Module Logging policy and the * module name, and that module logging records pipeline execution for the named modules. Two third-party sources (Elastic and Yamato Security) say module logging produces event 4103.",
+    "not_confirmed": "A Microsoft page stating that module logging writes event 4103.",
     "sources": [
      {
       "title": "Microsoft: about_Logging_Windows",
@@ -27958,6 +28002,10 @@
      {
       "title": "Elastic: Winlogbeat PowerShell module (secondary source for 4103)",
       "url": "https://www.elastic.co/guide/en/beats/winlogbeat/8.3/winlogbeat-module-powershell.html"
+     },
+     {
+      "title": "Yamato Security: EnableWindowsLogSettings (third-party)",
+      "url": "https://github.com/yamato-security/enablewindowslogsettings"
      }
     ]
    },
@@ -28015,20 +28063,229 @@
    },
    "sentinel_rules": 0,
    "sentinel_high": 0
+  },
+  {
+   "id": "defender-endpoint-telemetry",
+   "priority": 3,
+   "name": "Microsoft Defender for Endpoint device telemetry (advanced hunting tables)",
+   "environment": "Endpoints with Microsoft Defender for Endpoint",
+   "turn_on": "In Microsoft Sentinel, open the Microsoft Defender XDR data connector and, under Connect events, tick the Defender for Endpoint tables you need (DeviceProcessEvents, DeviceNetworkEvents, DeviceFileEvents and others). Each table has to be selected.",
+   "verify": "Query one of the selected tables in the workspace and confirm recent rows arrive from an onboarded device.",
+   "why": "Raw process, network and file telemetry from the endpoint agent. Of the three libraries, only Microsoft Sentinel has rules written for these tables. If the client already runs Defender for Endpoint, government guidance would put this first.",
+   "volume": "High",
+   "effort": "Low",
+   "cost": "Needs a Defender XDR licence; ingestion cost was not checked",
+   "investigate": "What ran, what it connected to and which files it touched on each onboarded device.",
+   "starter": false,
+   "retention": "Not checked. Retention in Sentinel is set on the workspace.",
+   "expiry": {
+    "kind": "unknown",
+    "label": "Default retention not checked"
+   },
+   "verification": {
+    "status": "partly",
+    "date": "2026-12-26",
+    "confirmed": "Microsoft's connector page describes selecting each Defender for Endpoint table under Connect events and lists a Defender XDR licence among the prerequisites.",
+    "not_confirmed": "The verify step, ingestion cost, default retention, and collection into SIEMs other than Sentinel.",
+    "sources": [
+     {
+      "title": "Microsoft: Connect data from Microsoft Defender XDR to Microsoft Sentinel",
+      "url": "https://learn.microsoft.com/en-us/azure/sentinel/connect-microsoft-365-defender"
+     }
+    ]
+   },
+   "cis": [
+    {
+     "id": "8.2",
+     "title": "Collect Audit Logs"
+    }
+   ],
+   "csf": [
+    {
+     "id": "PR.PS-04",
+     "title": "log records generated and available"
+    }
+   ],
+   "sigma_rules": 0,
+   "sigma_high": 0,
+   "sigma_new": 0,
+   "techniques_all": 0,
+   "kev_cves": [],
+   "rules": 0,
+   "alert_grade": 0,
+   "anomaly": 0,
+   "hunting": 0,
+   "cve_rules": 0,
+   "cves": [],
+   "techniques": 0,
+   "tactics": [],
+   "data_components": [],
+   "splunk_sources": [],
+   "new_rules": 0,
+   "new_cves": [],
+   "fields": {
+    "sigma": [],
+    "sigma_rules": 0,
+    "splunk": [],
+    "splunk_rules": 0
+   },
+   "sentinel_rules": 123,
+   "sentinel_high": 46
+  },
+  {
+   "id": "windows-dns-server",
+   "priority": 3,
+   "name": "Windows DNS server analytical events",
+   "environment": "Windows DNS servers",
+   "turn_on": "Enable DNS-Server analytical event logging on the DNS server; it is not enabled by default. For Microsoft Sentinel, use the Windows DNS Events via AMA connector, which needs the Azure Monitor Agent with its DNS extension on Windows Server 2016 or later (or 2012 R2 with the auditing hotfix).",
+   "verify": "Resolve a test name through the server and confirm the query appears in the collected events.",
+   "why": "Shows which internal host asked for which domain, which endpoint logs often miss. Named as its own category in the Australian priority list. Rule coverage for it is thin in all three libraries.",
+   "volume": "High",
+   "effort": "Medium",
+   "cost": "Built in; the agent and ingestion are extra",
+   "investigate": "Which host looked up a malicious or tunnelling domain, and when it first did so.",
+   "starter": false,
+   "retention": "Not checked.",
+   "expiry": {
+    "kind": "unknown",
+    "label": "Default retention not checked"
+   },
+   "verification": {
+    "status": "partly",
+    "date": "2026-12-26",
+    "confirmed": "Microsoft's connector page says it collects the DNS server's analytical events, that analytical logging is a prerequisite and is not enabled by default, the supported Windows Server versions, and the agent required.",
+    "not_confirmed": "The verify step, default retention, and that the older DnsEvents table most Sentinel DNS rules declare comes from the same server logs.",
+    "sources": [
+     {
+      "title": "Microsoft: Windows DNS Events via AMA connector",
+      "url": "https://learn.microsoft.com/en-us/azure/sentinel/connect-dns-ama"
+     }
+    ]
+   },
+   "cis": [
+    {
+     "id": "8.2",
+     "title": "Collect Audit Logs"
+    }
+   ],
+   "csf": [
+    {
+     "id": "PR.PS-04",
+     "title": "log records generated and available"
+    }
+   ],
+   "sigma_rules": 0,
+   "sigma_high": 0,
+   "sigma_new": 0,
+   "techniques_all": 0,
+   "kev_cves": [],
+   "rules": 0,
+   "alert_grade": 0,
+   "anomaly": 0,
+   "hunting": 0,
+   "cve_rules": 0,
+   "cves": [],
+   "techniques": 0,
+   "tactics": [],
+   "data_components": [],
+   "splunk_sources": [],
+   "new_rules": 0,
+   "new_cves": [],
+   "fields": {
+    "sigma": [],
+    "sigma_rules": 0,
+    "splunk": [],
+    "splunk_rules": 0
+   },
+   "sentinel_rules": 33,
+   "sentinel_high": 6
+  },
+  {
+   "id": "honeypot-opencanary",
+   "priority": 3,
+   "name": "Honeypot sensor alerts (OpenCanary)",
+   "environment": "Network",
+   "turn_on": "Run OpenCanary, an open-source network honeypot, on a host inside the network. Create its configuration with opencanaryd --copyconfig, choose the fake services in opencanary.conf, start it with opencanaryd --start, and forward its log to the SIEM.",
+   "verify": "Connect to one of the fake services from another host and confirm an event arrives.",
+   "why": "A tripwire. Nothing legitimate should ever connect to it, so every event deserves a look, and volume is low by design. Its own project describes it as built to catch intruders after they have breached a non-public network.",
+   "volume": "Low",
+   "effort": "Medium",
+   "cost": "Free software (BSD-3-Clause); needs a host",
+   "investigate": "Which internal address touched the decoy, when, and which service or credentials it tried.",
+   "starter": false,
+   "retention": "The log destination is set in the configuration file. Defaults were not checked.",
+   "expiry": {
+    "kind": "unknown",
+    "label": "Log destination set in its configuration; defaults not checked"
+   },
+   "verification": {
+    "status": "partly",
+    "date": "2026-12-26",
+    "confirmed": "The project's page describes what OpenCanary is, its BSD-3-Clause licence, the configuration file and where it is looked for, and the commands to create the configuration and start the service.",
+    "not_confirmed": "The default log path and format, and the verify step.",
+    "sources": [
+     {
+      "title": "Thinkst: OpenCanary",
+      "url": "https://github.com/thinkst/opencanary"
+     }
+    ]
+   },
+   "cis": [
+    {
+     "id": "8.2",
+     "title": "Collect Audit Logs"
+    }
+   ],
+   "csf": [
+    {
+     "id": "PR.PS-04",
+     "title": "log records generated and available"
+    }
+   ],
+   "sigma_rules": 24,
+   "sigma_high": 24,
+   "sigma_new": 0,
+   "techniques_all": 14,
+   "kev_cves": [],
+   "rules": 0,
+   "alert_grade": 0,
+   "anomaly": 0,
+   "hunting": 0,
+   "cve_rules": 0,
+   "cves": [],
+   "techniques": 0,
+   "tactics": [],
+   "data_components": [],
+   "splunk_sources": [],
+   "new_rules": 0,
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "logtype",
+      24
+     ]
+    ],
+    "sigma_rules": 24,
+    "splunk": [],
+    "splunk_rules": 0
+   },
+   "sentinel_rules": 0,
+   "sentinel_high": 0
   }
  ],
  "sentinel": {
   "rules": 2616,
-  "mapped": 526,
+  "mapped": 633,
   "note": "A Sentinel rule is matched to a row by the table its author declared under requiredDataConnectors. For Windows event tables it is also matched by the event IDs written in the query, and for CommonSecurityLog by the vendor named in the query. Rules whose table could not be tied to one row are left unmatched.",
   "unmatched_tables": [
    {
     "table": "Syslog",
-    "rules": 173
+    "rules": 172
    },
    {
     "table": "CommonSecurityLog",
-    "rules": 155
+    "rules": 145
    },
    {
     "table": "BHEAttackPathsData_CL",
@@ -28040,27 +28297,23 @@
    },
    {
     "table": "ThreatIntelIndicators",
-    "rules": 74
-   },
-   {
-    "table": "ThreatIntelligenceIndicator",
-    "rules": 52
+    "rules": 59
    },
    {
     "table": "CybleVisionAlerts_CL",
     "rules": 44
    },
    {
-    "table": "AzureDiagnostics",
-    "rules": 42
-   },
-   {
-    "table": "DeviceProcessEvents",
-    "rules": 40
+    "table": "ThreatIntelligenceIndicator",
+    "rules": 43
    },
    {
     "table": "CyfirmaIndicators_CL",
     "rules": 36
+   },
+   {
+    "table": "AzureDiagnostics",
+    "rules": 35
    },
    {
     "table": "Guardian",
@@ -28068,8 +28321,325 @@
    },
    {
     "table": "DataverseActivity",
-    "rules": 27
+    "rules": 26
+   },
+   {
+    "table": "SecurityAlert",
+    "rules": 25
    }
+  ]
+ },
+ "gaps": {
+  "techniques": 227,
+  "covered": 196,
+  "libraries": 3,
+  "uncovered": [
+   [
+    "T1092",
+    "Communication Through Removable Media",
+    [
+     "Command and Control"
+    ]
+   ],
+   [
+    "T1104",
+    "Multi-Stage Channels",
+    [
+     "Command and Control"
+    ]
+   ],
+   [
+    "T1205",
+    "Traffic Signaling",
+    [
+     "Persistence",
+     "Stealth",
+     "Command and Control"
+    ]
+   ],
+   [
+    "T1594",
+    "Search Victim-Owned Websites",
+    [
+     "Reconnaissance"
+    ]
+   ],
+   [
+    "T1602",
+    "Data from Configuration Repository",
+    [
+     "Collection"
+    ]
+   ],
+   [
+    "T1612",
+    "Build Image on Host",
+    [
+     "Stealth"
+    ]
+   ],
+   [
+    "T1648",
+    "Serverless Execution",
+    [
+     "Execution"
+    ]
+   ],
+   [
+    "T1650",
+    "Acquire Access",
+    [
+     "Resource Development"
+    ]
+   ],
+   [
+    "T1652",
+    "Device Driver Discovery",
+    [
+     "Discovery"
+    ]
+   ],
+   [
+    "T1665",
+    "Hide Infrastructure",
+    [
+     "Command and Control"
+    ]
+   ],
+   [
+    "T1666",
+    "Modify Cloud Resource Hierarchy",
+    [
+     "Defense Impairment"
+    ]
+   ],
+   [
+    "T1667",
+    "Email Bombing",
+    [
+     "Impact"
+    ]
+   ],
+   [
+    "T1668",
+    "Exclusive Control",
+    [
+     "Persistence"
+    ]
+   ],
+   [
+    "T1669",
+    "Wi-Fi Networks",
+    [
+     "Initial Access"
+    ]
+   ],
+   [
+    "T1671",
+    "Cloud Application Integration",
+    [
+     "Persistence"
+    ]
+   ],
+   [
+    "T1674",
+    "Input Injection",
+    [
+     "Execution"
+    ]
+   ],
+   [
+    "T1675",
+    "ESXi Administration Command",
+    [
+     "Execution"
+    ]
+   ],
+   [
+    "T1677",
+    "Poisoned Pipeline Execution",
+    [
+     "Execution"
+    ]
+   ],
+   [
+    "T1678",
+    "Delay Execution",
+    [
+     "Stealth"
+    ]
+   ],
+   [
+    "T1679",
+    "Selective Exclusion",
+    [
+     "Stealth"
+    ]
+   ],
+   [
+    "T1680",
+    "Local Storage Discovery",
+    [
+     "Discovery"
+    ]
+   ],
+   [
+    "T1681",
+    "Search Threat Vendor Data",
+    [
+     "Reconnaissance"
+    ]
+   ],
+   [
+    "T1682",
+    "Query Public AI Services",
+    [
+     "Reconnaissance"
+    ]
+   ],
+   [
+    "T1683",
+    "Generate Content",
+    [
+     "Resource Development"
+    ]
+   ],
+   [
+    "T1684",
+    "Social Engineering",
+    [
+     "Stealth"
+    ]
+   ],
+   [
+    "T1687",
+    "Exploitation for Defense Impairment",
+    [
+     "Defense Impairment"
+    ]
+   ],
+   [
+    "T1696",
+    "Anti-Automation Evasion",
+    [
+     "Stealth"
+    ]
+   ],
+   [
+    "T1697",
+    "Steal Application Specific Passwords",
+    [
+     "Credential Access"
+    ]
+   ],
+   [
+    "T1698",
+    "Indirect Prompt Injection",
+    [
+     "Execution"
+    ]
+   ],
+   [
+    "T1699",
+    "Direct Prompt Injection",
+    [
+     "Execution"
+    ]
+   ],
+   [
+    "T1700",
+    "AI-Enabled Exfiltration",
+    [
+     "Exfiltration"
+    ]
+   ]
+  ]
+ },
+ "tripwires": {
+  "intro": "A tripwire is a decoy that nothing legitimate should ever touch, so a single hit means someone is where they should not be. Tripwires suit small teams: they fire rarely and need little tuning. They complement the log sources below and do not replace them.",
+  "items": [
+   {
+    "name": "Honeytoken account in Microsoft Defender for Identity",
+    "plant": "A dormant account or device tagged as a honeytoken in Defender for Identity.",
+    "fires": "Any sign-in from the tagged account raises an alert, according to Microsoft.",
+    "needs": "A Defender for Identity licence. No row on this page is required.",
+    "rows": [],
+    "basis": "Vendor documentation",
+    "sources": [
+     [
+      "Microsoft: Defender for Identity entity tags",
+      "https://learn.microsoft.com/en-us/defender-for-identity/entity-tags"
+     ]
+    ]
+   },
+   {
+    "name": "Decoy Active Directory account, watched from your own logs",
+    "plant": "A dormant account that no person or service uses. Giving it a service principal name also baits Kerberos ticket requests.",
+    "fires": "A rule you write that alerts on any logon or Kerberos event naming the account: 4624, 4625, 4768 or 4769. Microsoft documents 4769 as generated on domain controllers.",
+    "needs": "The two rows named here, collected from every domain controller.",
+    "rows": [
+     "logon-and-credential",
+     "kerberos"
+    ],
+    "basis": "Built from verified events on this page; the rule itself is not written or tested here",
+    "sources": [
+     [
+      "Microsoft: Audit Kerberos Service Ticket Operations",
+      "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/audit-kerberos-service-ticket-operations"
+     ]
+    ]
+   },
+   {
+    "name": "Fake AWS access keys (Canarytokens)",
+    "plant": "A set of fake AWS API keys in a file that looks like a real credentials file, left in private code repositories or on developer machines. Note where each one is placed.",
+    "fires": "Any use of the keys against the AWS API. Thinkst says the alert can take 2 to 30 minutes because it passes through Amazon's logging first.",
+    "needs": "No row on this page. The documentation read here does not say how the alert is delivered.",
+    "rows": [],
+    "basis": "Vendor documentation",
+    "sources": [
+     [
+      "Thinkst Canarytokens: AWS API keys token",
+      "https://docs.canarytokens.org/guide/aws-keys-token.html"
+     ]
+    ]
+   },
+   {
+    "name": "Other Canarytokens",
+    "plant": "Thinkst lists further token types, among them a PDF document, an Entra ID login page, an Azure login certificate and a cloned website.",
+    "fires": "Access to the token, according to Thinkst, which describes the tokens as free.",
+    "needs": "No row on this page.",
+    "rows": [],
+    "basis": "Vendor documentation; individual token types not read",
+    "sources": [
+     [
+      "Thinkst Canarytokens: guide",
+      "https://docs.canarytokens.org/guide/"
+     ]
+    ]
+   },
+   {
+    "name": "Network honeypot (OpenCanary)",
+    "plant": "A host running fake services that no one has a reason to connect to.",
+    "fires": "Any connection or login attempt. Sigma publishes rules for OpenCanary events.",
+    "needs": "The OpenCanary row on this page.",
+    "rows": [
+     "honeypot-opencanary"
+    ],
+    "basis": "Project documentation and published Sigma rules",
+    "sources": [
+     [
+      "Thinkst: OpenCanary",
+      "https://github.com/thinkst/opencanary"
+     ]
+    ]
+   }
+  ],
+  "cautions": [
+   "Make the decoy look real and old enough to be believed, and never use it for anything legitimate.",
+   "Record every decoy and where it sits, so whoever sees the alert knows what it means.",
+   "Test each one after planting it, and again after changes to logging, by tripping it on purpose.",
+   "Decide in advance what a hit triggers. Isolating a host automatically is the client's decision.",
+   "A tripwire only shows that someone touched it. It does not show what else they did; that still needs the log sources on this page."
   ]
  },
  "digest": {
@@ -28111,6 +28681,7 @@
    [
     "Endpoint detection and response (EDR) logs",
     [
+     "defender-endpoint-telemetry",
      "crowdstrike",
      "microsoft-defender",
      "sysmon-process-creation",
@@ -28192,7 +28763,9 @@
    ],
    [
     "Windows DNS server analytic event logs",
-    []
+    [
+     "windows-dns-server"
+    ]
    ],
    [
     "Linux endpoint auditing logs",

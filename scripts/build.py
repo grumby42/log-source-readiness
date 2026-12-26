@@ -126,6 +126,7 @@ def load_sentinel(path):
                       "severity": str(d.get("severity") or "").capitalize(),
                       "tables": {str(t) for cn in (d.get("requiredDataConnectors") or []) if isinstance(cn, dict) for t in (cn.get("dataTypes") or [])},
                       "event_ids": ids, "sysmon": "sysmon" in q.lower(),
+                      "techniques": {m.group(0).upper() for t in (d.get("relevantTechniques") or []) for m in [re.fullmatch(r"[Tt]\d{4}(?:\.\d{3})?", str(t).strip())] if m},
                       "vendors": set(re.findall(r"DeviceVendor\s*(?:==|=~)\s*\"([^\"]+)\"", q)), "i": len(rules)})
     return rules
 
@@ -510,6 +511,21 @@ def main():
                             "unmatched_tables": [{"table": t, "rules": n} for t, n in left.most_common(12)]}
         data["libraries"].append({"name": "Microsoft Sentinel", "url": "https://github.com/Azure/Azure-Sentinel", "license": "MIT",
                                   "commit": a.sentinel_commit[:7], "commit_date": a.sentinel_date, "rules": len(sent_rules)})
+    sent_tech = {t for r in sent_rules for t in r["techniques"]}
+    tagged = {t.split(".")[0] for t in (all_tech | sig_tech | sent_tech)}
+    parents = {k: v for k, v in tech.items() if "." not in k and not v["retired"]}
+    unc = sorted(k for k in parents if k not in tagged)
+    data["gaps"] = {"techniques": len(parents), "covered": len(parents) - len(unc), "libraries": len(data["libraries"]),
+                    "uncovered": [[k, parents[k]["name"], [tactic_names.get(t, t) for t in TACTIC_ORDER if t in parents[k]["tactics"]]] for k in unc]}
+    tw_path = os.path.join(os.path.dirname(a.config), "tripwires.yml")
+    if os.path.exists(tw_path):
+        tw = load_yaml(tw_path)
+        known = {row["id"] for row in rows}
+        for it in tw.get("items") or []:
+            bad = [i for i in it.get("rows") or [] if i not in known]
+            if bad:
+                sys.exit(f"tripwires.yml names unknown row ids: {bad}")
+        data["tripwires"] = tw
     needs = collections.defaultdict(list)
     for row in rows:
         for i in rule_index[row["id"]]["s"]:

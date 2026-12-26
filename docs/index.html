@@ -23,7 +23,7 @@ h2{font-size:1.05rem;margin:0}
 .panel{margin-bottom:14px;padding:12px 14px}
 .panel p{margin:6px 0 0}
 .panel summary{cursor:pointer;font-weight:600}
-button.link{font:inherit;color:var(--acc);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+button.link{text-align:left;font:inherit;color:var(--acc);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
 table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.85rem}
 th,td{text-align:left;padding:6px 8px;border-top:1px solid var(--line);vertical-align:top}
 th{color:var(--mute);font-weight:600;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em}
@@ -63,6 +63,7 @@ a{color:var(--acc)}
 .qs{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;margin-top:8px;font-size:.85rem}
 .qs select,#gapname{font:inherit;padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%}
 #exp h3{font-size:.92rem;margin:14px 0 2px}#exp ul{margin:4px 0 0;padding-left:18px}#exp li{margin:3px 0}#exp select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%}
+#tw h3,#gp h3{font-size:.92rem;margin:14px 0 2px}#tw p{margin:3px 0 0}#tw ul,#gp ul{margin:4px 0 0;padding-left:18px}#tw li,#gp li{margin:3px 0}
 #dig h3,#cmp h3{font-size:.92rem;margin:14px 0 2px}#dig ul,#cmp ul{margin:4px 0 0;padding-left:18px}#dig li,#cmp li{margin:3px 0}#dig textarea{width:100%;height:150px;margin-top:8px;font:12px/1.4 ui-monospace,monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px}
 #gap h3{font-size:.92rem;margin:14px 0 2px}
 #gap .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
@@ -90,6 +91,7 @@ body.printrep main>*:not(#gap){display:none}body.printrep .noprint{display:none}
 <details class="panel" id="kev"><summary>Known-exploited vulnerabilities with published detections</summary><div id="kevbody"></div></details>
 <details class="panel" id="ret"><summary>How long should logs be kept?</summary><div id="retbody"></div></details>
 <details class="panel" id="exp"><summary>What evidence disappears first?</summary><div id="expbody"></div></details>
+<details class="panel" id="tw"><summary>Tripwires: decoys that should never be touched</summary><div id="twbody"></div></details>
 <div class="panel" id="packs"><h2>What do I need for this investigation or threat?</h2>
 <p>Pick an incident type, or a named threat, malware family or campaign. The list shows which log sources the published rules for it depend on. Every grouping comes from labels the rule authors applied, not from this page.</p>
 <p><select id="pk" aria-label="Investigation pack or named threat" style="font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%"><option value="">Choose a pack or a named threat</option></select></p>
@@ -104,6 +106,7 @@ body.printrep main>*:not(#gap){display:none}body.printrep .noprint{display:none}
   <select id="so" aria-label="Sort"><option value="">Recommended order</option><option value="rules">Most rules</option><option value="kev">Most known-exploited CVEs</option><option value="effort">Lowest effort</option></select>
 </div>
 <div id="list"></div>
+<details class="panel" id="gp"><summary>ATT&amp;CK techniques with no published rule</summary><div id="gpbody"></div></details>
 <details class="panel" id="cmp"><summary>How this compares with other guidance</summary><div id="cmpbody"></div></details>
 <footer>
 <p><b>How to read this.</b> Rule counts are the number of published rules that can run on that source. Many rules accept several sources, so rows overlap and must not be added together. Splunk rules are production status only. Alert-grade rules are designed to alert on their own; anomaly rules feed risk scoring; hunting rules are run by an analyst. Sigma counts are matched by log source and, for Windows Security and System logs, by event ID. Microsoft Sentinel counts are matched by the table each rule declares and, for Windows event tables, by the event IDs in its query; most Sentinel rules target tables of products this checklist does not rank, so they are not counted.</p>
@@ -266,6 +269,20 @@ fetch("data.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(
     if(extra.length)CB2.appendChild(el("p","sub","Rows here with no matching category heading in that guidance: "+extra.join("; ")+"."));
     CB2.appendChild(el("h3",null,"Related resources, and when to use them"));var ru=el("ul");(CM.resources||[]).forEach(function(r){var li=el("li");if(/^https:\/\//.test(r[1])){var a=el("a",null,r[0]);a.href=r[1];a.rel="noopener noreferrer";a.target="_blank";li.appendChild(a)}else li.appendChild(document.createTextNode(r[0]));li.appendChild(document.createTextNode(". "+r[2]));ru.appendChild(li)});CB2.appendChild(ru)}
   else $("cmp").style.display="none";
+  var TW=d.tripwires,TB=$("twbody");
+  if(TW){var bid={};d.sources.forEach(function(s){bid[s.id]=s});TB.appendChild(el("p",null,TW.intro));
+    (TW.items||[]).forEach(function(t){TB.appendChild(el("h3",null,t.name));
+      [["What to plant: ",t.plant],["What fires: ",t.fires],["What it needs: ",t.needs],["Basis: ",t.basis]].forEach(function(x){if(!x[1])return;var p=el("p");p.appendChild(el("b",null,x[0]));p.appendChild(document.createTextNode(x[1]));TB.appendChild(p)});
+      if((t.rows||[]).length){var rp=el("p");rp.appendChild(el("b",null,"Rows: "));t.rows.forEach(function(id,i){var s=bid[id];if(!s)return;if(i)rp.appendChild(document.createTextNode("; "));var b=el("button","link",s.name);b.type="button";b.addEventListener("click",function(){$("q").value=s.name;$("fv").value="";$("fe").value="";$("ft").value="";draw();$("list").scrollIntoView({behavior:"smooth"})});rp.appendChild(b)});TB.appendChild(rp)}
+      var sp=el("p");sp.appendChild(el("b",null,"Source: "));(t.sources||[]).forEach(function(x,i){if(i)sp.appendChild(document.createTextNode("; "));if(/^https:\/\//.test(x[1])){var a=el("a",null,x[0]);a.href=x[1];a.rel="noopener noreferrer";a.target="_blank";sp.appendChild(a)}else sp.appendChild(document.createTextNode(x[0]))});TB.appendChild(sp)});
+    TB.appendChild(el("h3",null,"Before relying on one"));var tu=el("ul");(TW.cautions||[]).forEach(function(x){tu.appendChild(el("li",null,x))});TB.appendChild(tu)}
+  else $("tw").style.display="none";
+  var GP=d.gaps,GB=$("gpbody");
+  if(GP&&GP.uncovered){GB.appendChild(el("p",null,GP.uncovered.length+" of "+GP.techniques+" ATT&CK techniques have no rule in any of the "+GP.libraries+" libraries, counting a technique as covered when it or any of its sub-techniques is tagged on a rule. No log source on this page will give a published detection for these: they need a rule of your own or a different control. Several happen outside your network, before an attacker arrives, and cannot be logged by you at all."));
+    var bt={};GP.uncovered.forEach(function(u){var k=(u[2]&&u[2][0])||"Other";(bt[k]=bt[k]||[]).push(u)});
+    Object.keys(bt).forEach(function(k){GB.appendChild(el("h3",null,k+" ("+bt[k].length+")"));var ul=el("ul");bt[k].forEach(function(u){var li=el("li"),a=el("a",null,u[0]);a.href="https://attack.mitre.org/techniques/"+u[0]+"/";a.rel="noopener noreferrer";a.target="_blank";li.appendChild(a);li.appendChild(document.createTextNode(" "+u[1]));ul.appendChild(li)});GB.appendChild(ul)});
+    GB.appendChild(el("p","sub","A tag shows that a rule's author linked it to the technique. It does not show how much of the technique the rule detects."))}
+  else $("gp").style.display="none";
   var G=$("gap");G.appendChild(el("h2",null,"Client gap report"));
   G.appendChild(el("p","noprint","Set a status for each log source, then build a one-page summary: which investigations the published rules can support today, and which three sources would add the most. Statuses stay in this browser; nothing is sent anywhere."));
   var qd=document.createElement("details");qd.className="noprint";qd.style.marginTop="8px";qd.appendChild(el("summary",null,"Set statuses quickly"));var qg=el("div","qs");qd.appendChild(qg);G.appendChild(qd);

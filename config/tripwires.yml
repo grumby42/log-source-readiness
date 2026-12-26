@@ -1,0 +1,56 @@
+intro: 'A tripwire is a decoy that nothing legitimate should ever touch, so a single hit means someone is where they should not be. Tripwires suit small teams: they fire rarely and need little tuning. They complement the log sources below and do not replace them.'
+items:
+- name: Honeytoken account in Microsoft Defender for Identity
+  plant: A dormant account or device tagged as a honeytoken in Defender for Identity.
+  fires: Any sign-in from the tagged account raises an alert, according to Microsoft.
+  needs: A Defender for Identity licence. No row on this page is required.
+  rows: []
+  basis: Vendor documentation
+  sources:
+  - - 'Microsoft: Defender for Identity entity tags'
+    - https://learn.microsoft.com/en-us/defender-for-identity/entity-tags
+- name: Decoy Active Directory account, watched from your own logs
+  plant: A dormant account that no person or service uses. Giving it a service principal name also baits Kerberos ticket requests.
+  fires: 'A rule you write that alerts on any logon or Kerberos event naming the account: 4624, 4625, 4768 or 4769. Microsoft documents 4769 as generated on domain controllers.'
+  needs: The two rows named here, collected from every domain controller.
+  rows:
+  - logon-and-credential
+  - kerberos
+  basis: Built from verified events on this page; the rule itself is not written or tested here
+  sources:
+  - - 'Microsoft: Audit Kerberos Service Ticket Operations'
+    - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/audit-kerberos-service-ticket-operations
+- name: Fake AWS access keys (Canarytokens)
+  plant: A set of fake AWS API keys in a file that looks like a real credentials file, left in private code repositories or on developer machines. Note where each one is placed.
+  fires: Any use of the keys against the AWS API. Thinkst says the alert can take 2 to 30 minutes because it passes through Amazon's logging first.
+  needs: No row on this page. The documentation read here does not say how the alert is delivered.
+  rows: []
+  basis: Vendor documentation
+  sources:
+  - - 'Thinkst Canarytokens: AWS API keys token'
+    - https://docs.canarytokens.org/guide/aws-keys-token.html
+- name: Other Canarytokens
+  plant: Thinkst lists further token types, among them a PDF document, an Entra ID login page, an Azure login certificate and a cloned website.
+  fires: Access to the token, according to Thinkst, which describes the tokens as free.
+  needs: No row on this page.
+  rows: []
+  basis: Vendor documentation; individual token types not read
+  sources:
+  - - 'Thinkst Canarytokens: guide'
+    - https://docs.canarytokens.org/guide/
+- name: Network honeypot (OpenCanary)
+  plant: A host running fake services that no one has a reason to connect to.
+  fires: Any connection or login attempt. Sigma publishes rules for OpenCanary events.
+  needs: The OpenCanary row on this page.
+  rows:
+  - honeypot-opencanary
+  basis: Project documentation and published Sigma rules
+  sources:
+  - - 'Thinkst: OpenCanary'
+    - https://github.com/thinkst/opencanary
+cautions:
+- Make the decoy look real and old enough to be believed, and never use it for anything legitimate.
+- Record every decoy and where it sits, so whoever sees the alert knows what it means.
+- Test each one after planting it, and again after changes to logging, by tripping it on purpose.
+- Decide in advance what a hit triggers. Isolating a host automatically is the client's decision.
+- A tripwire only shows that someone touched it. It does not show what else they did; that still needs the log sources on this page.

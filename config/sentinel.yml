@@ -168,3 +168,17 @@ rows:
     - 10
     - 17
     - 18
+  defender-endpoint-telemetry:
+    tables:
+    - DeviceProcessEvents
+    - DeviceNetworkEvents
+    - DeviceFileEvents
+    - DeviceEvents
+    - DeviceRegistryEvents
+    - DeviceImageLoadEvents
+    - DeviceLogonEvents
+    - DeviceFileCertificateInfo
+  windows-dns-server:
+    tables:
+    - DnsEvents
+    - ASimDnsActivityLogs

@@ -5,7 +5,8 @@ note: Their categories are listed in their own order, which the guidance calls l
 difference: The two lists rank by different things. The Australian guidance starts with endpoint detection tools and network devices. This checklist ranks by effort and by how many published rules a source unlocks, so built-in Windows settings and cloud audit logs come first and anything needing an agent or sensor comes second. If the client already runs an endpoint detection tool, follow the Australian order and collect its telemetry first.
 categories:
 - - Endpoint detection and response (EDR) logs
-  - - crowdstrike
+  - - defender-endpoint-telemetry
+    - crowdstrike
     - microsoft-defender
     - sysmon-process-creation
     - cisco-secure-client
@@ -49,7 +50,7 @@ categories:
 - - Mobile device management
   - []
 - - Windows DNS server analytic event logs
-  - []
+  - - windows-dns-server
 - - Linux endpoint auditing logs
   - - linux-auditd
     - linux-syslog

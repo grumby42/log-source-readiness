@@ -78,3 +78,11 @@ Rule metadata comes from [Splunk Security Content](https://github.com/splunk/sec
 ## Rule libraries
 
 Rule counts come from three open libraries, each pinned to a commit on every build: Splunk Security Content (Apache-2.0), Sigma (Detection Rule License 1.1) and Microsoft Sentinel analytic rules (MIT). The page links to rules and reproduces no rule text. Sentinel rules are matched to a row by the table each rule declares (`config/sentinel.yml`); rules for tables this checklist does not rank are left uncounted.
+
+## Other content files
+
+- `config/compare.yml`: comparison with the Australian priority-logs guidance, and related resources.
+- `config/tripwires.yml`: decoy techniques, each with its source and the rows it depends on.
+- `config/sentinel.yml`: which Sentinel tables and event IDs map to which row.
+
+The build also writes a change digest, a per-row list of the fields rules read most, and the ATT&CK techniques that no rule in any library is tagged with.

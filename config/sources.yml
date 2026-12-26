@@ -51,17 +51,19 @@ sources:
   sigma:
   - product: windows
     category: ps_script
-  retention: Kept only in the local PowerShell Operational log, which overwrites when full. A community source reports a 15 MB default; Microsoft's figure was not found.
+  retention: Kept only in the local PowerShell Operational log, which overwrites when full. Yamato Security's guide gives a 15 MB default; Microsoft's figure was not found.
   verification:
     status: partly
     date: '2026-12-26'
-    confirmed: The policy name and path, event 4104, the Microsoft-Windows-PowerShell/Operational log, and the separate PowerShell 7 channel.
-    not_confirmed: The default size of the PowerShell Operational log.
+    confirmed: The policy name and path, event 4104, the Microsoft-Windows-PowerShell/Operational log, and the separate PowerShell 7 channel. A third-party guide (Yamato Security) gives 15 MB as the default size of the PowerShell log.
+    not_confirmed: Microsoft's own figure for the default size of the PowerShell Operational log.
     sources:
     - title: 'Microsoft: about_Logging (Windows PowerShell 5.1)'
       url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging
     - title: 'Microsoft: about_Logging_Windows (PowerShell 7)'
       url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging_windows
+    - title: 'Yamato Security: EnableWindowsLogSettings (third-party)'
+      url: https://github.com/yamato-security/enablewindowslogsettings
   expiry:
     kind: size
     label: Overwritten when the local log fills (default size not confirmed)
@@ -180,14 +182,18 @@ sources:
   verification:
     status: partly
     date: '2026-12-26'
-    confirmed: Events 7036 and 7040 come from the Service Control Manager in the System log (third-party documentation). A Microsoft blog states that creating a service generates event 7045 in the System log and that it is not a Security log event.
-    not_confirmed: That these events need no setting to be logged (third-party sources only), and the meanings of 7036 and 7040 (third-party sources only).
+    confirmed: Events 7036 and 7040 come from the Service Control Manager in the System log (third-party documentation). A Microsoft blog states that creating a service generates event 7045 in the System log and that it is not a Security log event. Yamato Security's guide lists 7045 (service installation) in the System log and gives that log as enabled by default at 20 MB.
+    not_confirmed: A Microsoft statement that these events need no audit setting. Microsoft's Defender for Identity guidance lists 7045 beside the Audit Security System Extension policy, so confirm on a test host that 7045 arrives before relying on it.
     sources:
     - title: 'Logpoint: Windows event log collection (secondary source)'
       url: https://docs.logpoint.com/integrations-1/microsoft/windows/windows-event-log-collection
     - *id001
     - title: 'Microsoft (archived blog): Using SCOM to detect service creation'
       url: https://learn.microsoft.com/en-nz/archive/blogs/nathangau/using-scom-to-detect-service-creation
+    - title: 'Yamato Security: EnableWindowsLogSettings (third-party)'
+      url: https://github.com/yamato-security/enablewindowslogsettings
+    - title: 'Microsoft: Configure audit policies for Windows event logs (Defender for Identity)'
+      url: https://learn.microsoft.com/en-us/defender-for-identity/configure-windows-event-collection
   expiry:
     kind: size
     label: Overwritten when the local log fills (20 MB default)
@@ -677,7 +683,7 @@ sources:
   name: Web server access logs (Nginx, Apache, IIS)
   environment: Internet-facing applications
   match: ^(Nginx|Apache|Windows IIS)
-  turn_on: Forward access and error logs from internet-facing web servers and reverse proxies, with full URI, user agent and status code.
+  turn_on: 'Forward access and error logs from internet-facing web servers and reverse proxies, with full URI, user agent and status code. On Apache, use the combined format: the common format has no user agent. On IIS the default folder is %SystemDrive%\inetpub\logs\LogFiles.'
   verify: Request a unique test URL and find it in the collected logs.
   why: Many of these rules are tied to specific CVEs. Covers exploitation attempts against public applications. The default formats record the request line, status and user agent but not request bodies, so attacks delivered in a POST body will not be visible.
   volume: High
@@ -687,12 +693,12 @@ sources:
   starter: false
   sigma:
   - category: webserver
-  retention: Kept in local files until rotated; rotation is set per server and was not checked. Forward logs off internet-facing hosts, because an attacker who gets in can edit them.
+  retention: IIS keeps its log files until you delete them. Apache and Nginx files stay until the host's log rotation removes them, which is set per server. Forward logs off internet-facing hosts, because an attacker who gets in can edit them.
   verification:
-    status: partly
+    status: checked
     date: '2026-12-26'
-    confirmed: Nginx logs to access.log in the combined format by default, and IIS uses the W3C Extended format by default with selectable fields.
-    not_confirmed: Apache's default format and the IIS default log folder come from third-party sources. The Microsoft IIS page found dates from Windows Server 2003.
+    confirmed: Nginx logs to access.log in the combined format by default, and IIS uses the W3C Extended format by default with selectable fields. Apache's documentation gives the common and combined log formats, shows that only the combined format records the user agent, and names CustomLog as the directive that sets the access log. Microsoft gives %SystemDrive%\inetpub\logs\LogFiles as the default IIS log folder and says old log files are not removed automatically.
+    not_confirmed: ''
     sources:
     - title: 'Nginx: ngx_http_log_module'
       url: http://nginx.org/en/docs/http/ngx_http_log_module.html#log_format
@@ -700,6 +706,10 @@ sources:
       url: https://technet.microsoft.com/ar-sa/library/cc786596(v=ws.10)
     - title: 'Splunk: Web server logs (secondary source)'
       url: https://www.splunk.com/en_us/blog/learn/web-server-logs.html
+    - title: 'Apache HTTP Server: Log files'
+      url: https://httpd.apache.org/docs/2.4/logs.html
+    - title: 'Microsoft: Managing IIS log file storage'
+      url: https://learn.microsoft.com/en-us/iis/manage/provisioning-and-managing-iis/managing-iis-log-file-storage
   expiry:
     kind: rotation
     label: Until the server's log rotation removes it
@@ -771,7 +781,7 @@ sources:
   name: Firewall logs (Cisco Secure Firewall, ASA)
   environment: Network
   match: ^Cisco (Secure Firewall|ASA)
-  turn_on: 'Secure Firewall Threat Defense: send security events (connection, Security Intelligence, intrusion, file and malware) to the SIEM by syslog or eStreamer. Cisco treats threat events as the first priority. File and malware events are a single on-or-off choice over syslog.'
+  turn_on: 'Secure Firewall Threat Defense: send security events (connection, Security Intelligence, intrusion, file and malware) to the SIEM by syslog or eStreamer. Cisco treats threat events as the first priority. File and malware events are a single on-or-off choice over syslog. On ASA: logging enable, then logging host with the interface and the syslog server''s address, and logging trap to set the severity sent.'
   verify: Confirm each of the three event types arrives from every firewall.
   why: Mostly anomaly-grade rules. Connection logs are also essential for investigations.
   volume: High
@@ -781,20 +791,22 @@ sources:
   starter: false
   sigma:
   - category: firewall
-  retention: On-box retention was not checked. Forward events off the firewall.
+  retention: The ASA's internal log buffer defaults to 4 KB and overwrites its oldest entries when full, so forward events off the firewall. On-box retention for Threat Defense was not checked.
   verification:
     status: partly
     date: '2026-12-26'
-    confirmed: 'For Secure Firewall Threat Defense: security events are connection, Security Intelligence, intrusion, and file and malware events; they can be sent by syslog or eStreamer; and Cisco ranks threat events as the top priority for external logging.'
-    not_confirmed: ASA logging commands, and default on-box retention.
+    confirmed: 'For Secure Firewall Threat Defense: security events are connection, Security Intelligence, intrusion, and file and malware events; they can be sent by syslog or eStreamer; and Cisco ranks threat events as the top priority for external logging. Cisco''s ASA configuration guide gives logging enable, logging host with an interface and server address, and logging trap for the severity sent. It gives a 4 KB default for the internal log buffer, which overwrites its oldest entries when full.'
+    not_confirmed: On-box retention for Secure Firewall Threat Defense.
     sources:
     - title: 'Cisco: Secure Firewall logging best practices'
       url: https://secure.cisco.com/secure-firewall/docs/logging-best-practices
     - title: 'Cisco: Send security event syslog messages from FTD devices'
       url: https://docs.manage.security.cisco.com/t_send-security-event-syslog-messages-from-ftd-devices.html
+    - title: 'Cisco: ASA general operations configuration guide, logging'
+      url: https://www.cisco.com/c/en/us/td/docs/security/asa/asa918/configuration/general/asa-918-general-config/monitor-syslog.html
   expiry:
-    kind: unknown
-    label: On-box retention not checked
+    kind: size
+    label: ASA internal buffer is 4 KB by default and overwrites its oldest entries
 - id: azure-activity-log
   priority: 2
   name: Azure activity log
@@ -1083,20 +1095,24 @@ sources:
   sigma:
   - product: windows
     service: windefend
-  retention: Kept only in a local operational log, which overwrites when full. Its default size was not checked. Forward events off the host.
+  retention: Kept only in the local Windows Defender Operational log, which overwrites when full. Yamato Security's guide gives a 1 MB default, so it can roll over quickly. Forward events off the host.
   verification:
-    status: partly
+    status: checked
     date: '2026-12-26'
-    confirmed: The Windows Defender Operational log location, and event 5001 (real-time protection disabled). Microsoft's event table lists 1116 as the antimalware platform detecting malware or other potentially unwanted software.
-    not_confirmed: The EICAR test step, and the default size of the log.
+    confirmed: The Windows Defender Operational log location, and event 5001 (real-time protection disabled). Microsoft's event table lists 1116 as the antimalware platform detecting malware or other potentially unwanted software. Microsoft documents the EICAR test file as the way to validate Defender Antivirus detection. The 1 MB default size of the Defender Operational log comes from a third-party guide (Yamato Security).
+    not_confirmed: ''
     sources:
     - title: 'Microsoft: Troubleshoot Microsoft Defender Antivirus (event log)'
       url: https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus
     - title: 'Microsoft: Windows Defender events'
       url: https://technet.microsoft.com/library/dn913615.aspx
+    - title: 'Microsoft: Antimalware detection test with EICAR'
+      url: https://learn.microsoft.com/en-us/defender-endpoint/validate-antimalware
+    - title: 'Yamato Security: EnableWindowsLogSettings (third-party)'
+      url: https://github.com/yamato-security/enablewindowslogsettings
   expiry:
     kind: size
-    label: Overwritten when the local log fills (default size not checked)
+    label: Overwritten when the local log fills (1 MB default, per a third-party guide)
 - id: osquery
   priority: 3
   name: osquery results
@@ -1196,7 +1212,7 @@ sources:
   name: Kubernetes audit log
   environment: Kubernetes
   match: ^Kube
-  turn_on: 'Self-managed: start the API server with --audit-policy-file and --audit-log-path; without a policy file no audit events are logged. Amazon EKS: turn on the audit log type under control plane logging, which is off by default. Other managed services have their own setting.'
+  turn_on: 'Self-managed: start the API server with --audit-policy-file and --audit-log-path; without a policy file no audit events are logged. Amazon EKS: turn on the audit log type under control plane logging, which is off by default. Other managed services have their own setting. On AKS, create a diagnostic setting that includes kube-audit, or kube-audit-admin, which leaves out get and list requests to cut volume; nothing is collected without one. On GKE, Admin Activity logs are always on; turn on Data Access logs if you need read activity.'
   verify: Create a test pod and find the request in the audit log.
   why: Anomaly-grade rules. Splunk's coverage is thin, so compare the Sigma count.
   volume: High
@@ -1206,17 +1222,21 @@ sources:
   starter: false
   sigma:
   - product: kubernetes
-  retention: 'Self-managed: a local file rotated by the API server''s audit log flags. Managed services: set by the cloud provider''s log service. Defaults were not checked.'
+  retention: 'Self-managed: a local file rotated by the API server''s audit log flags. AKS: set by the destination you choose in the diagnostic setting. GKE: Google Cloud''s log buckets, which keep Admin Activity logs 400 days and Data Access logs 30 days by default.'
   verification:
-    status: partly
+    status: checked
     date: '2026-12-26'
-    confirmed: The API server logs no audit events unless an audit policy file is supplied, the --audit-policy-file and --audit-log-path flags, and that Amazon EKS control plane logs are off by default, enabled per log type and charged through CloudWatch.
-    not_confirmed: Azure AKS and Google GKE were not checked.
+    confirmed: The API server logs no audit events unless an audit policy file is supplied, the --audit-policy-file and --audit-log-path flags, and that Amazon EKS control plane logs are off by default, enabled per log type and charged through CloudWatch. Microsoft says AKS control plane logs are not collected until a diagnostic setting routes them somewhere, and lists the kube-audit and kube-audit-admin categories. Google says GKE Admin Activity audit logs are always on, Data Access logs are off by default, and both go to Cloud Logging.
+    not_confirmed: ''
     sources:
     - title: 'Kubernetes: Auditing'
       url: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
     - title: 'AWS: Send EKS control plane logs to CloudWatch Logs'
       url: https://docs.aws.amazon.com/eks/latest/userguide/api-server-flags.html
+    - title: 'Microsoft: Monitor Azure Kubernetes Service'
+      url: https://learn.microsoft.com/en-us/azure/aks/monitor-aks
+    - title: 'Google Cloud: GKE audit logging'
+      url: https://docs.cloud.google.com/kubernetes-engine/docs/how-to/audit-logging
   expiry:
     kind: rotation
     label: Set by API server flags or the cloud provider
@@ -1235,12 +1255,12 @@ sources:
   starter: false
   sigma:
   - product: gcp
-  retention: Google Cloud keeps Admin Activity, System Event and Workspace admin and login audit logs for 400 days in the _Required bucket, which cannot be changed. Data Access logs go to the _Default bucket, kept 30 days unless you set a longer period.
+  retention: Google Cloud keeps Admin Activity, System Event and Workspace admin and login audit logs for 400 days in the _Required bucket, which cannot be changed. Data Access logs go to the _Default bucket, kept 30 days unless you set a longer period. Google Workspace keeps most audit log events for 6 months, which administrators cannot change.
   verification:
-    status: partly
+    status: checked
     date: '2026-12-26'
-    confirmed: Google Cloud Admin Activity audit logs are always written and cannot be disabled; Data Access audit logs are off by default (except BigQuery) and are charged. Workspace audit logs reach Google Cloud only when Workspace data sharing is enabled. Google's documentation gives 400 days for the _Required bucket and 30 days by default for the _Default bucket, and lists which audit logs go to each.
-    not_confirmed: Collection through the Workspace Reports API.
+    confirmed: Google Cloud Admin Activity audit logs are always written and cannot be disabled; Data Access audit logs are off by default (except BigQuery) and are charged. Workspace audit logs reach Google Cloud only when Workspace data sharing is enabled. Google's documentation gives 400 days for the _Required bucket and 30 days by default for the _Default bucket, and lists which audit logs go to each. Google says Workspace keeps most audit and investigation log events for 6 months, that administrators cannot change this, and that the same period applies to audit data retrieved with the Admin SDK Reports API.
+    not_confirmed: ''
     sources:
     - title: 'Google Cloud: Best practices for Cloud Audit Logs'
       url: https://docs.cloud.google.com/logging/docs/audit/best-practices
@@ -1248,10 +1268,12 @@ sources:
       url: https://docs.cloud.google.com/logging/docs/audit/gsuite-audit-logging
     - title: 'Google Cloud: Log buckets and retention'
       url: https://docs.cloud.google.com/logging/docs/store-log-entries
+    - title: 'Google Workspace: Data retention and lag times'
+      url: https://knowledge.workspace.google.com/admin/reports/data-retention-and-lag-times
   expiry:
     kind: days
     days: 30
-    label: Data Access logs 30 days; Admin Activity logs 400 days
+    label: Google Cloud Data Access logs 30 days; Workspace audit events 6 months; Cloud Admin Activity logs 400 days
 - id: palo-alto
   priority: 3
   name: Palo Alto threat and traffic logs
@@ -1442,17 +1464,93 @@ sources:
   sigma:
   - product: windows
     category: ps_module
-  retention: Kept only in the local PowerShell Operational log, which overwrites when full. A community source reports a 15 MB default; Microsoft's figure was not found.
+  retention: Kept only in the local PowerShell Operational log, which overwrites when full. Yamato Security's guide gives a 15 MB default; Microsoft's figure was not found.
   verification:
     status: partly
     date: '2026-12-26'
-    confirmed: The Turn on Module Logging policy and the * module name, and that module logging records pipeline execution for the named modules.
-    not_confirmed: That module logging writes event 4103 to the PowerShell Operational log (Elastic's documentation only, not Microsoft's).
+    confirmed: The Turn on Module Logging policy and the * module name, and that module logging records pipeline execution for the named modules. Two third-party sources (Elastic and Yamato Security) say module logging produces event 4103.
+    not_confirmed: A Microsoft page stating that module logging writes event 4103.
     sources:
     - title: 'Microsoft: about_Logging_Windows'
       url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging_windows
     - title: 'Elastic: Winlogbeat PowerShell module (secondary source for 4103)'
       url: https://www.elastic.co/guide/en/beats/winlogbeat/8.3/winlogbeat-module-powershell.html
+    - title: 'Yamato Security: EnableWindowsLogSettings (third-party)'
+      url: https://github.com/yamato-security/enablewindowslogsettings
   expiry:
     kind: size
     label: Overwritten when the local log fills (default size not confirmed)
+- id: defender-endpoint-telemetry
+  priority: 3
+  name: Microsoft Defender for Endpoint device telemetry (advanced hunting tables)
+  environment: Endpoints with Microsoft Defender for Endpoint
+  match: (?!)
+  turn_on: In Microsoft Sentinel, open the Microsoft Defender XDR data connector and, under Connect events, tick the Defender for Endpoint tables you need (DeviceProcessEvents, DeviceNetworkEvents, DeviceFileEvents and others). Each table has to be selected.
+  verify: Query one of the selected tables in the workspace and confirm recent rows arrive from an onboarded device.
+  why: Raw process, network and file telemetry from the endpoint agent. Of the three libraries, only Microsoft Sentinel has rules written for these tables. If the client already runs Defender for Endpoint, government guidance would put this first.
+  volume: High
+  effort: Low
+  cost: Needs a Defender XDR licence; ingestion cost was not checked
+  investigate: What ran, what it connected to and which files it touched on each onboarded device.
+  retention: Not checked. Retention in Sentinel is set on the workspace.
+  expiry:
+    kind: unknown
+    label: Default retention not checked
+  verification:
+    status: partly
+    date: '2026-12-26'
+    confirmed: Microsoft's connector page describes selecting each Defender for Endpoint table under Connect events and lists a Defender XDR licence among the prerequisites.
+    not_confirmed: The verify step, ingestion cost, default retention, and collection into SIEMs other than Sentinel.
+    sources:
+    - title: 'Microsoft: Connect data from Microsoft Defender XDR to Microsoft Sentinel'
+      url: https://learn.microsoft.com/en-us/azure/sentinel/connect-microsoft-365-defender
+- id: windows-dns-server
+  priority: 3
+  name: Windows DNS server analytical events
+  environment: Windows DNS servers
+  match: (?!)
+  turn_on: Enable DNS-Server analytical event logging on the DNS server; it is not enabled by default. For Microsoft Sentinel, use the Windows DNS Events via AMA connector, which needs the Azure Monitor Agent with its DNS extension on Windows Server 2016 or later (or 2012 R2 with the auditing hotfix).
+  verify: Resolve a test name through the server and confirm the query appears in the collected events.
+  why: Shows which internal host asked for which domain, which endpoint logs often miss. Named as its own category in the Australian priority list. Rule coverage for it is thin in all three libraries.
+  volume: High
+  effort: Medium
+  cost: Built in; the agent and ingestion are extra
+  investigate: Which host looked up a malicious or tunnelling domain, and when it first did so.
+  retention: Not checked.
+  expiry:
+    kind: unknown
+    label: Default retention not checked
+  verification:
+    status: partly
+    date: '2026-12-26'
+    confirmed: Microsoft's connector page says it collects the DNS server's analytical events, that analytical logging is a prerequisite and is not enabled by default, the supported Windows Server versions, and the agent required.
+    not_confirmed: The verify step, default retention, and that the older DnsEvents table most Sentinel DNS rules declare comes from the same server logs.
+    sources:
+    - title: 'Microsoft: Windows DNS Events via AMA connector'
+      url: https://learn.microsoft.com/en-us/azure/sentinel/connect-dns-ama
+- id: honeypot-opencanary
+  priority: 3
+  name: Honeypot sensor alerts (OpenCanary)
+  environment: Network
+  match: (?!)
+  sigma:
+  - product: opencanary
+  turn_on: Run OpenCanary, an open-source network honeypot, on a host inside the network. Create its configuration with opencanaryd --copyconfig, choose the fake services in opencanary.conf, start it with opencanaryd --start, and forward its log to the SIEM.
+  verify: Connect to one of the fake services from another host and confirm an event arrives.
+  why: A tripwire. Nothing legitimate should ever connect to it, so every event deserves a look, and volume is low by design. Its own project describes it as built to catch intruders after they have breached a non-public network.
+  volume: Low
+  effort: Medium
+  cost: Free software (BSD-3-Clause); needs a host
+  investigate: Which internal address touched the decoy, when, and which service or credentials it tried.
+  retention: The log destination is set in the configuration file. Defaults were not checked.
+  expiry:
+    kind: unknown
+    label: Log destination set in its configuration; defaults not checked
+  verification:
+    status: partly
+    date: '2026-12-26'
+    confirmed: The project's page describes what OpenCanary is, its BSD-3-Clause licence, the configuration file and where it is looked for, and the commands to create the configuration and start the service.
+    not_confirmed: The default log path and format, and the verify step.
+    sources:
+    - title: 'Thinkst: OpenCanary'
+      url: https://github.com/thinkst/opencanary
