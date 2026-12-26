@@ -1,0 +1,3880 @@
+{
+ "build_id": "LSRC-20261226-0441Z",
+ "generated_utc": "2026-12-26 04:41 UTC",
+ "source": {
+  "name": "Splunk Security Content",
+  "url": "https://github.com/splunk/security_content",
+  "license": "Apache-2.0",
+  "commit": "f6a6e42",
+  "commit_date": "2026-12-21"
+ },
+ "attack_version": "20.2",
+ "totals": {
+  "rules_all": 2267,
+  "rules_production": 2162,
+  "techniques": 374,
+  "distinct_cves": 123,
+  "retired_technique_ids": [],
+  "unknown_technique_ids": [],
+  "malformed_cve_ids": []
+ },
+ "recent": {
+  "days": 14,
+  "new_rules": 1,
+  "new_cves": [
+   "CVE-2026-131524"
+  ]
+ },
+ "unmapped_sources": [
+  {
+   "name": "Cisco Secure Endpoint Behavioral Protection Threat Detection",
+   "rules": 17
+  },
+  {
+   "name": "Cisco Isovalent Process Exec",
+   "rules": 13
+  },
+  {
+   "name": "Splunk Stream HTTP",
+   "rules": 5
+  },
+  {
+   "name": "Cisco AI Defense Alerts",
+   "rules": 4
+  },
+  {
+   "name": "PingID",
+   "rules": 4
+  },
+  {
+   "name": "Splunk",
+   "rules": 4
+  },
+  {
+   "name": "CrushFTP",
+   "rules": 3
+  },
+  {
+   "name": "Java HotSpot Exceptions",
+   "rules": 3
+  },
+  {
+   "name": "Windows Event Log Application 15457",
+   "rules": 3
+  },
+  {
+   "name": "Windows Event Log Security 4887",
+   "rules": 3
+  },
+  {
+   "name": "Cisco Secure Access Firewall",
+   "rules": 3
+  },
+  {
+   "name": "Cisco SD-WAN Auth Log",
+   "rules": 2
+  },
+  {
+   "name": "Windchill Log4j",
+   "rules": 2
+  },
+  {
+   "name": "Sysmon EventID 5",
+   "rules": 2
+  },
+  {
+   "name": "Windows Active Directory Admon",
+   "rules": 2
+  },
+  {
+   "name": "Windows Event Log AppXDeployment-Server 855",
+   "rules": 2
+  },
+  {
+   "name": "Windows Event Log Security 5447",
+   "rules": 2
+  },
+  {
+   "name": "Sysmon EventID 9",
+   "rules": 2
+  },
+  {
+   "name": "Windows Event Log Security 4886",
+   "rules": 2
+  },
+  {
+   "name": "Cisco SD-WAN Service Proxy Access Logs",
+   "rules": 2
+  },
+  {
+   "name": "Cisco SD-WAN NTCE 1000001",
+   "rules": 2
+  },
+  {
+   "name": "Splunk Stream TCP",
+   "rules": 2
+  },
+  {
+   "name": "Ivanti VTM Audit",
+   "rules": 1
+  },
+  {
+   "name": "Java HotSpot JIT",
+   "rules": 1
+  },
+  {
+   "name": "Splunk AppDynamics Secure Application Alert",
+   "rules": 1
+  },
+  {
+   "name": "Cisco Isovalent Process Connect",
+   "rules": 1
+  },
+  {
+   "name": "Cisco Isovalent Process Kprobe",
+   "rules": 1
+  },
+  {
+   "name": "Cisco Secure Endpoint Cloud IOC",
+   "rules": 1
+  },
+  {
+   "name": "Windows Event Log Printservice 316",
+   "rules": 1
+  },
+  {
+   "name": "Windows Event Log Printservice 4909",
+   "rules": 1
+  },
+  {
+   "name": "Windows Event Log Printservice 808",
+   "rules": 1
+  },
+  {
+   "name": "Windows Event Log System 4726",
+   "rules": 1
+  },
+  {
+   "name": "Windows Event Log System 4720",
+   "rules": 1
+  },
+  {
+   "name": "Windows Event Log AppXDeployment-Server 400",
+   "rules": 1
+  },
+  {
+   "name": "Windows Event Log AppXDeployment-Server 854",
+   "rules": 1
+  },
+  {
+   "name": "Sysmon EventID 24",
+   "rules": 1
+  },
+  {
+   "name": "Windows Event Log Security 4627",
+   "rules": 1
+  },
+  {
+   "name": "Windows Event Log Security 5441",
+   "rules": 1
+  },
+  {
+   "name": "Windows Event Log System 104",
+   "rules": 1
+  },
+  {
+   "name": "Windows Event Log Application 3000",
+   "rules": 1
+  }
+ ],
+ "unmapped_source_count": 64,
+ "sources": [
+  {
+   "id": "windows-process-creation",
+   "priority": 1,
+   "name": "Windows process creation with command line (Security 4688)",
+   "environment": "Windows endpoints and servers",
+   "turn_on": "Group Policy: Advanced Audit Policy > Detailed Tracking > Audit Process Creation (Success). Then Administrative Templates > System > Audit Process Creation > Include command line in process creation events.",
+   "verify": "Run auditpol /get /subcategory:\"Process Creation\". Open a recent 4688 event and confirm the Process Command Line field is filled in.",
+   "why": "Largest single unlock that needs no agent. Without the command line setting most of these rules cannot match.",
+   "volume": "Medium",
+   "rules": 491,
+   "alert_grade": 257,
+   "anomaly": 168,
+   "hunting": 66,
+   "cve_rules": 24,
+   "cves": [
+    "CVE-2021-31166",
+    "CVE-2021-34527",
+    "CVE-2021-40444",
+    "CVE-2021-44228",
+    "CVE-2022-30190",
+    "CVE-2023-20867",
+    "CVE-2023-23397",
+    "CVE-2023-29059",
+    "CVE-2023-38831",
+    "CVE-2024-37085",
+    "CVE-2025-26633",
+    "CVE-2025-31161",
+    "CVE-2025-59287",
+    "CVE-2026-105519",
+    "CVE-2026-109618",
+    "CVE-2026-109619",
+    "CVE-2026-115560",
+    "CVE-2026-132825",
+    "CVE-2026-142748",
+    "CVE-2026-145705",
+    "CVE-2026-33825",
+    "CVE-2026-47301"
+   ],
+   "techniques": 179,
+   "tactics": [
+    {
+     "id": "reconnaissance",
+     "name": "Reconnaissance",
+     "rules": 5
+    },
+    {
+     "id": "resource-development",
+     "name": "Resource Development",
+     "rules": 3
+    },
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 16
+    },
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 101
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 61
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 64
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 139
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 58
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 32
+    },
+    {
+     "id": "discovery",
+     "name": "Discovery",
+     "rules": 87
+    },
+    {
+     "id": "lateral-movement",
+     "name": "Lateral Movement",
+     "rules": 24
+    },
+    {
+     "id": "collection",
+     "name": "Collection",
+     "rules": 11
+    },
+    {
+     "id": "command-and-control",
+     "name": "Command and Control",
+     "rules": 23
+    },
+    {
+     "id": "exfiltration",
+     "name": "Exfiltration",
+     "rules": 11
+    },
+    {
+     "id": "impact",
+     "name": "Impact",
+     "rules": 23
+    }
+   ],
+   "data_components": [
+    "Command Execution",
+    "Process Creation"
+   ],
+   "splunk_sources": [
+    "Windows Event Log Security 4688"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "powershell-script-block",
+   "priority": 1,
+   "name": "PowerShell script block logging (4104)",
+   "environment": "Windows endpoints and servers",
+   "turn_on": "Group Policy: Administrative Templates > Windows Components > Windows PowerShell > Turn on PowerShell Script Block Logging.",
+   "verify": "Run any PowerShell command, then find it in event 4104 in the Microsoft-Windows-PowerShell/Operational log.",
+   "why": "No other source in the library covers these rules. Scripts can contain secrets, so restrict who can read this log.",
+   "volume": "Medium",
+   "rules": 126,
+   "alert_grade": 71,
+   "anomaly": 39,
+   "hunting": 16,
+   "cve_rules": 1,
+   "cves": [
+    "CVE-2021-36934"
+   ],
+   "techniques": 79,
+   "tactics": [
+    {
+     "id": "reconnaissance",
+     "name": "Reconnaissance",
+     "rules": 5
+    },
+    {
+     "id": "resource-development",
+     "name": "Resource Development",
+     "rules": 1
+    },
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 3
+    },
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 51
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 11
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 9
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 11
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 6
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 16
+    },
+    {
+     "id": "discovery",
+     "name": "Discovery",
+     "rules": 47
+    },
+    {
+     "id": "lateral-movement",
+     "name": "Lateral Movement",
+     "rules": 6
+    },
+    {
+     "id": "collection",
+     "name": "Collection",
+     "rules": 4
+    },
+    {
+     "id": "command-and-control",
+     "name": "Command and Control",
+     "rules": 7
+    },
+    {
+     "id": "exfiltration",
+     "name": "Exfiltration",
+     "rules": 2
+    },
+    {
+     "id": "impact",
+     "name": "Impact",
+     "rules": 2
+    }
+   ],
+   "data_components": [
+    "Application Log Content",
+    "Command Execution",
+    "OS API Execution",
+    "Process Metadata",
+    "Script Execution"
+   ],
+   "splunk_sources": [
+    "Powershell Script Block Logging 4104"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "ad-account-and-group",
+   "priority": 1,
+   "name": "AD account and group management (4720 to 4781)",
+   "environment": "Active Directory",
+   "turn_on": "Advanced Audit Policy > Account Management: Audit User Account Management, Security Group Management and Computer Account Management, on domain controllers.",
+   "verify": "Run auditpol /get /category:\"Account Management\" on a domain controller. Create and delete a test account and confirm 4720 and 4726.",
+   "why": "37 of 48 are alert-grade. Covers rogue accounts, privileged group changes and password resets.",
+   "volume": "Low",
+   "rules": 48,
+   "alert_grade": 37,
+   "anomaly": 9,
+   "hunting": 2,
+   "cve_rules": 9,
+   "cves": [
+    "CVE-2020-1472",
+    "CVE-2021-36942",
+    "CVE-2021-42278",
+    "CVE-2021-42287",
+    "CVE-2024-37085",
+    "CVE-2026-27912",
+    "CVE-2026-33825"
+   ],
+   "techniques": 24,
+   "tactics": [
+    {
+     "id": "reconnaissance",
+     "name": "Reconnaissance",
+     "rules": 1
+    },
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 9
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 20
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 19
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 12
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 2
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 19
+    },
+    {
+     "id": "discovery",
+     "name": "Discovery",
+     "rules": 2
+    },
+    {
+     "id": "lateral-movement",
+     "name": "Lateral Movement",
+     "rules": 3
+    }
+   ],
+   "data_components": [
+    "Active Directory Credential Request",
+    "Active Directory Object Creation",
+    "Active Directory Object Modification",
+    "Application Log Content",
+    "Configuration Modification",
+    "Group Enumeration",
+    "Group Metadata",
+    "Group Modification",
+    "Logon Session Metadata",
+    "OS API Execution",
+    "User Account Authentication",
+    "User Account Creation",
+    "User Account Deletion",
+    "User Account Metadata",
+    "User Account Modification"
+   ],
+   "splunk_sources": [
+    "Windows Event Log Security 4720",
+    "Windows Event Log Security 4723",
+    "Windows Event Log Security 4724",
+    "Windows Event Log Security 4725",
+    "Windows Event Log Security 4726",
+    "Windows Event Log Security 4727",
+    "Windows Event Log Security 4728",
+    "Windows Event Log Security 4730",
+    "Windows Event Log Security 4731",
+    "Windows Event Log Security 4732",
+    "Windows Event Log Security 4737",
+    "Windows Event Log Security 4738",
+    "Windows Event Log Security 4741",
+    "Windows Event Log Security 4742",
+    "Windows Event Log Security 4744",
+    "Windows Event Log Security 4749",
+    "Windows Event Log Security 4754",
+    "Windows Event Log Security 4756",
+    "Windows Event Log Security 4759",
+    "Windows Event Log Security 4768",
+    "Windows Event Log Security 4769",
+    "Windows Event Log Security 4771",
+    "Windows Event Log Security 4776",
+    "Windows Event Log Security 4781",
+    "Windows Event Log Security 4783",
+    "Windows Event Log Security 4790",
+    "Windows Event Log Security 4794",
+    "Windows Event Log Security 4798"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "ad-directory-object",
+   "priority": 1,
+   "name": "AD directory object changes (5136, 5137, 5141, 4662)",
+   "environment": "Active Directory",
+   "turn_on": "Advanced Audit Policy > DS Access: Audit Directory Service Changes and Audit Directory Service Access. Auditing entries (SACLs) must also be set on the directory objects.",
+   "verify": "Change an attribute on a test object and confirm event 5136 on the domain controller.",
+   "why": "28 of 30 are alert-grade. Covers Group Policy tampering, replication abuse and AD persistence. The policy alone logs nothing without SACLs.",
+   "volume": "Medium",
+   "rules": 30,
+   "alert_grade": 28,
+   "anomaly": 2,
+   "hunting": 0,
+   "cve_rules": 4,
+   "cves": [
+    "CVE-2025-33073",
+    "CVE-2026-25177"
+   ],
+   "techniques": 17,
+   "tactics": [
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 1
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 5
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 19
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 2
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 20
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 5
+    },
+    {
+     "id": "discovery",
+     "name": "Discovery",
+     "rules": 2
+    },
+    {
+     "id": "lateral-movement",
+     "name": "Lateral Movement",
+     "rules": 1
+    },
+    {
+     "id": "collection",
+     "name": "Collection",
+     "rules": 2
+    },
+    {
+     "id": "command-and-control",
+     "name": "Command and Control",
+     "rules": 2
+    }
+   ],
+   "data_components": [
+    "Active Directory Object Access",
+    "Active Directory Object Creation",
+    "Active Directory Object Deletion",
+    "Active Directory Object Modification",
+    "Application Log Content",
+    "User Account Metadata"
+   ],
+   "splunk_sources": [
+    "Windows Event Log Security 4662",
+    "Windows Event Log Security 5136",
+    "Windows Event Log Security 5137",
+    "Windows Event Log Security 5141"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "windows-system-log-service",
+   "priority": 1,
+   "name": "Windows System log service events (7045, 7036, 7040)",
+   "environment": "Windows endpoints and servers",
+   "turn_on": "Nothing to enable: these are logged by default. Forward the System log.",
+   "verify": "Install a test service and confirm event 7045 arrives.",
+   "why": "A cheap win with no policy change. Catches malicious service installs used for persistence and lateral movement.",
+   "volume": "Low",
+   "rules": 16,
+   "alert_grade": 10,
+   "anomaly": 5,
+   "hunting": 1,
+   "cve_rules": 0,
+   "cves": [],
+   "techniques": 10,
+   "tactics": [
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 5
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 6
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 7
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 2
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 2
+    },
+    {
+     "id": "impact",
+     "name": "Impact",
+     "rules": 3
+    }
+   ],
+   "data_components": [
+    "Application Log Content",
+    "Host Status",
+    "OS API Execution",
+    "Process Metadata",
+    "Service Creation",
+    "Service Metadata",
+    "Service Modification"
+   ],
+   "splunk_sources": [
+    "Windows Event Log System 7036",
+    "Windows Event Log System 7040",
+    "Windows Event Log System 7045"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "audit-policy-change",
+   "priority": 1,
+   "name": "Audit policy change and log clearing (1100, 1102, 4703, 4719)",
+   "environment": "Windows endpoints and servers",
+   "turn_on": "Advanced Audit Policy > Policy Change: Audit Audit Policy Change and Audit Authorization Policy Change. Event 1102 is logged by default.",
+   "verify": "Clear the Security log on a test host and confirm event 1102 arrives.",
+   "why": "Few rules but high signal: an attacker covering tracks.",
+   "volume": "Low",
+   "rules": 5,
+   "alert_grade": 3,
+   "anomaly": 1,
+   "hunting": 1,
+   "cve_rules": 0,
+   "cves": [],
+   "techniques": 3,
+   "tactics": [
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 1
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 1
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 4
+    }
+   ],
+   "data_components": [
+    "File Deletion",
+    "Host Status",
+    "Logon Session Metadata",
+    "Process Modification",
+    "Service Modification",
+    "System Configuration Changes",
+    "User Account Modification"
+   ],
+   "splunk_sources": [
+    "Windows Event Log Security 1100",
+    "Windows Event Log Security 1102",
+    "Windows Event Log Security 4703",
+    "Windows Event Log Security 4719"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "microsoft-365-unified",
+   "priority": 1,
+   "name": "Microsoft 365 unified audit log",
+   "environment": "Microsoft 365",
+   "turn_on": "Confirm auditing is on in Microsoft Purview, then collect through the Office 365 Management Activity API.",
+   "verify": "In Exchange Online PowerShell: Get-AdminAuditLogConfig | Format-List UnifiedAuditLogIngestionEnabled should return True.",
+   "why": "53 of 76 are alert-grade. Covers mailbox forwarding rules, application consent and admin role changes.",
+   "volume": "Medium",
+   "rules": 76,
+   "alert_grade": 53,
+   "anomaly": 22,
+   "hunting": 1,
+   "cve_rules": 0,
+   "cves": [],
+   "techniques": 37,
+   "tactics": [
+    {
+     "id": "resource-development",
+     "name": "Resource Development",
+     "rules": 2
+    },
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 6
+    },
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 2
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 28
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 18
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 9
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 11
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 15
+    },
+    {
+     "id": "collection",
+     "name": "Collection",
+     "rules": 20
+    },
+    {
+     "id": "exfiltration",
+     "name": "Exfiltration",
+     "rules": 5
+    },
+    {
+     "id": "impact",
+     "name": "Impact",
+     "rules": 6
+    }
+   ],
+   "data_components": [
+    "Active Directory Object Access",
+    "Active Directory Object Creation",
+    "Active Directory Object Modification",
+    "Application Log Content",
+    "Cloud Service Creation",
+    "Cloud Service Metadata",
+    "Cloud Service Modification",
+    "Configuration Modification",
+    "File Access",
+    "Group Metadata",
+    "Group Modification",
+    "Logon Session Creation",
+    "Logon Session Metadata",
+    "User Account Authentication",
+    "User Account Metadata",
+    "User Account Modification"
+   ],
+   "splunk_sources": [
+    "M365 Exported eDiscovery Prompts",
+    "O365",
+    "O365 Add app role assignment grant to user.",
+    "O365 Add app role assignment to service principal.",
+    "O365 Add member to role.",
+    "O365 Add owner to application.",
+    "O365 Add service principal.",
+    "O365 Add-MailboxPermission",
+    "O365 Change user license.",
+    "O365 Consent to application.",
+    "O365 Disable Strong Authentication.",
+    "O365 MailItemsAccessed",
+    "O365 ModifyFolderPermissions",
+    "O365 Set Company Information.",
+    "O365 Update application.",
+    "O365 Update authorization policy.",
+    "O365 Update user.",
+    "O365 UserLoggedIn",
+    "O365 UserLoginFailed",
+    "Office 365 Reporting Message Trace",
+    "Office 365 Universal Audit Log"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "microsoft-entra",
+   "priority": 1,
+   "name": "Microsoft Entra ID sign-in and audit logs",
+   "environment": "Microsoft 365 and Azure",
+   "turn_on": "Entra admin centre > Monitoring > Diagnostic settings: export AuditLogs and SignInLogs to an Event Hub or Log Analytics workspace.",
+   "verify": "Confirm both categories are ticked in the diagnostic setting and that a test sign-in arrives.",
+   "why": "48 of 59 are alert-grade. Export of sign-in logs can depend on the licence tier, so confirm for the tenant.",
+   "volume": "Medium",
+   "rules": 59,
+   "alert_grade": 48,
+   "anomaly": 6,
+   "hunting": 5,
+   "cve_rules": 0,
+   "cves": [],
+   "techniques": 30,
+   "tactics": [
+    {
+     "id": "resource-development",
+     "name": "Resource Development",
+     "rules": 13
+    },
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 11
+    },
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 3
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 34
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 29
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 11
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 7
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 20
+    },
+    {
+     "id": "discovery",
+     "name": "Discovery",
+     "rules": 2
+    },
+    {
+     "id": "lateral-movement",
+     "name": "Lateral Movement",
+     "rules": 3
+    },
+    {
+     "id": "collection",
+     "name": "Collection",
+     "rules": 1
+    },
+    {
+     "id": "command-and-control",
+     "name": "Command and Control",
+     "rules": 1
+    },
+    {
+     "id": "impact",
+     "name": "Impact",
+     "rules": 2
+    }
+   ],
+   "data_components": [
+    "Active Directory Object Creation",
+    "Active Directory Object Modification",
+    "Cloud Service Creation",
+    "Cloud Service Metadata",
+    "Cloud Service Modification",
+    "Configuration Modification",
+    "Domain Registration",
+    "Group Metadata",
+    "Group Modification",
+    "Logon Session Creation",
+    "Scheduled Job Creation",
+    "Scheduled Job Metadata",
+    "Scheduled Job Modification",
+    "Service Modification",
+    "User Account Authentication",
+    "User Account Creation",
+    "User Account Metadata",
+    "User Account Modification"
+   ],
+   "splunk_sources": [
+    "Azure Active Directory",
+    "Azure Active Directory Add app role assignment to service principal",
+    "Azure Active Directory Add member to role",
+    "Azure Active Directory Add owner to application",
+    "Azure Active Directory Add service principal",
+    "Azure Active Directory Add unverified domain",
+    "Azure Active Directory Consent to application",
+    "Azure Active Directory Disable Strong Authentication",
+    "Azure Active Directory Enable account",
+    "Azure Active Directory Invite external user",
+    "Azure Active Directory MicrosoftGraphActivityLogs",
+    "Azure Active Directory NonInteractiveUserSignInLogs",
+    "Azure Active Directory Reset password (by admin)",
+    "Azure Active Directory Set domain authentication",
+    "Azure Active Directory Sign-in activity",
+    "Azure Active Directory Update application",
+    "Azure Active Directory Update authorization policy",
+    "Azure Active Directory Update user",
+    "Azure Active Directory User registered security info",
+    "Azure Audit Create or Update an Azure Automation Runbook",
+    "Azure Audit Create or Update an Azure Automation account",
+    "Azure Audit Create or Update an Azure Automation webhook",
+    "Azure Monitor Activity"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "aws-cloudtrail",
+   "priority": 1,
+   "name": "AWS CloudTrail",
+   "environment": "AWS",
+   "turn_on": "Create a multi-region trail for management events, as an organisation trail if AWS Organizations is used, delivered to S3 or Security Lake.",
+   "verify": "Run aws cloudtrail describe-trails, then aws cloudtrail get-trail-status and confirm IsLogging is true.",
+   "why": "Largest cloud rule set in the library. Check which rules need data events before paying for them.",
+   "volume": "Medium",
+   "rules": 110,
+   "alert_grade": 58,
+   "anomaly": 37,
+   "hunting": 15,
+   "cve_rules": 0,
+   "cves": [],
+   "techniques": 39,
+   "tactics": [
+    {
+     "id": "resource-development",
+     "name": "Resource Development",
+     "rules": 16
+    },
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 14
+    },
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 8
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 30
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 21
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 19
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 25
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 18
+    },
+    {
+     "id": "discovery",
+     "name": "Discovery",
+     "rules": 14
+    },
+    {
+     "id": "lateral-movement",
+     "name": "Lateral Movement",
+     "rules": 2
+    },
+    {
+     "id": "collection",
+     "name": "Collection",
+     "rules": 8
+    },
+    {
+     "id": "exfiltration",
+     "name": "Exfiltration",
+     "rules": 5
+    },
+    {
+     "id": "impact",
+     "name": "Impact",
+     "rules": 8
+    }
+   ],
+   "data_components": [
+    "Application Log Content",
+    "Cloud Service Creation",
+    "Cloud Service Disable",
+    "Cloud Service Enumeration",
+    "Cloud Service Metadata",
+    "Cloud Service Modification",
+    "Cloud Storage Access",
+    "Cloud Storage Creation",
+    "Cloud Storage Deletion",
+    "Cloud Storage Enumeration",
+    "Cloud Storage Metadata",
+    "Cloud Storage Modification",
+    "Firewall Rule Modification",
+    "Group Metadata",
+    "Group Modification",
+    "Host Status",
+    "Image Creation",
+    "Image Metadata",
+    "Image Modification",
+    "Instance Creation",
+    "Instance Deletion",
+    "Instance Metadata",
+    "Instance Modification",
+    "Instance Start",
+    "Instance Stop",
+    "Logon Session Creation",
+    "Logon Session Metadata",
+    "Malware Metadata",
+    "Network Connection Creation",
+    "Network Traffic Flow",
+    "Scheduled Job Creation",
+    "Scheduled Job Metadata",
+    "Scheduled Job Modification",
+    "Snapshot Creation",
+    "Snapshot Deletion",
+    "Snapshot Metadata",
+    "Snapshot Modification",
+    "User Account Authentication",
+    "User Account Creation",
+    "User Account Deletion",
+    "User Account Metadata",
+    "User Account Modification",
+    "Volume Metadata"
+   ],
+   "splunk_sources": [
+    "ASL AWS CloudTrail",
+    "AWS CloudTrail",
+    "AWS CloudTrail ConsoleLogin",
+    "AWS CloudTrail CreateAccessKey",
+    "AWS CloudTrail CreateKey",
+    "AWS CloudTrail CreateLoginProfile",
+    "AWS CloudTrail CreateNetworkAclEntry",
+    "AWS CloudTrail CreatePolicyVersion",
+    "AWS CloudTrail CreateSnapshot",
+    "AWS CloudTrail CreateTask",
+    "AWS CloudTrail CreateVirtualMFADevice",
+    "AWS CloudTrail DeactivateMFADevice",
+    "AWS CloudTrail DeleteAccountPasswordPolicy",
+    "AWS CloudTrail DeleteAlarms",
+    "AWS CloudTrail DeleteDetector",
+    "AWS CloudTrail DeleteGroup",
+    "AWS CloudTrail DeleteGuardrail",
+    "AWS CloudTrail DeleteIPSet",
+    "AWS CloudTrail DeleteKnowledgeBase",
+    "AWS CloudTrail DeleteLogGroup",
+    "AWS CloudTrail DeleteLogStream",
+    "AWS CloudTrail DeleteLoggingConfiguration",
+    "AWS CloudTrail DeleteModelInvocationLoggingConfiguration",
+    "AWS CloudTrail DeleteNetworkAclEntry",
+    "AWS CloudTrail DeletePolicy",
+    "AWS CloudTrail DeleteRule",
+    "AWS CloudTrail DeleteRuleGroup",
+    "AWS CloudTrail DeleteSnapshot",
+    "AWS CloudTrail DeleteTrail",
+    "AWS CloudTrail DeleteVirtualMFADevice",
+    "AWS CloudTrail DeleteWebACL",
+    "AWS CloudTrail DescribeEventAggregates",
+    "AWS CloudTrail DescribeImageScanFindings",
+    "AWS CloudTrail DescribeSnapshotAttribute",
+    "AWS CloudTrail GetAccountPasswordPolicy",
+    "AWS CloudTrail GetObject",
+    "AWS CloudTrail GetPasswordData",
+    "AWS CloudTrail JobCreated",
+    "AWS CloudTrail ModifyDBInstance",
+    "AWS CloudTrail ModifyImageAttribute",
+    "AWS CloudTrail ModifySnapshotAttribute",
+    "AWS CloudTrail PutBucketLifecycle",
+    "AWS CloudTrail PutBucketReplication",
+    "AWS CloudTrail PutBucketVersioning",
+    "AWS CloudTrail PutImage",
+    "AWS CloudTrail PutKeyPolicy",
+    "AWS CloudTrail ReplaceNetworkAclEntry",
+    "AWS CloudTrail SetDefaultPolicyVersion",
+    "AWS CloudTrail StopLogging",
+    "AWS CloudTrail UpdateAccountPasswordPolicy",
+    "AWS CloudTrail UpdateLoginProfile",
+    "AWS CloudTrail UpdateSAMLProvider",
+    "AWS CloudTrail UpdateTrail",
+    "AWS CloudWatchLogs VPCflow",
+    "AWS Security Hub"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "vmware-esxi",
+   "priority": 1,
+   "name": "VMware ESXi syslog",
+   "environment": "Virtualisation",
+   "turn_on": "Set a remote syslog target on every ESXi host (Syslog.global.logHost).",
+   "verify": "Run esxcli system syslog config get and confirm the remote host is listed, then check events arrive.",
+   "why": "18 of 23 are alert-grade. Hypervisors are a common ransomware target and usually run no endpoint agent.",
+   "volume": "Low",
+   "rules": 23,
+   "alert_grade": 18,
+   "anomaly": 5,
+   "hunting": 0,
+   "cve_rules": 0,
+   "cves": [],
+   "techniques": 20,
+   "tactics": [
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 4
+    },
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 1
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 5
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 4
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 6
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 8
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 2
+    },
+    {
+     "id": "discovery",
+     "name": "Discovery",
+     "rules": 3
+    },
+    {
+     "id": "lateral-movement",
+     "name": "Lateral Movement",
+     "rules": 2
+    },
+    {
+     "id": "collection",
+     "name": "Collection",
+     "rules": 2
+    },
+    {
+     "id": "impact",
+     "name": "Impact",
+     "rules": 1
+    }
+   ],
+   "data_components": [],
+   "splunk_sources": [
+    "VMWare ESXi Syslog"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "sysmon-process-creation",
+   "priority": 2,
+   "name": "Sysmon process creation (Event ID 1)",
+   "environment": "Windows endpoints and servers",
+   "turn_on": "Deploy Sysmon with a maintained configuration. Splunk's own notes point to the SwiftOnSecurity sysmon-config baseline.",
+   "verify": "Run sysmon -c to print the active configuration. Check Microsoft-Windows-Sysmon/Operational for Event ID 1.",
+   "why": "Overlaps with 4688: 488 rules run on either. Sysmon adds file hashes and the parent command line.",
+   "volume": "Medium",
+   "rules": 561,
+   "alert_grade": 291,
+   "anomaly": 203,
+   "hunting": 67,
+   "cve_rules": 33,
+   "cves": [
+    "CVE-2021-31166",
+    "CVE-2021-34527",
+    "CVE-2021-40444",
+    "CVE-2021-44228",
+    "CVE-2022-30190",
+    "CVE-2023-20867",
+    "CVE-2023-23397",
+    "CVE-2023-29059",
+    "CVE-2023-38831",
+    "CVE-2024-21378",
+    "CVE-2024-37085",
+    "CVE-2025-26633",
+    "CVE-2025-31161",
+    "CVE-2025-33073",
+    "CVE-2025-59287",
+    "CVE-2026-105519",
+    "CVE-2026-109618",
+    "CVE-2026-109619",
+    "CVE-2026-115560",
+    "CVE-2026-123007",
+    "CVE-2026-123633",
+    "CVE-2026-132825",
+    "CVE-2026-142748",
+    "CVE-2026-145705",
+    "CVE-2026-33825",
+    "CVE-2026-47301"
+   ],
+   "techniques": 194,
+   "tactics": [
+    {
+     "id": "reconnaissance",
+     "name": "Reconnaissance",
+     "rules": 5
+    },
+    {
+     "id": "resource-development",
+     "name": "Resource Development",
+     "rules": 4
+    },
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 30
+    },
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 121
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 72
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 77
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 166
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 61
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 33
+    },
+    {
+     "id": "discovery",
+     "name": "Discovery",
+     "rules": 89
+    },
+    {
+     "id": "lateral-movement",
+     "name": "Lateral Movement",
+     "rules": 30
+    },
+    {
+     "id": "collection",
+     "name": "Collection",
+     "rules": 15
+    },
+    {
+     "id": "command-and-control",
+     "name": "Command and Control",
+     "rules": 30
+    },
+    {
+     "id": "exfiltration",
+     "name": "Exfiltration",
+     "rules": 12
+    },
+    {
+     "id": "impact",
+     "name": "Impact",
+     "rules": 26
+    }
+   ],
+   "data_components": [
+    "Command Execution",
+    "OS API Execution",
+    "Process Creation",
+    "Process Metadata"
+   ],
+   "splunk_sources": [
+    "Sysmon EventID 1"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "sysmon-registry",
+   "priority": 2,
+   "name": "Sysmon registry events (IDs 12, 13, 14)",
+   "environment": "Windows endpoints and servers",
+   "turn_on": "Include registry event rules in the Sysmon configuration.",
+   "verify": "Change a monitored value such as a Run key on a test host and confirm Event ID 13.",
+   "why": "Persistence and security tool tampering. Most of these rules have no alternative source in the library.",
+   "volume": "Medium",
+   "rules": 183,
+   "alert_grade": 112,
+   "anomaly": 63,
+   "hunting": 8,
+   "cve_rules": 2,
+   "cves": [
+    "CVE-2024-21378"
+   ],
+   "techniques": 57,
+   "tactics": [
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 6
+    },
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 8
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 95
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 28
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 12
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 124
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 5
+    },
+    {
+     "id": "lateral-movement",
+     "name": "Lateral Movement",
+     "rules": 8
+    },
+    {
+     "id": "collection",
+     "name": "Collection",
+     "rules": 5
+    },
+    {
+     "id": "command-and-control",
+     "name": "Command and Control",
+     "rules": 4
+    },
+    {
+     "id": "impact",
+     "name": "Impact",
+     "rules": 4
+    }
+   ],
+   "data_components": [
+    "Application Log Content",
+    "OS API Execution",
+    "Process Metadata",
+    "Windows Registry Key Creation",
+    "Windows Registry Key Modification"
+   ],
+   "splunk_sources": [
+    "Sysmon EventID 12",
+    "Sysmon EventID 13",
+    "Sysmon EventID 14"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "sysmon-file",
+   "priority": 2,
+   "name": "Sysmon file events (IDs 11, 15, 23, 26)",
+   "environment": "Windows endpoints and servers",
+   "turn_on": "Include file create, file stream and file delete rules in the Sysmon configuration.",
+   "verify": "Create a test executable in a monitored folder and confirm Event ID 11.",
+   "why": "Dropped payloads, ransom notes and evidence deletion.",
+   "volume": "Medium",
+   "rules": 104,
+   "alert_grade": 52,
+   "anomaly": 43,
+   "hunting": 9,
+   "cve_rules": 12,
+   "cves": [
+    "CVE-2021-34527",
+    "CVE-2021-40444",
+    "CVE-2024-1708",
+    "CVE-2024-1709",
+    "CVE-2024-21378",
+    "CVE-2025-53770",
+    "CVE-2026-33825",
+    "CVE-2026-47301"
+   ],
+   "techniques": 75,
+   "tactics": [
+    {
+     "id": "resource-development",
+     "name": "Resource Development",
+     "rules": 2
+    },
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 20
+    },
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 19
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 21
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 19
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 29
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 1
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 7
+    },
+    {
+     "id": "discovery",
+     "name": "Discovery",
+     "rules": 4
+    },
+    {
+     "id": "lateral-movement",
+     "name": "Lateral Movement",
+     "rules": 4
+    },
+    {
+     "id": "collection",
+     "name": "Collection",
+     "rules": 11
+    },
+    {
+     "id": "command-and-control",
+     "name": "Command and Control",
+     "rules": 3
+    },
+    {
+     "id": "impact",
+     "name": "Impact",
+     "rules": 12
+    }
+   ],
+   "data_components": [
+    "Application Log Content",
+    "File Creation",
+    "File Deletion",
+    "File Metadata",
+    "OS API Execution",
+    "Process Metadata"
+   ],
+   "splunk_sources": [
+    "Sysmon EventID 11",
+    "Sysmon EventID 15",
+    "Sysmon EventID 23",
+    "Sysmon EventID 26"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "logon-and-credential",
+   "priority": 2,
+   "name": "Logon and credential validation (4624, 4625, 4648, 4672, 4776)",
+   "environment": "Windows and Active Directory",
+   "turn_on": "Advanced Audit Policy > Logon/Logoff: Audit Logon and Audit Special Logon. Account Logon: Audit Credential Validation.",
+   "verify": "Run auditpol /get /category:\"Logon/Logoff\". Fail a logon on purpose and confirm event 4625.",
+   "why": "Password spraying and lateral movement. Needed for almost every investigation even where no rule fires.",
+   "volume": "High",
+   "rules": 22,
+   "alert_grade": 15,
+   "anomaly": 6,
+   "hunting": 1,
+   "cve_rules": 0,
+   "cves": [],
+   "techniques": 11,
+   "tactics": [
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 1
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 1
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 18
+    },
+    {
+     "id": "discovery",
+     "name": "Discovery",
+     "rules": 1
+    },
+    {
+     "id": "lateral-movement",
+     "name": "Lateral Movement",
+     "rules": 2
+    }
+   ],
+   "data_components": [
+    "Application Log Content",
+    "Logon Session Creation",
+    "Logon Session Metadata",
+    "User Account Authentication",
+    "User Account Metadata"
+   ],
+   "splunk_sources": [
+    "Windows Event Log Security 4624",
+    "Windows Event Log Security 4625",
+    "Windows Event Log Security 4648",
+    "Windows Event Log Security 4672",
+    "Windows Event Log Security 4776"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "kerberos",
+   "priority": 2,
+   "name": "Kerberos ticket events (4768, 4769, 4771)",
+   "environment": "Active Directory",
+   "turn_on": "Advanced Audit Policy > Account Logon: Audit Kerberos Authentication Service and Audit Kerberos Service Ticket Operations, on domain controllers.",
+   "verify": "Run auditpol /get /category:\"Account Logon\" on a domain controller and confirm 4768 and 4769 events arrive.",
+   "why": "Kerberoasting, AS-REP roasting and ticket abuse.",
+   "volume": "High",
+   "rules": 17,
+   "alert_grade": 10,
+   "anomaly": 6,
+   "hunting": 1,
+   "cve_rules": 2,
+   "cves": [
+    "CVE-2021-36942",
+    "CVE-2021-42278",
+    "CVE-2021-42287"
+   ],
+   "techniques": 11,
+   "tactics": [
+    {
+     "id": "reconnaissance",
+     "name": "Reconnaissance",
+     "rules": 1
+    },
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 3
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 3
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 3
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 3
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 12
+    },
+    {
+     "id": "discovery",
+     "name": "Discovery",
+     "rules": 1
+    },
+    {
+     "id": "lateral-movement",
+     "name": "Lateral Movement",
+     "rules": 2
+    }
+   ],
+   "data_components": [
+    "Active Directory Credential Request",
+    "Application Log Content",
+    "Logon Session Metadata",
+    "User Account Authentication",
+    "User Account Metadata"
+   ],
+   "splunk_sources": [
+    "Windows Event Log Security 4768",
+    "Windows Event Log Security 4769",
+    "Windows Event Log Security 4771"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "scheduled-task",
+   "priority": 2,
+   "name": "Scheduled task events (4698 to 4702)",
+   "environment": "Windows endpoints and servers",
+   "turn_on": "Advanced Audit Policy > Object Access: Audit Other Object Access Events.",
+   "verify": "Create a test scheduled task and confirm event 4698.",
+   "why": "8 of 10 are alert-grade. A common persistence method.",
+   "volume": "Low",
+   "rules": 10,
+   "alert_grade": 8,
+   "anomaly": 2,
+   "hunting": 0,
+   "cve_rules": 0,
+   "cves": [],
+   "techniques": 3,
+   "tactics": [
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 10
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 10
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 10
+    },
+    {
+     "id": "command-and-control",
+     "name": "Command and Control",
+     "rules": 1
+    }
+   ],
+   "data_components": [
+    "Scheduled Job Creation",
+    "Scheduled Job Metadata",
+    "Scheduled Job Modification"
+   ],
+   "splunk_sources": [
+    "Windows Event Log Security 4698",
+    "Windows Event Log Security 4699",
+    "Windows Event Log Security 4700",
+    "Windows Event Log Security 4702"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "sysmon-for-linux",
+   "priority": 2,
+   "name": "Sysmon for Linux (IDs 1, 3, 5, 11)",
+   "environment": "Linux",
+   "turn_on": "Install Sysmon for Linux with a configuration that includes process creation and file creation.",
+   "verify": "Run systemctl status sysmon, then look for Event ID 1 records in syslog or the journal.",
+   "why": "86 of 136 are anomaly-grade, so plan for aggregation or risk scoring, not one alert per hit.",
+   "volume": "Medium",
+   "rules": 136,
+   "alert_grade": 39,
+   "anomaly": 86,
+   "hunting": 11,
+   "cve_rules": 19,
+   "cves": [
+    "CVE-2021-4034",
+    "CVE-2021-44228",
+    "CVE-2022-0543",
+    "CVE-2022-22965",
+    "CVE-2022-29799",
+    "CVE-2022-29800",
+    "CVE-2023-6546",
+    "CVE-2024-29510",
+    "CVE-2024-48990",
+    "CVE-2024-7344",
+    "CVE-2025-32463",
+    "CVE-2026-105519",
+    "CVE-2026-109618",
+    "CVE-2026-109619",
+    "CVE-2026-111497",
+    "CVE-2026-114938",
+    "CVE-2026-115560",
+    "CVE-2026-123007",
+    "CVE-2026-123633",
+    "CVE-2026-132825",
+    "CVE-2026-142748",
+    "CVE-2026-145705",
+    "CVE-2026-24061",
+    "CVE-2026-43284",
+    "CVE-2026-43500",
+    "CVE-2026-46331",
+    "CVE-2026-74580"
+   ],
+   "techniques": 68,
+   "tactics": [
+    {
+     "id": "reconnaissance",
+     "name": "Reconnaissance",
+     "rules": 1
+    },
+    {
+     "id": "resource-development",
+     "name": "Resource Development",
+     "rules": 1
+    },
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 12
+    },
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 33
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 33
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 69
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 26
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 4
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 3
+    },
+    {
+     "id": "discovery",
+     "name": "Discovery",
+     "rules": 3
+    },
+    {
+     "id": "lateral-movement",
+     "name": "Lateral Movement",
+     "rules": 2
+    },
+    {
+     "id": "collection",
+     "name": "Collection",
+     "rules": 2
+    },
+    {
+     "id": "command-and-control",
+     "name": "Command and Control",
+     "rules": 9
+    },
+    {
+     "id": "exfiltration",
+     "name": "Exfiltration",
+     "rules": 2
+    },
+    {
+     "id": "impact",
+     "name": "Impact",
+     "rules": 14
+    }
+   ],
+   "data_components": [
+    "Application Log Content",
+    "Command Execution",
+    "File Creation",
+    "File Metadata",
+    "Network Connection Creation",
+    "Network Traffic Flow",
+    "OS API Execution",
+    "Process Creation",
+    "Process Metadata",
+    "Process Termination"
+   ],
+   "splunk_sources": [
+    "Sysmon for Linux EventID 1",
+    "Sysmon for Linux EventID 11",
+    "Sysmon for Linux EventID 3",
+    "Sysmon for Linux EventID 5"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "linux-auditd",
+   "priority": 2,
+   "name": "Linux auditd",
+   "environment": "Linux",
+   "turn_on": "Install auditd with rules covering execve and key system calls. Splunk's own notes point to the Neo23x0 auditd baseline.",
+   "verify": "auditctl -s shows auditing enabled and auditctl -l lists the rules. Run a command and find it with ausearch -m EXECVE.",
+   "why": "52 of 73 are anomaly-grade. Good option where an extra agent is not allowed.",
+   "volume": "High",
+   "rules": 73,
+   "alert_grade": 19,
+   "anomaly": 52,
+   "hunting": 2,
+   "cve_rules": 10,
+   "cves": [
+    "CVE-2026-109618",
+    "CVE-2026-109619",
+    "CVE-2026-111497",
+    "CVE-2026-123007",
+    "CVE-2026-123158",
+    "CVE-2026-132825",
+    "CVE-2026-31431",
+    "CVE-2026-43284",
+    "CVE-2026-43500",
+    "CVE-2026-46331",
+    "CVE-2026-74580"
+   ],
+   "techniques": 44,
+   "tactics": [
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 3
+    },
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 12
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 15
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 24
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 9
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 11
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 8
+    },
+    {
+     "id": "discovery",
+     "name": "Discovery",
+     "rules": 8
+    },
+    {
+     "id": "collection",
+     "name": "Collection",
+     "rules": 1
+    },
+    {
+     "id": "exfiltration",
+     "name": "Exfiltration",
+     "rules": 2
+    },
+    {
+     "id": "impact",
+     "name": "Impact",
+     "rules": 9
+    }
+   ],
+   "data_components": [
+    "Application Log Content",
+    "Command Execution",
+    "File Access",
+    "File Metadata",
+    "Host Status",
+    "OS API Execution",
+    "Process Creation",
+    "Process Metadata",
+    "Service Metadata",
+    "Service Modification",
+    "User Account Creation",
+    "User Account Metadata"
+   ],
+   "splunk_sources": [
+    "Linux Auditd Add User",
+    "Linux Auditd Config Change",
+    "Linux Auditd Cwd",
+    "Linux Auditd Daemon Abort",
+    "Linux Auditd Daemon End",
+    "Linux Auditd Daemon Start",
+    "Linux Auditd Execve",
+    "Linux Auditd Path",
+    "Linux Auditd Proctitle",
+    "Linux Auditd Service Stop",
+    "Linux Auditd Syscall"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "network-intrusion",
+   "priority": 2,
+   "name": "Network intrusion detection (Suricata)",
+   "environment": "Network",
+   "turn_on": "Run Suricata or an equivalent sensor on internet-facing segments with a current rule set, and forward alerts and HTTP events.",
+   "verify": "Trigger a harmless test signature and confirm the alert arrives.",
+   "why": "29 of 39 are tied to specific CVEs. The fastest source for coverage of newly exploited vulnerabilities.",
+   "volume": "Medium",
+   "rules": 39,
+   "alert_grade": 26,
+   "anomaly": 11,
+   "hunting": 2,
+   "cve_rules": 29,
+   "cves": [
+    "CVE-2023-20198",
+    "CVE-2023-22527",
+    "CVE-2023-24489",
+    "CVE-2023-26360",
+    "CVE-2023-29298",
+    "CVE-2023-29357",
+    "CVE-2023-35078",
+    "CVE-2023-35082",
+    "CVE-2023-36844",
+    "CVE-2023-36845",
+    "CVE-2023-36846",
+    "CVE-2023-36847",
+    "CVE-2023-40044",
+    "CVE-2023-42793",
+    "CVE-2023-46747",
+    "CVE-2023-46805",
+    "CVE-2024-1708",
+    "CVE-2024-1709",
+    "CVE-2024-21887",
+    "CVE-2024-21893",
+    "CVE-2024-27198",
+    "CVE-2024-27199",
+    "CVE-2024-29824",
+    "CVE-2025-31324",
+    "CVE-2025-33073",
+    "CVE-2025-53770",
+    "CVE-2025-5777",
+    "CVE-2026-109618",
+    "CVE-2026-109619"
+   ],
+   "techniques": 12,
+   "tactics": [
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 31
+    },
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 1
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 5
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 1
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 2
+    },
+    {
+     "id": "collection",
+     "name": "Collection",
+     "rules": 1
+    },
+    {
+     "id": "command-and-control",
+     "name": "Command and Control",
+     "rules": 9
+    }
+   ],
+   "data_components": [
+    "Application Log Content",
+    "Malware Metadata",
+    "Network Connection Creation",
+    "Network Traffic Content",
+    "Network Traffic Flow"
+   ],
+   "splunk_sources": [
+    "Suricata"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "web-server",
+   "priority": 2,
+   "name": "Web server access logs (Nginx, Apache, IIS)",
+   "environment": "Internet-facing applications",
+   "turn_on": "Forward access and error logs from internet-facing web servers and reverse proxies, with full URI, user agent and status code.",
+   "verify": "Request a unique test URL and find it in the collected logs.",
+   "why": "16 of 27 are tied to specific CVEs. Covers exploitation attempts against public applications.",
+   "volume": "High",
+   "rules": 27,
+   "alert_grade": 11,
+   "anomaly": 14,
+   "hunting": 2,
+   "cve_rules": 16,
+   "cves": [
+    "CVE-2021-31207",
+    "CVE-2021-34473",
+    "CVE-2021-34523",
+    "CVE-2021-44228",
+    "CVE-2022-22965",
+    "CVE-2022-41040",
+    "CVE-2022-41082",
+    "CVE-2022-42889",
+    "CVE-2023-22518",
+    "CVE-2024-1708",
+    "CVE-2024-1709",
+    "CVE-2024-23897",
+    "CVE-2024-25600",
+    "CVE-2025-24813",
+    "CVE-2026-109618",
+    "CVE-2026-109619",
+    "CVE-2026-142748",
+    "CVE-2026-145705"
+   ],
+   "techniques": 10,
+   "tactics": [
+    {
+     "id": "reconnaissance",
+     "name": "Reconnaissance",
+     "rules": 6
+    },
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 22
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 9
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 1
+    },
+    {
+     "id": "command-and-control",
+     "name": "Command and Control",
+     "rules": 2
+    },
+    {
+     "id": "exfiltration",
+     "name": "Exfiltration",
+     "rules": 1
+    }
+   ],
+   "data_components": [
+    "Application Log Content",
+    "Certificate Registration",
+    "Cloud Service Modification",
+    "Configuration Modification",
+    "Network Traffic Content",
+    "Network Traffic Flow",
+    "Response Metadata",
+    "Service Modification",
+    "User Account Metadata"
+   ],
+   "splunk_sources": [
+    "Apache Access Log",
+    "Apache Access Log KV",
+    "Apache Error Log",
+    "Nginx Access",
+    "Nginx Error Log",
+    "Windows IIS",
+    "Windows IIS 29"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "okta",
+   "priority": 2,
+   "name": "Okta system log",
+   "environment": "Identity",
+   "turn_on": "Collect the Okta System Log through the API or a log stream.",
+   "verify": "Fail a sign-in on purpose and confirm the event arrives.",
+   "why": "MFA fatigue, session hijacking and suspicious administrator activity.",
+   "volume": "Low",
+   "rules": 17,
+   "alert_grade": 6,
+   "anomaly": 9,
+   "hunting": 1,
+   "cve_rules": 0,
+   "cves": [],
+   "techniques": 11,
+   "tactics": [
+    {
+     "id": "resource-development",
+     "name": "Resource Development",
+     "rules": 3
+    },
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 6
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 8
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 7
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 6
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 1
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 10
+    },
+    {
+     "id": "discovery",
+     "name": "Discovery",
+     "rules": 2
+    }
+   ],
+   "data_components": [
+    "Application Log Content",
+    "Configuration Modification",
+    "Logon Session Creation",
+    "User Account Authentication",
+    "User Account Metadata"
+   ],
+   "splunk_sources": [
+    "Okta"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "cisco-duo",
+   "priority": 2,
+   "name": "Cisco Duo administrator and activity logs",
+   "environment": "Identity",
+   "turn_on": "Enable the Duo Admin API and collect administrator and activity logs.",
+   "verify": "Change and revert a test policy and confirm the administrator event arrives.",
+   "why": "All 14 are alert-grade. Covers weakening of MFA policy.",
+   "volume": "Low",
+   "rules": 14,
+   "alert_grade": 14,
+   "anomaly": 0,
+   "hunting": 0,
+   "cve_rules": 0,
+   "cves": [],
+   "techniques": 1,
+   "tactics": [
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 14
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 14
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 14
+    }
+   ],
+   "data_components": [],
+   "splunk_sources": [
+    "Cisco Duo Activity",
+    "Cisco Duo Administrator"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "firewall-logs",
+   "priority": 2,
+   "name": "Firewall logs (Cisco Secure Firewall, ASA)",
+   "environment": "Network",
+   "turn_on": "Send intrusion, connection and file events to the SIEM by syslog or eStreamer.",
+   "verify": "Confirm each of the three event types arrives from every firewall.",
+   "why": "37 of 58 are anomaly-grade. Connection logs are also essential for investigations.",
+   "volume": "High",
+   "rules": 58,
+   "alert_grade": 18,
+   "anomaly": 37,
+   "hunting": 3,
+   "cve_rules": 7,
+   "cves": [
+    "CVE-2021-44228",
+    "CVE-2025-20333",
+    "CVE-2025-20362",
+    "CVE-2025-61882",
+    "CVE-2025-61884",
+    "CVE-2026-109618",
+    "CVE-2026-109619",
+    "CVE-2026-131524"
+   ],
+   "techniques": 56,
+   "tactics": [
+    {
+     "id": "reconnaissance",
+     "name": "Reconnaissance",
+     "rules": 5
+    },
+    {
+     "id": "resource-development",
+     "name": "Resource Development",
+     "rules": 3
+    },
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 14
+    },
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 13
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 6
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 5
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 9
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 5
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 7
+    },
+    {
+     "id": "discovery",
+     "name": "Discovery",
+     "rules": 7
+    },
+    {
+     "id": "lateral-movement",
+     "name": "Lateral Movement",
+     "rules": 6
+    },
+    {
+     "id": "collection",
+     "name": "Collection",
+     "rules": 3
+    },
+    {
+     "id": "command-and-control",
+     "name": "Command and Control",
+     "rules": 18
+    },
+    {
+     "id": "exfiltration",
+     "name": "Exfiltration",
+     "rules": 10
+    },
+    {
+     "id": "impact",
+     "name": "Impact",
+     "rules": 2
+    }
+   ],
+   "data_components": [],
+   "splunk_sources": [
+    "Cisco ASA Logs",
+    "Cisco Secure Firewall Threat Defense Connection Event",
+    "Cisco Secure Firewall Threat Defense File Event",
+    "Cisco Secure Firewall Threat Defense Intrusion Event"
+   ],
+   "new_rules": 1,
+   "new_cves": [
+    "CVE-2026-131524"
+   ]
+  },
+  {
+   "id": "crowdstrike",
+   "priority": 3,
+   "name": "CrowdStrike Falcon raw telemetry (ProcessRollup2)",
+   "environment": "Endpoints with CrowdStrike",
+   "turn_on": "Licence and enable Falcon Data Replicator, and forward ProcessRollup2 events.",
+   "verify": "Confirm ProcessRollup2 events arrive with the command line populated.",
+   "why": "Runs nearly the same rules as 4688 or Sysmon ID 1. The standard alert feed alone does not.",
+   "volume": "High",
+   "rules": 481,
+   "alert_grade": 250,
+   "anomaly": 169,
+   "hunting": 62,
+   "cve_rules": 22,
+   "cves": [
+    "CVE-2021-34527",
+    "CVE-2021-40444",
+    "CVE-2021-44228",
+    "CVE-2022-30190",
+    "CVE-2023-20867",
+    "CVE-2023-23397",
+    "CVE-2023-29059",
+    "CVE-2023-38831",
+    "CVE-2024-37085",
+    "CVE-2025-26633",
+    "CVE-2025-31161",
+    "CVE-2025-59287",
+    "CVE-2026-105519",
+    "CVE-2026-109618",
+    "CVE-2026-109619",
+    "CVE-2026-115560",
+    "CVE-2026-132825",
+    "CVE-2026-142748",
+    "CVE-2026-145705",
+    "CVE-2026-33825",
+    "CVE-2026-47301"
+   ],
+   "techniques": 178,
+   "tactics": [
+    {
+     "id": "reconnaissance",
+     "name": "Reconnaissance",
+     "rules": 5
+    },
+    {
+     "id": "resource-development",
+     "name": "Resource Development",
+     "rules": 3
+    },
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 16
+    },
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 101
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 60
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 62
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 137
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 55
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 32
+    },
+    {
+     "id": "discovery",
+     "name": "Discovery",
+     "rules": 87
+    },
+    {
+     "id": "lateral-movement",
+     "name": "Lateral Movement",
+     "rules": 22
+    },
+    {
+     "id": "collection",
+     "name": "Collection",
+     "rules": 10
+    },
+    {
+     "id": "command-and-control",
+     "name": "Command and Control",
+     "rules": 24
+    },
+    {
+     "id": "exfiltration",
+     "name": "Exfiltration",
+     "rules": 11
+    },
+    {
+     "id": "impact",
+     "name": "Impact",
+     "rules": 23
+    }
+   ],
+   "data_components": [
+    "Command Execution",
+    "OS API Execution",
+    "Process Creation",
+    "Process Metadata",
+    "Process Termination"
+   ],
+   "splunk_sources": [
+    "CrowdStrike Falcon Stream Alert",
+    "CrowdStrike ProcessRollup2"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "cisco-secure-client",
+   "priority": 3,
+   "name": "Cisco Secure Client endpoint and network visibility",
+   "environment": "Endpoints with Cisco Secure Client",
+   "turn_on": "Enable the Network Visibility Module and forward process, file, registry and flow records.",
+   "verify": "Confirm process activity records arrive with the command line populated.",
+   "why": "Another alternative source for the process creation rules. Cisco owns Splunk, so coverage here is deep.",
+   "volume": "High",
+   "rules": 445,
+   "alert_grade": 190,
+   "anomaly": 194,
+   "hunting": 61,
+   "cve_rules": 13,
+   "cves": [
+    "CVE-2021-31166",
+    "CVE-2021-34527",
+    "CVE-2021-40444",
+    "CVE-2021-44228",
+    "CVE-2024-37085",
+    "CVE-2025-26633",
+    "CVE-2026-105519",
+    "CVE-2026-109618",
+    "CVE-2026-109619",
+    "CVE-2026-115560",
+    "CVE-2026-123007",
+    "CVE-2026-123633",
+    "CVE-2026-132825",
+    "CVE-2026-142748",
+    "CVE-2026-145705",
+    "CVE-2026-47301"
+   ],
+   "techniques": 174,
+   "tactics": [
+    {
+     "id": "reconnaissance",
+     "name": "Reconnaissance",
+     "rules": 5
+    },
+    {
+     "id": "resource-development",
+     "name": "Resource Development",
+     "rules": 3
+    },
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 10
+    },
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 93
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 55
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 45
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 128
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 46
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 26
+    },
+    {
+     "id": "discovery",
+     "name": "Discovery",
+     "rules": 89
+    },
+    {
+     "id": "lateral-movement",
+     "name": "Lateral Movement",
+     "rules": 18
+    },
+    {
+     "id": "collection",
+     "name": "Collection",
+     "rules": 11
+    },
+    {
+     "id": "command-and-control",
+     "name": "Command and Control",
+     "rules": 24
+    },
+    {
+     "id": "exfiltration",
+     "name": "Exfiltration",
+     "rules": 9
+    },
+    {
+     "id": "impact",
+     "name": "Impact",
+     "rules": 25
+    }
+   ],
+   "data_components": [],
+   "splunk_sources": [
+    "Cisco Endpoint Visibility Module File Activity",
+    "Cisco Endpoint Visibility Module Process Activity",
+    "Cisco Endpoint Visibility Module Registry Key Activity",
+    "Cisco Endpoint Visibility Module Registry Value Activity",
+    "Cisco Network Visibility Module Flow Data"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "sysmon-network",
+   "priority": 3,
+   "name": "Sysmon network and DNS (IDs 3, 22)",
+   "environment": "Windows endpoints and servers",
+   "turn_on": "Include network connection and DNS query rules in the Sysmon configuration, with tight filters.",
+   "verify": "Resolve a test domain and confirm Event ID 22.",
+   "why": "Command-and-control and DNS-based rules. Filter carefully because volume is high.",
+   "volume": "High",
+   "rules": 45,
+   "alert_grade": 16,
+   "anomaly": 23,
+   "hunting": 6,
+   "cve_rules": 6,
+   "cves": [
+    "CVE-2021-34527",
+    "CVE-2021-44228",
+    "CVE-2023-23397",
+    "CVE-2023-29059",
+    "CVE-2025-33073",
+    "CVE-2026-33825"
+   ],
+   "techniques": 42,
+   "tactics": [
+    {
+     "id": "reconnaissance",
+     "name": "Reconnaissance",
+     "rules": 4
+    },
+    {
+     "id": "resource-development",
+     "name": "Resource Development",
+     "rules": 1
+    },
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 5
+    },
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 4
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 2
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 4
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 13
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 2
+    },
+    {
+     "id": "discovery",
+     "name": "Discovery",
+     "rules": 2
+    },
+    {
+     "id": "lateral-movement",
+     "name": "Lateral Movement",
+     "rules": 1
+    },
+    {
+     "id": "collection",
+     "name": "Collection",
+     "rules": 1
+    },
+    {
+     "id": "command-and-control",
+     "name": "Command and Control",
+     "rules": 15
+    },
+    {
+     "id": "exfiltration",
+     "name": "Exfiltration",
+     "rules": 5
+    }
+   ],
+   "data_components": [
+    "Active DNS",
+    "Application Log Content",
+    "Network Connection Creation",
+    "Network Traffic Content",
+    "Network Traffic Flow",
+    "OS API Execution",
+    "Passive DNS",
+    "Process Metadata"
+   ],
+   "splunk_sources": [
+    "Sysmon EventID 22",
+    "Sysmon EventID 3"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "sysmon-driver",
+   "priority": 3,
+   "name": "Sysmon driver and image loads (IDs 6, 7)",
+   "environment": "Windows endpoints and servers",
+   "turn_on": "Image load logging is off in many baseline configurations. Enable it with targeted include rules only.",
+   "verify": "Confirm Event ID 7 appears for a monitored process.",
+   "why": "DLL side-loading and vulnerable driver rules. Very high volume if unfiltered.",
+   "volume": "High",
+   "rules": 40,
+   "alert_grade": 15,
+   "anomaly": 18,
+   "hunting": 7,
+   "cve_rules": 3,
+   "cves": [
+    "CVE-2021-34527",
+    "CVE-2021-40444",
+    "CVE-2021-41379"
+   ],
+   "techniques": 27,
+   "tactics": [
+    {
+     "id": "reconnaissance",
+     "name": "Reconnaissance",
+     "rules": 1
+    },
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 3
+    },
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 15
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 6
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 11
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 20
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 3
+    },
+    {
+     "id": "lateral-movement",
+     "name": "Lateral Movement",
+     "rules": 1
+    },
+    {
+     "id": "collection",
+     "name": "Collection",
+     "rules": 1
+    },
+    {
+     "id": "command-and-control",
+     "name": "Command and Control",
+     "rules": 3
+    }
+   ],
+   "data_components": [
+    "Application Log Content",
+    "Driver Load",
+    "File Metadata",
+    "Module Load",
+    "OS API Execution",
+    "Process Metadata"
+   ],
+   "splunk_sources": [
+    "Sysmon EventID 6",
+    "Sysmon EventID 7"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "sysmon-process-access",
+   "priority": 3,
+   "name": "Sysmon process access, remote threads and pipes (IDs 8, 10, 17, 18)",
+   "environment": "Windows endpoints and servers",
+   "turn_on": "Include process access rules targeting LSASS, plus remote thread and named pipe rules.",
+   "verify": "Confirm Event ID 10 appears when a diagnostic tool reads a monitored process on a test host.",
+   "why": "Credential dumping and process injection.",
+   "volume": "Medium",
+   "rules": 29,
+   "alert_grade": 15,
+   "anomaly": 11,
+   "hunting": 3,
+   "cve_rules": 2,
+   "cves": [
+    "CVE-2021-34527",
+    "CVE-2026-33825"
+   ],
+   "techniques": 12,
+   "tactics": [
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 6
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 16
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 14
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 1
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 6
+    },
+    {
+     "id": "lateral-movement",
+     "name": "Lateral Movement",
+     "rules": 5
+    },
+    {
+     "id": "command-and-control",
+     "name": "Command and Control",
+     "rules": 3
+    }
+   ],
+   "data_components": [
+    "Application Log Content",
+    "Named Pipe Metadata",
+    "OS API Execution",
+    "Process Access",
+    "Process Metadata",
+    "Process Modification"
+   ],
+   "splunk_sources": [
+    "Sysmon EventID 10",
+    "Sysmon EventID 17",
+    "Sysmon EventID 18",
+    "Sysmon EventID 8"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "file-and-object",
+   "priority": 3,
+   "name": "File and object access (4663)",
+   "environment": "Windows endpoints and servers",
+   "turn_on": "Advanced Audit Policy > Object Access: Audit File System, plus auditing entries (SACLs) on the folders that matter.",
+   "verify": "Open an audited file and confirm event 4663.",
+   "why": "18 of 22 are anomaly-grade. Scope the SACLs narrowly or volume becomes unmanageable.",
+   "volume": "High",
+   "rules": 22,
+   "alert_grade": 3,
+   "anomaly": 18,
+   "hunting": 1,
+   "cve_rules": 2,
+   "cves": [
+    "CVE-2021-36934",
+    "CVE-2024-1708",
+    "CVE-2024-1709"
+   ],
+   "techniques": 16,
+   "tactics": [
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 1
+    },
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 2
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 1
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 1
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 2
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 1
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 8
+    },
+    {
+     "id": "discovery",
+     "name": "Discovery",
+     "rules": 9
+    },
+    {
+     "id": "collection",
+     "name": "Collection",
+     "rules": 2
+    },
+    {
+     "id": "command-and-control",
+     "name": "Command and Control",
+     "rules": 1
+    }
+   ],
+   "data_components": [
+    "File Access",
+    "File Modification"
+   ],
+   "splunk_sources": [
+    "Windows Event Log Security 4663"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "file-share",
+   "priority": 3,
+   "name": "File share access (5140, 5145)",
+   "environment": "Windows file servers",
+   "turn_on": "Advanced Audit Policy > Object Access: Audit File Share and Audit Detailed File Share.",
+   "verify": "Open a file over a share and confirm event 5145.",
+   "why": "Lateral movement over SMB. Event 5145 is very noisy on busy file servers.",
+   "volume": "High",
+   "rules": 8,
+   "alert_grade": 5,
+   "anomaly": 2,
+   "hunting": 1,
+   "cve_rules": 1,
+   "cves": [
+    "CVE-2021-36942"
+   ],
+   "techniques": 7,
+   "tactics": [
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 1
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 1
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 1
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 1
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 1
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 1
+    },
+    {
+     "id": "discovery",
+     "name": "Discovery",
+     "rules": 3
+    },
+    {
+     "id": "lateral-movement",
+     "name": "Lateral Movement",
+     "rules": 3
+    },
+    {
+     "id": "exfiltration",
+     "name": "Exfiltration",
+     "rules": 1
+    }
+   ],
+   "data_components": [
+    "Application Log Content",
+    "File Access",
+    "Network Share Access",
+    "User Account Metadata"
+   ],
+   "splunk_sources": [
+    "Windows Event Log Security 5140",
+    "Windows Event Log Security 5145"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "ntlm",
+   "priority": 3,
+   "name": "NTLM auditing (NTLM Operational 8004 to 8006)",
+   "environment": "Active Directory",
+   "turn_on": "Security Options > Network security: Restrict NTLM: Audit NTLM authentication in this domain, and Audit Incoming NTLM Traffic.",
+   "verify": "Check the Microsoft-Windows-NTLM/Operational log on a domain controller for event 8004.",
+   "why": "Few rules, but this is also the data needed before NTLM can be retired.",
+   "volume": "Medium",
+   "rules": 5,
+   "alert_grade": 1,
+   "anomaly": 4,
+   "hunting": 0,
+   "cve_rules": 0,
+   "cves": [],
+   "techniques": 1,
+   "tactics": [
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 5
+    }
+   ],
+   "data_components": [],
+   "splunk_sources": [
+    "NTLM Operational 8004",
+    "NTLM Operational 8005",
+    "NTLM Operational 8006"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "microsoft-defender",
+   "priority": 3,
+   "name": "Microsoft Defender alerts and events",
+   "environment": "Windows endpoints and servers",
+   "turn_on": "Forward the Microsoft-Windows-Windows Defender/Operational log. For Defender XDR, export alerts and incidents to the SIEM.",
+   "verify": "Drop the EICAR test file on a test host and confirm event 1116.",
+   "why": "Lets the SIEM correlate antivirus detections with everything else.",
+   "volume": "Low",
+   "rules": 8,
+   "alert_grade": 4,
+   "anomaly": 2,
+   "hunting": 2,
+   "cve_rules": 0,
+   "cves": [],
+   "techniques": 6,
+   "tactics": [
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 3
+    },
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 3
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 2
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 1
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 1
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 2
+    }
+   ],
+   "data_components": [
+    "Active Directory Object Access",
+    "Application Log Content",
+    "Host Status",
+    "Malware Metadata",
+    "Module Load",
+    "Process Creation",
+    "Process Metadata",
+    "Security Policy Modification",
+    "Service Metadata",
+    "Service Modification",
+    "User Account Authentication",
+    "User Account Metadata"
+   ],
+   "splunk_sources": [
+    "MS Defender ATP Alerts",
+    "MS365 Defender Incident Alerts",
+    "Windows Event Log Defender 1116",
+    "Windows Event Log Defender 1117",
+    "Windows Event Log Defender 1121",
+    "Windows Event Log Defender 1122",
+    "Windows Event Log Defender 1125",
+    "Windows Event Log Defender 1126",
+    "Windows Event Log Defender 1129",
+    "Windows Event Log Defender 1131",
+    "Windows Event Log Defender 1132",
+    "Windows Event Log Defender 1133",
+    "Windows Event Log Defender 1134",
+    "Windows Event Log Defender 5007"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "osquery",
+   "priority": 3,
+   "name": "osquery results",
+   "environment": "Linux, macOS and Windows",
+   "turn_on": "Deploy osquery with scheduled queries and forward the results log.",
+   "verify": "Confirm scheduled query results arrive from each host.",
+   "why": "Useful where Sysmon or auditd is not an option.",
+   "volume": "Low",
+   "rules": 20,
+   "alert_grade": 7,
+   "anomaly": 13,
+   "hunting": 0,
+   "cve_rules": 0,
+   "cves": [],
+   "techniques": 17,
+   "tactics": [
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 8
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 3
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 2
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 2
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 2
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 2
+    },
+    {
+     "id": "discovery",
+     "name": "Discovery",
+     "rules": 3
+    },
+    {
+     "id": "collection",
+     "name": "Collection",
+     "rules": 1
+    },
+    {
+     "id": "command-and-control",
+     "name": "Command and Control",
+     "rules": 2
+    },
+    {
+     "id": "exfiltration",
+     "name": "Exfiltration",
+     "rules": 1
+    }
+   ],
+   "data_components": [
+    "Application Log Content",
+    "File Access",
+    "Host Status",
+    "Network Traffic Content",
+    "Process Metadata"
+   ],
+   "splunk_sources": [
+    "Osquery Results"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "linux-syslog",
+   "priority": 3,
+   "name": "Linux syslog (messages, secure)",
+   "environment": "Linux",
+   "turn_on": "Forward /var/log/messages and /var/log/secure, or auth.log on Debian-family systems.",
+   "verify": "Fail an SSH login on purpose and find it in the collected logs.",
+   "why": "8 of 9 are tied to specific CVEs.",
+   "volume": "Medium",
+   "rules": 9,
+   "alert_grade": 3,
+   "anomaly": 5,
+   "hunting": 1,
+   "cve_rules": 8,
+   "cves": [
+    "CVE-2026-123158",
+    "CVE-2026-31431",
+    "CVE-2026-43284",
+    "CVE-2026-43500",
+    "CVE-2026-46331",
+    "CVE-2026-99362"
+   ],
+   "techniques": 6,
+   "tactics": [
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 3
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 3
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 7
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 3
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 1
+    },
+    {
+     "id": "lateral-movement",
+     "name": "Lateral Movement",
+     "rules": 4
+    }
+   ],
+   "data_components": [
+    "Application Log Content",
+    "Logon Session Creation",
+    "Logon Session Metadata",
+    "OS API Execution",
+    "Service Metadata",
+    "Service Modification",
+    "User Account Authentication",
+    "User Account Metadata"
+   ],
+   "splunk_sources": [
+    "Linux Messages Syslog",
+    "Linux Secure"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "github",
+   "priority": 3,
+   "name": "GitHub audit log",
+   "environment": "Source code and CI/CD",
+   "turn_on": "Enterprise: enable audit log streaming. Organisation: pull the audit log through the API.",
+   "verify": "Change and revert a test repository setting and confirm the event arrives.",
+   "why": "All 18 are anomaly-grade. Covers tampering with code protection and pipelines.",
+   "volume": "Low",
+   "rules": 18,
+   "alert_grade": 0,
+   "anomaly": 18,
+   "hunting": 0,
+   "cve_rules": 0,
+   "cves": [],
+   "techniques": 4,
+   "tactics": [
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 18
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 13
+    },
+    {
+     "id": "impact",
+     "name": "Impact",
+     "rules": 5
+    }
+   ],
+   "data_components": [],
+   "splunk_sources": [
+    "GitHub Enterprise Audit Logs",
+    "GitHub Organizations Audit Logs"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "kubernetes",
+   "priority": 3,
+   "name": "Kubernetes audit log",
+   "environment": "Kubernetes",
+   "turn_on": "Set an audit policy on the API server, or enable control plane audit logging on the managed service.",
+   "verify": "Create a test pod and find the request in the audit log.",
+   "why": "All 15 are anomaly-grade. Coverage in this library is thin, so supplement from other rule sets.",
+   "volume": "High",
+   "rules": 15,
+   "alert_grade": 0,
+   "anomaly": 15,
+   "hunting": 0,
+   "cve_rules": 0,
+   "cves": [],
+   "techniques": 5,
+   "tactics": [
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 8
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 1
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 1
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 4
+    },
+    {
+     "id": "discovery",
+     "name": "Discovery",
+     "rules": 3
+    }
+   ],
+   "data_components": [
+    "Application Log Content",
+    "Cluster Metadata",
+    "Configuration Modification",
+    "File Access",
+    "Host Status",
+    "Network Traffic Content",
+    "Pod Metadata",
+    "Pod Modification",
+    "Process Creation",
+    "Process Modification",
+    "User Account Authentication"
+   ],
+   "splunk_sources": [
+    "Kubernetes Audit",
+    "Kubernetes Falco"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "google",
+   "priority": 3,
+   "name": "Google Workspace and Google Cloud audit logs",
+   "environment": "Google",
+   "turn_on": "Workspace: export audit logs or collect through the Reports API. Google Cloud: route Admin Activity logs with a log sink.",
+   "verify": "Fail a sign-in on purpose and confirm the event arrives.",
+   "why": "Coverage in this library is thin, so supplement from other rule sets.",
+   "volume": "Low",
+   "rules": 10,
+   "alert_grade": 4,
+   "anomaly": 5,
+   "hunting": 1,
+   "cve_rules": 0,
+   "cves": [],
+   "techniques": 8,
+   "tactics": [
+    {
+     "id": "resource-development",
+     "name": "Resource Development",
+     "rules": 6
+    },
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 6
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 4
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 3
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 3
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 1
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 5
+    },
+    {
+     "id": "exfiltration",
+     "name": "Exfiltration",
+     "rules": 1
+    }
+   ],
+   "data_components": [
+    "Application Log Content",
+    "Cloud Service Metadata",
+    "Email Metadata",
+    "Logon Session Metadata",
+    "User Account Authentication",
+    "User Account Metadata"
+   ],
+   "splunk_sources": [
+    "G Suite Gmail",
+    "Google Workspace",
+    "Google Workspace login_failure"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "palo-alto",
+   "priority": 3,
+   "name": "Palo Alto threat and traffic logs",
+   "environment": "Network",
+   "turn_on": "Forward Threat and Traffic logs by syslog.",
+   "verify": "Confirm both log types arrive from every firewall.",
+   "why": "9 of 12 are tied to specific CVEs.",
+   "volume": "High",
+   "rules": 12,
+   "alert_grade": 6,
+   "anomaly": 3,
+   "hunting": 3,
+   "cve_rules": 9,
+   "cves": [
+    "CVE-2021-44228",
+    "CVE-2022-1388",
+    "CVE-2022-22954",
+    "CVE-2022-26134",
+    "CVE-2022-39952",
+    "CVE-2022-40684",
+    "CVE-2023-20887",
+    "CVE-2023-3519"
+   ],
+   "techniques": 8,
+   "tactics": [
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 9
+    },
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 1
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 7
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 1
+    },
+    {
+     "id": "lateral-movement",
+     "name": "Lateral Movement",
+     "rules": 1
+    },
+    {
+     "id": "command-and-control",
+     "name": "Command and Control",
+     "rules": 3
+    }
+   ],
+   "data_components": [
+    "Application Log Content",
+    "Host Status",
+    "Malware Metadata",
+    "Network Connection Creation",
+    "Network Traffic Content",
+    "Network Traffic Flow",
+    "Response Metadata"
+   ],
+   "splunk_sources": [
+    "Palo Alto Network Threat",
+    "Palo Alto Network Traffic"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "zeek",
+   "priority": 3,
+   "name": "Zeek network logs",
+   "environment": "Network",
+   "turn_on": "Run a Zeek sensor at the network edge and forward conn, http and ssh logs as JSON.",
+   "verify": "Request a unique test URL and find it in the http log.",
+   "why": "20 of 21 are anomaly-grade. 10 are tied to specific CVEs.",
+   "volume": "High",
+   "rules": 21,
+   "alert_grade": 1,
+   "anomaly": 20,
+   "hunting": 0,
+   "cve_rules": 10,
+   "cves": [
+    "CVE-2026-109618",
+    "CVE-2026-109619",
+    "CVE-2026-111497",
+    "CVE-2026-114938",
+    "CVE-2026-115560",
+    "CVE-2026-129506",
+    "CVE-2026-132825",
+    "CVE-2026-15353"
+   ],
+   "techniques": 9,
+   "tactics": [
+    {
+     "id": "reconnaissance",
+     "name": "Reconnaissance",
+     "rules": 5
+    },
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 14
+    },
+    {
+     "id": "lateral-movement",
+     "name": "Lateral Movement",
+     "rules": 3
+    },
+    {
+     "id": "command-and-control",
+     "name": "Command and Control",
+     "rules": 4
+    }
+   ],
+   "data_components": [
+    "Application Log Content",
+    "Network Traffic Content",
+    "Network Traffic Flow"
+   ],
+   "splunk_sources": [
+    "Zeek Conn",
+    "Zeek HTTP",
+    "Zeek HTTP POST Body",
+    "Zeek HTTP Request Headers",
+    "Zeek SSH"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "cisco-ios",
+   "priority": 3,
+   "name": "Cisco IOS device logs",
+   "environment": "Network devices",
+   "turn_on": "Send syslog from routers and switches, with configuration change logging enabled.",
+   "verify": "Make and revert a harmless configuration change and confirm the event arrives.",
+   "why": "Network device compromise and configuration tampering.",
+   "volume": "Low",
+   "rules": 14,
+   "alert_grade": 3,
+   "anomaly": 10,
+   "hunting": 1,
+   "cve_rules": 5,
+   "cves": [
+    "CVE-2018-0171"
+   ],
+   "techniques": 24,
+   "tactics": [
+    {
+     "id": "reconnaissance",
+     "name": "Reconnaissance",
+     "rules": 1
+    },
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 5
+    },
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 2
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 5
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 5
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 3
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 5
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 2
+    },
+    {
+     "id": "discovery",
+     "name": "Discovery",
+     "rules": 3
+    },
+    {
+     "id": "lateral-movement",
+     "name": "Lateral Movement",
+     "rules": 3
+    },
+    {
+     "id": "collection",
+     "name": "Collection",
+     "rules": 1
+    },
+    {
+     "id": "command-and-control",
+     "name": "Command and Control",
+     "rules": 1
+    },
+    {
+     "id": "exfiltration",
+     "name": "Exfiltration",
+     "rules": 1
+    }
+   ],
+   "data_components": [],
+   "splunk_sources": [
+    "Cisco IOS Logs"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  },
+  {
+   "id": "ai-and-llm",
+   "priority": 3,
+   "name": "AI and LLM platform logs (Bedrock, Ollama, MCP servers, Microsoft 365 Copilot)",
+   "environment": "AI services",
+   "turn_on": "Enable model invocation logging on the platform in use and forward it.",
+   "verify": "Send a test prompt and confirm the invocation record arrives.",
+   "why": "A new area: nearly all rules are anomaly or hunting grade.",
+   "volume": "Medium",
+   "rules": 22,
+   "alert_grade": 1,
+   "anomaly": 16,
+   "hunting": 5,
+   "cve_rules": 0,
+   "cves": [],
+   "techniques": 11,
+   "tactics": [
+    {
+     "id": "reconnaissance",
+     "name": "Reconnaissance",
+     "rules": 1
+    },
+    {
+     "id": "initial-access",
+     "name": "Initial Access",
+     "rules": 2
+    },
+    {
+     "id": "execution",
+     "name": "Execution",
+     "rules": 2
+    },
+    {
+     "id": "persistence",
+     "name": "Persistence",
+     "rules": 2
+    },
+    {
+     "id": "privilege-escalation",
+     "name": "Privilege Escalation",
+     "rules": 8
+    },
+    {
+     "id": "stealth",
+     "name": "Stealth",
+     "rules": 8
+    },
+    {
+     "id": "defense-impairment",
+     "name": "Defense Impairment",
+     "rules": 2
+    },
+    {
+     "id": "credential-access",
+     "name": "Credential Access",
+     "rules": 4
+    },
+    {
+     "id": "impact",
+     "name": "Impact",
+     "rules": 2
+    }
+   ],
+   "data_components": [
+    "Application Log Content"
+   ],
+   "splunk_sources": [
+    "AWS Bedrock Claude",
+    "M365 Copilot Graph API",
+    "MCP Server",
+    "Ollama Server"
+   ],
+   "new_rules": 0,
+   "new_cves": []
+  }
+ ]
+}

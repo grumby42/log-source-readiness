@@ -1,0 +1,45 @@
+name: Update readiness data
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"    # weekly, Mondays 09:17 UTC
+    - cron: "43 10 * * *"   # daily, only acts when the repository variable DAILY_UPDATES is "true"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name != 'schedule' || github.event.schedule == '17 9 * * 1' || vars.DAILY_UPDATES == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml==6.0.2
+      - name: Fetch sources
+        run: |
+          git clone --depth 1 https://github.com/splunk/security_content.git "$RUNNER_TEMP/content"
+          curl -fsSL -o "$RUNNER_TEMP/enterprise-attack.json" \
+            https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json
+      - name: Build
+        run: |
+          python scripts/build.py \
+            --content "$RUNNER_TEMP/content" \
+            --attack "$RUNNER_TEMP/enterprise-attack.json" \
+            --commit "$(git -C "$RUNNER_TEMP/content" rev-parse HEAD)" \
+            --commit-date "$(git -C "$RUNNER_TEMP/content" log -1 --format=%cs)" \
+            --out docs
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data.json docs/checklist.csv
+          git diff --cached --quiet || git commit -m "Update readiness data $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push

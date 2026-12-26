@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log source readiness checklist</title>
+<style>
+:root{--bg:#f7f7f4;--card:#fff;--ink:#1c1e21;--mute:#5d6570;--line:#dcdfe3;--acc:#0b5cab;--p1:#b3261e;--p2:#9a6700;--p3:#5d6570;--chip:#eef1f4}
+@media (prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1c2024;--ink:#e8eaed;--mute:#9aa3ad;--line:#30363d;--acc:#7ab8ff;--p1:#ff8a80;--p2:#f0c060;--p3:#9aa3ad;--chip:#262c33}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.82rem;color:var(--mute);margin-bottom:14px}
+.meta b{color:var(--ink);font-weight:600}
+.banner{border:1px solid var(--line);border-left:4px solid var(--p1);background:var(--card);padding:10px 14px;border-radius:6px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.stat .n{font-size:1.5rem;font-weight:700}
+.stat .l{font-size:.8rem;color:var(--mute)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.filters input,.filters select,.row select{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.filters input{flex:1 1 220px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:8px}
+.head{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:11px 13px;cursor:pointer;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left}
+.pri{font-size:.72rem;font-weight:700;border:1px solid currentColor;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.p1{color:var(--p1)}.p2{color:var(--p2)}.p3{color:var(--p3)}
+.name{font-weight:600}
+.env{font-size:.82rem;color:var(--mute)}
+.num{text-align:right;white-space:nowrap}
+.num b{font-size:1.15rem}
+.num span{display:block;font-size:.74rem;color:var(--mute)}
+.body{display:none;padding:0 13px 13px;border-top:1px solid var(--line)}
+.row.open .body{display:block}
+.body h3{font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:13px 0 3px}
+.body p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{background:var(--chip);border-radius:999px;padding:2px 9px;font-size:.78rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
+.grid div{background:var(--chip);border-radius:6px;padding:6px 9px;font-size:.8rem}
+.grid b{display:block;font-size:1.05rem}
+.status{margin-top:12px;display:flex;gap:8px;align-items:center;font-size:.85rem}
+footer{margin-top:26px;font-size:.82rem;color:var(--mute)}
+footer p{margin:0 0 8px}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+<h1>Log source readiness checklist</h1>
+<p class="sub">Which logs to collect first, what each one unlocks, and how to confirm it is working. Counts come from an open detection library and are refreshed automatically.</p>
+<div class="meta" id="meta"></div>
+<div id="banner"></div>
+<div class="stats" id="stats"></div>
+<div class="filters">
+  <input id="q" type="search" placeholder="Search log sources" aria-label="Search log sources">
+  <select id="fp" aria-label="Priority"><option value="">All priorities</option><option value="1">1 Do first</option><option value="2">2 Next</option><option value="3">3 If applicable</option></select>
+  <select id="fe" aria-label="Environment"><option value="">All environments</option></select>
+  <select id="ft" aria-label="ATT&amp;CK tactic"><option value="">All ATT&amp;CK tactics</option></select>
+</div>
+<div id="list"></div>
+<footer>
+<p><b>How to read this.</b> "Rules unlocked" is the number of production rules that can run on that source. Many rules accept several sources, so rows overlap and must not be added together. Alert-grade rules are designed to alert on their own; anomaly rules feed risk scoring; hunting rules are run by an analyst.</p>
+<p><b>Limits.</b> Counts show where published detection logic exists. They are not proof of coverage: every rule has to be tested and tuned in your environment. Confirm setting names against current vendor documentation before changing production systems. ATT&amp;CK tactics are derived from the technique IDs on each rule.</p>
+<p>Status choices on this page are saved in this browser only. <a href="checklist.csv">Download the checklist as CSV</a>.</p>
+<p id="credit"></p>
+</footer>
+</main>
+<script>
+(function(){
+var PRI={1:"1 Do first",2:"2 Next",3:"3 If applicable"};
+var STAT=["Not assessed","Not collected","Partial","Collected","Not applicable"];
+var saved={};try{saved=JSON.parse(localStorage.getItem("lsrc-status")||"{}")}catch(e){}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function sec(p,h,t){p.appendChild(el("h3",null,h));p.appendChild(el("p",null,t))}
+var D=null;
+function draw(){
+  var q=document.getElementById("q").value.toLowerCase(),fp=document.getElementById("fp").value,fe=document.getElementById("fe").value,ft=document.getElementById("ft").value;
+  var L=document.getElementById("list");L.textContent="";var n=0;
+  D.sources.forEach(function(s){
+    if(fp&&String(s.priority)!==fp)return;
+    if(fe&&s.environment!==fe)return;
+    if(ft&&!s.tactics.some(function(t){return t.id===ft}))return;
+    if(q&&(s.name+" "+s.environment+" "+s.why+" "+s.turn_on).toLowerCase().indexOf(q)<0)return;
+    n++;
+    var r=el("div","row"),h=el("button","head");h.type="button";h.setAttribute("aria-expanded","false");
+    h.appendChild(el("span","pri p"+s.priority,PRI[s.priority]));
+    var m=el("span");m.appendChild(el("div","name",s.name));m.appendChild(el("div","env",s.environment+(saved[s.id]&&saved[s.id]!==STAT[0]?" \u00b7 "+saved[s.id]:"")));h.appendChild(m);
+    var c=el("span","num");c.appendChild(el("b",null,String(s.rules)));c.appendChild(el("span",null,"rules unlocked"));h.appendChild(c);
+    var b=el("div","body");
+    sec(b,"What to turn on",s.turn_on);sec(b,"How to verify",s.verify);sec(b,"Why it matters",s.why);
+    var g=el("div","grid");
+    [["Alert-grade",s.alert_grade],["Anomaly",s.anomaly],["Hunting",s.hunting],["CVE-linked",s.cve_rules],["ATT&CK techniques",s.techniques],["Log volume",s.volume]].forEach(function(p){var d=el("div");d.appendChild(el("b",null,String(p[1])));d.appendChild(document.createTextNode(p[0]));g.appendChild(d)});
+    b.appendChild(g);
+    if(s.tactics.length){b.appendChild(el("h3",null,"ATT&CK tactics (rules)"));var ch=el("div","chips");s.tactics.forEach(function(t){ch.appendChild(el("span","chip",t.name+" "+t.rules))});b.appendChild(ch)}
+    if(s.data_components.length){b.appendChild(el("h3",null,"ATT&CK data components"));var cc=el("div","chips");s.data_components.forEach(function(t){cc.appendChild(el("span","chip",t))});b.appendChild(cc)}
+    if(s.new_rules){sec(b,"New in the last "+D.recent.days+" days",s.new_rules+" rule(s)"+(s.new_cves.length?": "+s.new_cves.join(", "):""))}
+    var st=el("label","status","Your status ");var sel=el("select");STAT.forEach(function(o){var op=el("option",null,o);op.value=o;sel.appendChild(op)});sel.value=saved[s.id]||STAT[0];
+    sel.addEventListener("change",function(){saved[s.id]=sel.value;try{localStorage.setItem("lsrc-status",JSON.stringify(saved))}catch(e){}});
+    st.appendChild(sel);b.appendChild(st);
+    h.addEventListener("click",function(){var o=r.classList.toggle("open");h.setAttribute("aria-expanded",o?"true":"false")});
+    r.appendChild(h);r.appendChild(b);L.appendChild(r);
+  });
+  if(!n)L.appendChild(el("p","sub","No log sources match these filters."));
+}
+fetch("data.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
+  D=d;
+  var M=document.getElementById("meta");
+  [["Build",d.build_id],["Generated",d.generated_utc],["Source",d.source.name+" "+d.source.commit+" ("+d.source.commit_date+")"],["ATT&CK","v"+d.attack_version]].forEach(function(p){var s=el("span");s.appendChild(el("b",null,p[0]+": "));s.appendChild(document.createTextNode(p[1]));M.appendChild(s)});
+  var S=document.getElementById("stats");
+  [[d.totals.rules_production,"production rules analysed"],[d.sources.length,"log sources ranked"],[d.totals.techniques,"ATT&CK techniques mapped"],[d.totals.distinct_cves,"named CVEs with rules"],[d.recent.new_rules,"new rules, last "+d.recent.days+" days"]].forEach(function(p){var x=el("div","stat");x.appendChild(el("div","n",String(p[0])));x.appendChild(el("div","l",p[1]));S.appendChild(x)});
+  if(d.recent.new_cves.length){var B=el("div","banner");B.appendChild(el("b",null,"New vulnerability coverage: "));B.appendChild(document.createTextNode(d.recent.new_cves.join(", ")+". Open the affected rows below to see which log source is needed."));document.getElementById("banner").appendChild(B)}
+  var envs={},tacs={};d.sources.forEach(function(s){envs[s.environment]=1;s.tactics.forEach(function(t){tacs[t.id]=t.name})});
+  var fe=document.getElementById("fe");Object.keys(envs).sort().forEach(function(e){var o=el("option",null,e);o.value=e;fe.appendChild(o)});
+  var ft=document.getElementById("ft");Object.keys(tacs).forEach(function(k){var o=el("option",null,tacs[k]);o.value=k;ft.appendChild(o)});
+  var C=document.getElementById("credit");C.appendChild(document.createTextNode("Rule metadata from "));var a=el("a",null,d.source.name);a.href=d.source.url;C.appendChild(a);C.appendChild(document.createTextNode(" ("+d.source.license+"). No rule text is reproduced here. ATT&CK is a registered trademark of The MITRE Corporation."));
+  ["q","fp","fe","ft"].forEach(function(i){document.getElementById(i).addEventListener("input",draw)});
+  draw();
+}).catch(function(e){document.getElementById("list").appendChild(el("p","sub","Could not load data.json ("+e.message+")."))});
+})();
+</script>
+</body>
+</html>
