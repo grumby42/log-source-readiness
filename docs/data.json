@@ -1,6 +1,6 @@
 {
- "build_id": "LSRC-20261226-0613Z",
- "generated_utc": "2026-12-26 06:13 UTC",
+ "build_id": "LSRC-20261226-0621Z",
+ "generated_utc": "2026-12-26 06:21 UTC",
  "source": {
   "name": "Splunk Security Content",
   "url": "https://github.com/splunk/security_content",
@@ -19529,19 +19529,19 @@
    "rules": 1
   },
   {
-   "name": "Windows Event Log Printservice 808",
-   "rules": 1
-  },
-  {
    "name": "Windows Event Log Printservice 4909",
    "rules": 1
   },
   {
-   "name": "Windows Event Log System 4726",
+   "name": "Windows Event Log Printservice 808",
    "rules": 1
   },
   {
    "name": "Windows Event Log System 4720",
+   "rules": 1
+  },
+  {
+   "name": "Windows Event Log System 4726",
    "rules": 1
   },
   {
@@ -20017,10 +20017,10 @@
    "starter": true,
    "retention": "Kept only in the local Security log, which overwrites its oldest events when full. Microsoft documents a 20 MB default maximum size, which a busy system can fill quickly. Forward events off the host or raise the size.",
    "verification": {
-    "status": "partly",
+    "status": "checked",
     "date": "2026-12-26",
-    "confirmed": "Events 4720, 4726 and 4738 belong to Audit User Account Management, and group membership events such as 4728 and 4732 to Audit Security Group Management. The auditpol syntax and the 20 MB default log size.",
-    "not_confirmed": "That 4741 and 4742 belong to Audit Computer Account Management (secondary source only).",
+    "confirmed": "Events 4720, 4726 and 4738 belong to Audit User Account Management, and group membership events such as 4728 and 4732 to Audit Security Group Management. The auditpol syntax and the 20 MB default log size. Microsoft lists 4741, 4742 and 4743 under Audit Computer Account Management, which generates events only on domain controllers.",
+    "not_confirmed": "",
     "sources": [
      {
       "title": "Microsoft: Audit User Account Management",
@@ -20033,6 +20033,10 @@
      {
       "title": "Microsoft: auditpol get",
       "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/auditpol-get"
+     },
+     {
+      "title": "Microsoft: Audit Computer Account Management",
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/audit-computer-account-management"
      }
     ]
    },
@@ -20335,8 +20339,8 @@
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
-    "confirmed": "Events 7036 and 7040 come from the Service Control Manager in the System log (third-party documentation).",
-    "not_confirmed": "No Microsoft page was found for event 7045 or for these events being on by default; the event meanings come from third-party sources.",
+    "confirmed": "Events 7036 and 7040 come from the Service Control Manager in the System log (third-party documentation). A Microsoft blog states that creating a service generates event 7045 in the System log and that it is not a Security log event.",
+    "not_confirmed": "That these events need no setting to be logged (third-party sources only), and the meanings of 7036 and 7040 (third-party sources only).",
     "sources": [
      {
       "title": "Logpoint: Windows event log collection (secondary source)",
@@ -20345,6 +20349,10 @@
      {
       "title": "Microsoft: Event Log policy settings (default maximum log size)",
       "url": "https://learn.microsoft.com/id-id/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd349798(v=ws.10)"
+     },
+     {
+      "title": "Microsoft (archived blog): Using SCOM to detect service creation",
+      "url": "https://learn.microsoft.com/en-nz/archive/blogs/nathangau/using-scom-to-detect-service-creation"
      }
     ]
    },
@@ -20430,7 +20438,7 @@
    "priority": 1,
    "name": "Audit policy change and log clearing (1100, 1102, 4703, 4719)",
    "environment": "Windows endpoints and servers",
-   "turn_on": "Nothing to enable for the two key events: 1102 (Security log cleared) and 4719 (audit policy changed) are logged regardless of audit policy. Event 4703 needs Policy Change > Audit Authorization Policy Change, which Microsoft warns can be noisy. Forward the Security log.",
+   "turn_on": "Nothing to enable for the three key events: 1100 (event logging service shut down), 1102 (Security log cleared) and 4719 (audit policy changed) are logged regardless of audit policy. Event 1100 also appears at every normal shutdown, so judge it by timing. Event 4703 needs Policy Change > Audit Authorization Policy Change, which Microsoft warns can be noisy. Forward the Security log.",
    "verify": "Clear the Security log on a test host and confirm event 1102 arrives.",
    "why": "Few rules but high signal: an attacker covering tracks.",
    "volume": "Low",
@@ -20440,10 +20448,10 @@
    "starter": true,
    "retention": "Kept only in the local Security log, which overwrites its oldest events when full. Microsoft documents a 20 MB default maximum size, which a busy system can fill quickly. Forward events off the host or raise the size.",
    "verification": {
-    "status": "partly",
+    "status": "checked",
     "date": "2026-12-26",
-    "confirmed": "Event 1102 is generated every time the Security log is cleared, and event 4719 is always logged regardless of the Audit Policy Change setting. Event 4703 belongs to Audit Authorization Policy Change. The 20 MB default log size.",
-    "not_confirmed": "Event 1100 and what produces it.",
+    "confirmed": "Event 1102 is generated every time the Security log is cleared, and event 4719 is always logged regardless of the Audit Policy Change setting. Event 4703 belongs to Audit Authorization Policy Change. The 20 MB default log size. Microsoft lists 1100 (the event logging service has shut down) with 1102 under Other Events, which generate automatically and are enabled by default. Event 1100 is also logged at every normal shutdown.",
+    "not_confirmed": "",
     "sources": [
      {
       "title": "Microsoft: Event 4719",
@@ -20464,6 +20472,10 @@
      {
       "title": "Microsoft: Event 4703",
       "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4703"
+     },
+     {
+      "title": "Microsoft: Other Events (1100, 1102)",
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/other-events"
      }
     ]
    },
@@ -20700,22 +20712,26 @@
    "environment": "Microsoft 365 and Azure",
    "turn_on": "Entra admin centre > Entra ID > Monitoring & health > Diagnostic settings: export AuditLogs and SignInLogs to an Event Hub, storage account or Log Analytics workspace.",
    "verify": "Confirm both categories are ticked in the diagnostic setting and that a test sign-in arrives.",
-   "why": "Mostly alert-grade rules. Community reports say exporting sign-in logs needs a P1 or P2 licence; this was not confirmed in Microsoft's reference, so check for the tenant.",
+   "why": "Mostly alert-grade rules. Microsoft lists an Entra ID P1 or P2 tenant as a prerequisite for diagnostic settings, so a tenant on the free tier cannot export these logs this way and keeps only 7 days.",
    "volume": "Medium",
    "effort": "Low",
-   "cost": "Export of sign-in logs depends on licence tier",
+   "cost": "Needs Entra ID P1 or P2, plus the cost of the destination",
    "investigate": "Where each sign-in came from, whether MFA was satisfied, which application was used, and which consent or role changes followed.",
    "starter": true,
    "retention": "7 days on Entra ID Free; 30 days on P1 or P2, for both audit and sign-in logs. Export them to keep longer.",
    "verification": {
-    "status": "partly",
+    "status": "checked",
     "date": "2026-12-26",
-    "confirmed": "The retention periods by licence and the location of diagnostic settings.",
-    "not_confirmed": "Whether exporting sign-in logs requires a paid licence (only forum reports found).",
+    "confirmed": "The retention periods by licence and the location of diagnostic settings. Microsoft lists a Microsoft Entra ID P1 or P2 tenant as a prerequisite for configuring diagnostic settings.",
+    "not_confirmed": "",
     "sources": [
      {
       "title": "Microsoft: Microsoft Entra data retention",
       "url": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-reports-data-retention"
+     },
+     {
+      "title": "Microsoft: Configure Microsoft Entra diagnostic settings",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-configure-diagnostic-settings"
      }
     ]
    },
@@ -20850,18 +20866,18 @@
    "environment": "AWS",
    "turn_on": "Create a multi-Region trail for management events, as an organisation trail if AWS Organizations is used, delivered to S3. Trails created in the console are multi-Region by default.",
    "verify": "Run aws cloudtrail describe-trails, then aws cloudtrail get-trail-status --name <trail> and confirm IsLogging is true. Status is reported per Region.",
-   "why": "A large cloud rule set in both libraries. Check which rules need data events before paying for them.",
+   "why": "A large cloud rule set in both libraries. A second trail delivering the same management events is billed, so check for existing trails first. Check which rules need data events before paying for them.",
    "volume": "Medium",
    "effort": "Low",
-   "cost": "Storage is charged; data events cost extra",
+   "cost": "First copy of management events is free; extra copies, data events and S3 storage are charged",
    "investigate": "Which identity made each API call, from which address, and what it changed. Lets you scope a stolen access key.",
    "starter": true,
    "retention": "Event history keeps 90 days of management events, per Region, at no charge to view. It holds no data events. Create a trail to keep more.",
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
-    "confirmed": "The 90-day event history and its limits, that a trail is needed beyond that, the multi-Region recommendation, and the IsLogging field of get-trail-status.",
-    "not_confirmed": "The cost note, and which rules need data events.",
+    "confirmed": "The 90-day event history and its limits, that a trail is needed beyond that, the multi-Region recommendation, and the IsLogging field of get-trail-status. AWS pricing: the first copy of management events delivered in each Region is free, further copies are charged, and data events are charged from the first event.",
+    "not_confirmed": "Which rules in the two libraries need data events.",
     "sources": [
      {
       "title": "AWS: Working with CloudTrail event history",
@@ -20874,6 +20890,14 @@
      {
       "title": "AWS CLI: get-trail-status",
       "url": "https://docs.aws.amazon.com/cli/latest/reference/cloudtrail/get-trail-status.html"
+     },
+     {
+      "title": "AWS: CloudTrail pricing",
+      "url": "https://aws.amazon.com/cloudtrail/pricing/"
+     },
+     {
+      "title": "AWS: Managing CloudTrail trail costs",
+      "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-trail-manage-costs.html"
      }
     ]
    },
@@ -21214,10 +21238,10 @@
    "starter": true,
    "retention": "Kept only in the local Security log, which overwrites its oldest events when full. Microsoft documents a 20 MB default maximum size, which a busy system can fill quickly. Forward events off the host or raise the size.",
    "verification": {
-    "status": "partly",
+    "status": "checked",
     "date": "2026-12-26",
-    "confirmed": "Events 4624, 4625 and 4648 belong to Audit Logon, and 4776 to Audit Credential Validation, which records NTLM credential checks. The auditpol syntax and the 20 MB default log size.",
-    "not_confirmed": "That 4672 belongs to Audit Special Logon: Microsoft's description of that subcategory matches, but the event-to-subcategory link was found only in a third-party table.",
+    "confirmed": "Events 4624, 4625 and 4648 belong to Audit Logon, and 4776 to Audit Credential Validation, which records NTLM credential checks. The auditpol syntax and the 20 MB default log size. Microsoft's event page places 4672 in the Audit Special Logon subcategory.",
+    "not_confirmed": "",
     "sources": [
      {
       "title": "Microsoft: Audit Logon",
@@ -21238,6 +21262,10 @@
      {
       "title": "Palo Alto Networks: Windows security auditing event table (secondary source for 4672)",
       "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/reference-and-developer-docs/microsoft-windows-security-auditing-setup/enable-security-auditing-event-ids/set-up-local-machine-security-auditing-with-gpo"
+     },
+     {
+      "title": "Microsoft: Event 4672",
+      "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4672"
      }
     ]
    },
@@ -24390,10 +24418,10 @@
    "starter": false,
    "retention": "Kept only in the local Security log, which overwrites its oldest events when full. Microsoft documents a 20 MB default maximum size, which a busy system can fill quickly. Forward events off the host or raise the size.",
    "verification": {
-    "status": "partly",
+    "status": "checked",
     "date": "2026-12-26",
-    "confirmed": "Event 5145 belongs to Audit Detailed File Share and is generated on every access to a shared file or folder; Microsoft warns of high volume on domain controllers.",
-    "not_confirmed": "That 5140 is the event produced by Audit File Share.",
+    "confirmed": "Event 5145 belongs to Audit Detailed File Share and is generated on every access to a shared file or folder; Microsoft warns of high volume on domain controllers. Microsoft's event page places 5140 in the Audit File Share subcategory.",
+    "not_confirmed": "",
     "sources": [
      {
       "title": "Microsoft: Event 5145",
@@ -24402,6 +24430,10 @@
      {
       "title": "Microsoft: Event Log policy settings (default maximum log size)",
       "url": "https://learn.microsoft.com/id-id/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd349798(v=ws.10)"
+     },
+     {
+      "title": "Microsoft: Audit File Share",
+      "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/audit-file-share"
      }
     ]
    },
@@ -24598,12 +24630,16 @@
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
-    "confirmed": "The Windows Defender Operational log location, and event 5001 (real-time protection disabled).",
-    "not_confirmed": "That 1116 is the malware-detected event (third-party sources only) and the EICAR test step.",
+    "confirmed": "The Windows Defender Operational log location, and event 5001 (real-time protection disabled). Microsoft's event table lists 1116 as the antimalware platform detecting malware or other potentially unwanted software.",
+    "not_confirmed": "The EICAR test step, and the default size of the log.",
     "sources": [
      {
       "title": "Microsoft: Troubleshoot Microsoft Defender Antivirus (event log)",
       "url": "https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus"
+     },
+     {
+      "title": "Microsoft: Windows Defender events",
+      "url": "https://technet.microsoft.com/library/dn913615.aspx"
      }
     ]
    },
