@@ -1,6 +1,6 @@
 {
- "build_id": "LSRC-20261226-0611Z",
- "generated_utc": "2026-12-26 06:11 UTC",
+ "build_id": "LSRC-20261226-0613Z",
+ "generated_utc": "2026-12-26 06:13 UTC",
  "source": {
   "name": "Splunk Security Content",
   "url": "https://github.com/splunk/security_content",
@@ -19537,11 +19537,11 @@
    "rules": 1
   },
   {
-   "name": "Windows Event Log System 4720",
+   "name": "Windows Event Log System 4726",
    "rules": 1
   },
   {
-   "name": "Windows Event Log System 4726",
+   "name": "Windows Event Log System 4720",
    "rules": 1
   },
   {
