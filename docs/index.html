@@ -42,6 +42,7 @@ th{color:var(--mute);font-weight:600;font-size:.76rem;text-transform:uppercase;l
 .tag{color:var(--ok);font-weight:600}
 .vk{font-weight:600}.vchecked{color:var(--ok)}.vpartly{color:var(--p2)}.vnot{color:var(--mute)}
 .body ul{margin:4px 0 0;padding-left:18px}
+.body details{margin-top:6px}.body details summary{cursor:pointer;font-weight:600}.body details ul{max-height:320px;overflow:auto;font-size:.85rem}
 .num{text-align:right;white-space:nowrap;font-size:.8rem;color:var(--mute)}
 .num b{font-size:1.05rem;color:var(--ink)}
 .body{display:none;padding:0 13px 13px;border-top:1px solid var(--line)}
@@ -68,6 +69,7 @@ a{color:var(--acc)}
 <div class="stats" id="stats"></div>
 <div class="panel" id="start"></div>
 <details class="panel" id="kev"><summary>Known-exploited vulnerabilities with published detections</summary><div id="kevbody"></div></details>
+<details class="panel" id="ret"><summary>How long should logs be kept?</summary><div id="retbody"></div></details>
 <div class="panel" id="packs"><h2>What do I need for this investigation or threat?</h2>
 <p>Pick an incident type, or a named threat, malware family or campaign. The list shows which log sources the published rules for it depend on. Every grouping comes from labels the rule authors applied, not from this page.</p>
 <p><select id="pk" aria-label="Investigation pack or named threat" style="font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%"><option value="">Choose a pack or a named threat</option></select></p>
@@ -97,7 +99,8 @@ function $(i){return document.getElementById(i)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function sec(p,h,t){if(!t)return;p.appendChild(el("h3",null,h));p.appendChild(el("p",null,t))}
 function chips(p,h,arr,max){if(!arr.length)return;p.appendChild(el("h3",null,h));var c=el("div","chips");arr.slice(0,max||arr.length).forEach(function(t){c.appendChild(el("span","chip",t))});if(max&&arr.length>max)c.appendChild(el("span","chip","and "+(arr.length-max)+" more"));p.appendChild(c)}
-var D=null;
+var D=null,RP=null;
+function loadRules(){if(!RP)RP=fetch("rules.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).catch(function(e){RP=null;throw e});return RP}
 function draw(){
   var q=$("q").value.toLowerCase().trim(),fv=$("fv").value,fe=$("fe").value,ft=$("ft").value,so=$("so").value;
   var L=$("list");L.textContent="";
@@ -136,6 +139,14 @@ function draw(){
     if(v.confirmed)vp.appendChild(document.createTextNode("Confirmed: "+v.confirmed+" "));if(v.not_confirmed)vp.appendChild(document.createTextNode("Not confirmed: "+v.not_confirmed));
     if(v.status==="not")vp.appendChild(document.createTextNode("The settings and commands in this row are written from general knowledge. Confirm them before changing production systems."));b.appendChild(vp);
     if(v.sources.length){var ul=el("ul");v.sources.forEach(function(x){var li=el("li"),a=el("a",null,x.title);if(/^https:\/\//.test(x.url)){a.href=x.url;a.rel="noopener noreferrer";a.target="_blank"}li.appendChild(a);ul.appendChild(li)});b.appendChild(ul)}
+    var rb=el("button","link","Show the published rules for this source");rb.type="button";var rbox=el("div");
+    rb.addEventListener("click",function(){rb.disabled=true;rb.textContent="Loading rules\u2026";loadRules().then(function(R){rb.style.display="none";var x=R.rows[s.id]||{splunk:[],sigma:[]};
+      [["Splunk Security Content",x.splunk,R.splunk_base,function(r){return r[2]+(r[3]?" \u00b7 "+r[3]:"")}],["Sigma",x.sigma,R.sigma_base,function(r){return r[2]}]].forEach(function(g){
+        if(!g[1].length)return;var dt=el("details"),sm=el("summary",null,g[0]+" ("+g[1].length+")");dt.appendChild(sm);var ul=el("ul");
+        g[1].forEach(function(r){var li=el("li"),a=el("a",null,r[0]);a.href=g[2]+r[1].split("/").map(encodeURIComponent).join("/");a.rel="noopener noreferrer";a.target="_blank";li.appendChild(a);var m=g[3](r);if(m)li.appendChild(document.createTextNode(" \u2014 "+m));ul.appendChild(li)});
+        dt.appendChild(ul);rbox.appendChild(dt)});
+      if(!x.splunk.length&&!x.sigma.length)rbox.appendChild(el("p","sub","No published rules matched this source."))}).catch(function(e){rb.disabled=false;rb.textContent="Could not load rules. Try again"})});
+    b.appendChild(el("h3",null,"Rules"));b.appendChild(rb);b.appendChild(rbox);
     var st=el("label","status","Your status ");var sel=el("select");STAT.forEach(function(o){var op=el("option",null,o);op.value=o;sel.appendChild(op)});sel.value=saved[s.id]||STAT[0];
     sel.addEventListener("change",function(){saved[s.id]=sel.value;try{localStorage.setItem("lsrc-status",JSON.stringify(saved))}catch(e){}});
     st.appendChild(sel);b.appendChild(st);
@@ -161,11 +172,16 @@ fetch("data.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(
   P.appendChild(el("h2",null,"Short on time? Start with "+st.length+" sources"));
   var pp=el("p",null,"The starter set needs no new agents or sensors: built-in operating system settings and cloud audit logs you already pay for. It gives an investigator the basics (who logged on, what ran, what changed) and unlocks a large share of the published rules. ");
   var bt=el("button","link","Show the starter set");bt.type="button";bt.addEventListener("click",function(){$("fv").value="starter";draw();$("list").scrollIntoView({behavior:"smooth"})});pp.appendChild(bt);P.appendChild(pp);
+  var RT=d.retention||{},RB=$("retbody");
+  if(RT.benchmarks&&RT.benchmarks.length){RB.appendChild(el("p",null,RT.note||""));var rs=el("div","scroll"),rt=el("table"),rh=el("tr");["Benchmark","Minimum retention","Applies to","Source"].forEach(function(x){rh.appendChild(el("th",null,x))});rt.appendChild(rh);
+    RT.benchmarks.forEach(function(x){var tr=el("tr");tr.appendChild(el("td",null,x.name));tr.appendChild(el("td",null,x.period));tr.appendChild(el("td",null,x.applies));var td=el("td");if(/^https:\/\//.test(x.url||"")){var a=el("a",null,x.basis==="primary"?"Publisher's text":"Third-party summary");a.href=x.url;a.rel="noopener noreferrer";a.target="_blank";td.appendChild(a)}tr.appendChild(td);rt.appendChild(tr)});
+    rs.appendChild(rt);RB.appendChild(rs);RB.appendChild(el("p",null,RT.gap||""));RB.appendChild(el("p","sub","Each row below shows that source's default retention where it has been checked."))} else {$("ret").style.display="none"}
   var K=$("kevbody");
-  if(ex.length){K.appendChild(el("p",null,ex.length+" vulnerabilities in the CISA Known Exploited Vulnerabilities catalog have at least one published rule. The 25 most recently added are listed with the log sources those rules need. Search a CVE ID below to filter the checklist to the sources that matter for it."));
-    var sc=el("div","scroll"),T=el("table"),hr=el("tr");["CVE","Product","Added","Ransomware use","Log sources needed"].forEach(function(x){hr.appendChild(el("th",null,x))});T.appendChild(hr);
+  if(ex.length){K.appendChild(el("p",null,ex.length+" vulnerabilities in the CISA Known Exploited Vulnerabilities catalog have at least one published rule. The 25 most recently added are listed with the log sources those rules need. Affected product versions change as vendors revise their advisories, so this page links to the vendor advisory and the NVD record instead of copying version lists. Search a CVE ID below to filter the checklist to the sources that matter for it."));
+    var sc=el("div","scroll"),T=el("table"),hr=el("tr");["CVE","Product","Added","Ransomware use","Log sources needed","Affected versions and fixes"].forEach(function(x){hr.appendChild(el("th",null,x))});T.appendChild(hr);
     ex.slice(0,25).forEach(function(e){var tr=el("tr"),td=el("td"),b=el("button","link",e.cve);b.type="button";b.addEventListener("click",function(){$("q").value=e.cve;$("fv").value="";draw();$("list").scrollIntoView({behavior:"smooth"})});td.appendChild(b);tr.appendChild(td);
-      tr.appendChild(el("td",null,(e.vendor||"")+" "+(e.product||"")));tr.appendChild(el("td",null,e.added||""));tr.appendChild(el("td",e.ransomware==="Known"?"rw":null,e.ransomware||""));tr.appendChild(el("td",null,e.sources.join("; ")));T.appendChild(tr)});
+      tr.appendChild(el("td",null,(e.vendor||"")+" "+(e.product||"")));tr.appendChild(el("td",null,e.added||""));tr.appendChild(el("td",e.ransomware==="Known"?"rw":null,e.ransomware||""));tr.appendChild(el("td",null,e.sources.join("; ")));
+      var rf=el("td");[["Vendor advisory",e.advisory],["NVD record",e.nvd]].forEach(function(p){if(p[1]&&/^https:\/\//.test(p[1])){var a=el("a",null,p[0]);a.href=p[1];a.rel="noopener noreferrer";a.target="_blank";rf.appendChild(a);rf.appendChild(el("br"))}});tr.appendChild(rf);T.appendChild(tr)});
     sc.appendChild(T);K.appendChild(sc)} else {$("kev").style.display="none"}
   var PK=$("pk"),items={};
   function og(label,arr,pre){if(!arr||!arr.length)return;var g=document.createElement("optgroup");g.label=label;arr.forEach(function(x,i){var o=el("option",null,x.name+" ("+x.rules+")");o.value=pre+i;items[pre+i]=x;g.appendChild(o)});PK.appendChild(g)}
@@ -184,7 +200,7 @@ fetch("data.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(
   Object.keys(tacs).forEach(function(k){var o=el("option",null,tacs[k]);o.value=k;$("ft").appendChild(o)});
   var C=$("credit");C.appendChild(document.createTextNode("Rule metadata from "));
   libs.forEach(function(l,i){if(i)C.appendChild(document.createTextNode(" and "));var a=el("a",null,l.name);a.href=l.url;C.appendChild(a);C.appendChild(document.createTextNode(" ("+l.license+")"))});
-  C.appendChild(document.createTextNode(". Exploitation status from the CISA Known Exploited Vulnerabilities catalog. No rule text is reproduced here. ATT&CK is a registered trademark of The MITRE Corporation."));
+  C.appendChild(document.createTextNode(". Exploitation status from the CISA Known Exploited Vulnerabilities catalog. Rule names link to the publishers' own repositories; no rule text is reproduced here. ATT&CK is a registered trademark of The MITRE Corporation."));
   ["q","fv","fe","ft","so"].forEach(function(i){$(i).addEventListener("input",draw)});
   draw();
 }).catch(function(e){$("list").appendChild(el("p","sub","Could not load data.json ("+e.message+")."))});

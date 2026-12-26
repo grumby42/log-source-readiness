@@ -86,7 +86,8 @@ def load_sigma(path):
                 m = re.fullmatch(r"attack\.(t\d{4}(?:\.\d{3})?)", str(t).lower())
                 if m:
                     techs.add(m.group(1).upper())
-            rules.append({"product": ls.get("product"), "category": ls.get("category"), "service": ls.get("service"),
+            rules.append({"title": str(r.get("title") or ""), "path": os.path.relpath(f, path).replace(os.sep, "/"),
+                          "product": ls.get("product"), "category": ls.get("category"), "service": ls.get("service"),
                           "level": str(r.get("level") or "").lower(), "event_ids": ids, "techniques": techs,
                           "date": str(r.get("date") or "")})
     return rules
@@ -107,6 +108,7 @@ def main():
     ap.add_argument("--config", default="config/sources.yml")
     ap.add_argument("--packs", default="config/packs.yml")
     ap.add_argument("--frameworks", default="config/frameworks.yml")
+    ap.add_argument("--retention", default="config/retention.yml")
     ap.add_argument("--out", default="docs")
     ap.add_argument("--sigma", default="")
     ap.add_argument("--sigma-commit", default="")
@@ -130,6 +132,7 @@ def main():
             continue
         if not isinstance(d, dict):
             continue
+        d["_path"] = os.path.relpath(f, a.content).replace(os.sep, "/")
         all_rules.append(d)
         if d.get("status") == "production":
             prod.append(d)
@@ -163,6 +166,12 @@ def main():
         if len(kev) < 500:
             sys.exit(f"Only {len(kev)} KEV entries found; refusing to publish.")
     exploited = {}
+    rule_index = {}
+
+    def kev_links(k):
+        urls = re.findall(r"https://[^\s;]+", k.get("notes") or "")
+        adv = [u for u in urls if "nvd.nist.gov" not in u and "cisa.gov" not in u]
+        return adv[0] if adv else ""
 
     fw = load_yaml(a.frameworks) if os.path.exists(a.frameworks) else {"references": {}, "rows": {}, "all_rows": {}}
     row_ids = {s["id"] for s in cfg}
@@ -240,11 +249,15 @@ def main():
             if c in kev:
                 k = kev[c]
                 row_kev.append(c)
-                e = exploited.setdefault(c, {"cve": c, "vendor": k.get("vendorProject"), "product": k.get("product"),
+                e = exploited.setdefault(c, {"cve": c, "nvd": "https://nvd.nist.gov/vuln/detail/" + c, "advisory": kev_links(k),
+                                             "due": k.get("dueDate"), "vendor": k.get("vendorProject"), "product": k.get("product"),
                                              "added": k.get("dateAdded"), "ransomware": k.get("knownRansomwareCampaignUse"),
                                              "sources": [], "rules": set()})
                 e["sources"].append(src["name"])
                 e["rules"].update(r.get("id") or r.get("name") for r in rules if c in (r.get("cve") or []))
+        rule_index[src["id"]] = {
+            "splunk": sorted([r.get("name", ""), r["_path"], r.get("type", ""), ", ".join(r.get("cve") or [])] for r in rules),
+            "sigma": sorted([sr["title"], sr["path"], sr["level"]] for sr in srules)}
         order = [t for t in TACTIC_ORDER if t in tac] + sorted(t for t in tac if t not in TACTIC_ORDER)
         rows.append({
             "id": src["id"], "priority": src["priority"], "name": src["name"],
@@ -360,7 +373,14 @@ def main():
         "unmapped_source_count": len(unmapped),
         "sources": rows,
     }
+    ret = load_yaml(a.retention) if os.path.exists(a.retention) else {}
+    data["retention"] = ret
     os.makedirs(a.out, exist_ok=True)
+    with open(os.path.join(a.out, "rules.json"), "w", encoding="utf-8") as fh:
+        json.dump({"build_id": stamp,
+                   "splunk_base": f"https://github.com/splunk/security_content/blob/{a.commit or 'develop'}/",
+                   "sigma_base": f"https://github.com/SigmaHQ/sigma/blob/{a.sigma_commit or 'master'}/",
+                   "rows": rule_index}, fh, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(a.out, "data.json"), "w", encoding="utf-8") as fh:
         json.dump(data, fh, indent=1, ensure_ascii=False)
     with open(os.path.join(a.out, "checklist.csv"), "w", encoding="utf-8", newline="") as fh:

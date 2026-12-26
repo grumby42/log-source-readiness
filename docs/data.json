@@ -1,6 +1,6 @@
 {
- "build_id": "LSRC-20261226-0520Z",
- "generated_utc": "2026-12-26 05:20 UTC",
+ "build_id": "LSRC-20261226-0537Z",
+ "generated_utc": "2026-12-26 05:37 UTC",
  "source": {
   "name": "Splunk Security Content",
   "url": "https://github.com/splunk/security_content",
@@ -16631,6 +16631,9 @@
  "exploited": [
   {
    "cve": "CVE-2026-145705",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-145705",
+   "advisory": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
+   "due": "2026-12-19",
    "vendor": "Microsoft",
    "product": "Windows",
    "added": "2026-12-16",
@@ -16647,6 +16650,9 @@
   },
   {
    "cve": "CVE-2026-131524",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-131524",
+   "advisory": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+   "due": "2026-12-19",
    "vendor": "Cisco",
    "product": "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
    "added": "2026-12-16",
@@ -16658,6 +16664,9 @@
   },
   {
    "cve": "CVE-2026-105519",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-105519",
+   "advisory": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519",
+   "due": "2026-12-13",
    "vendor": "Microsoft",
    "product": "Windows",
    "added": "2026-12-10",
@@ -16673,6 +16682,9 @@
   },
   {
    "cve": "CVE-2026-142748",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
+   "advisory": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
+   "due": "2026-12-12",
    "vendor": "Microsoft",
    "product": ".NET Framework",
    "added": "2026-12-09",
@@ -16689,6 +16701,9 @@
   },
   {
    "cve": "CVE-2026-123158",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-123158",
+   "advisory": "https://www.openssh.org/releasenotes.html",
+   "due": "2026-11-12",
    "vendor": "OpenBSD",
    "product": "OpenSSH",
    "added": "2026-11-09",
@@ -16701,6 +16716,9 @@
   },
   {
    "cve": "CVE-2026-111497",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-111497",
+   "advisory": "https://github.com/google/brotli/releases/tag/v1.2.1",
+   "due": "2026-11-10",
    "vendor": "Google",
    "product": "Brotli",
    "added": "2026-10-27",
@@ -16714,6 +16732,9 @@
   },
   {
    "cve": "CVE-2026-109619",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-109619",
+   "advisory": "https://www.php.net/",
+   "due": "2026-10-29",
    "vendor": "PHP Group",
    "product": "PHP",
    "added": "2026-10-26",
@@ -16734,6 +16755,9 @@
   },
   {
    "cve": "CVE-2026-109618",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-109618",
+   "advisory": "https://www.php.net/",
+   "due": "2026-10-29",
    "vendor": "PHP Group",
    "product": "PHP",
    "added": "2026-10-26",
@@ -16754,6 +16778,9 @@
   },
   {
    "cve": "CVE-2026-31431",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-31431",
+   "advisory": "https://lore.kernel.org/linux-cve-announce/2026042214-CVE-2026-31431-3d65@gregkh/",
+   "due": "2026-05-15",
    "vendor": "Linux",
    "product": "Kernel",
    "added": "2026-05-01",
@@ -16766,6 +16793,9 @@
   },
   {
    "cve": "CVE-2024-1708",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2024-1708",
+   "advisory": "https://www.connectwise.com/company/trust/security-bulletins/connectwise-screenconnect-23.9.8",
+   "due": "2026-05-12",
    "vendor": "ConnectWise",
    "product": "ScreenConnect",
    "added": "2026-04-28",
@@ -16780,6 +16810,9 @@
   },
   {
    "cve": "CVE-2026-33825",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-33825",
+   "advisory": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-33825",
+   "due": "2026-05-06",
    "vendor": "Microsoft",
    "product": "Defender",
    "added": "2026-04-22",
@@ -16797,6 +16830,9 @@
   },
   {
    "cve": "CVE-2026-20128",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-20128",
+   "advisory": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-sdwan-authbp-qwCX8D4v",
+   "due": "2026-04-23",
    "vendor": "Cisco",
    "product": "Catalyst SD-WAN Manager",
    "added": "2026-04-20",
@@ -16808,6 +16844,9 @@
   },
   {
    "cve": "CVE-2026-20122",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-20122",
+   "advisory": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-sdwan-authbp-qwCX8D4v",
+   "due": "2026-04-23",
    "vendor": "Cisco",
    "product": "Catalyst SD-WAN Manager",
    "added": "2026-04-20",
@@ -16819,6 +16858,9 @@
   },
   {
    "cve": "CVE-2024-27199",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2024-27199",
+   "advisory": "https://www.jetbrains.com/privacy-security/issues-fixed/",
+   "due": "2026-05-04",
    "vendor": "JetBrains",
    "product": "TeamCity",
    "added": "2026-04-20",
@@ -16830,6 +16872,9 @@
   },
   {
    "cve": "CVE-2026-24061",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-24061",
+   "advisory": "https://cgit.git.savannah.gnu.org/cgit/inetutils.git",
+   "due": "2026-02-16",
    "vendor": "GNU",
    "product": "InetUtils",
    "added": "2026-01-26",
@@ -16841,6 +16886,9 @@
   },
   {
    "cve": "CVE-2025-59287",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2025-59287",
+   "advisory": "https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2025-59287",
+   "due": "2025-11-14",
    "vendor": "Microsoft",
    "product": "Windows",
    "added": "2025-10-24",
@@ -16854,6 +16902,9 @@
   },
   {
    "cve": "CVE-2025-61884",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2025-61884",
+   "advisory": "https://www.oracle.com/security-alerts/alert-cve-2025-61884.html",
+   "due": "2025-11-10",
    "vendor": "Oracle",
    "product": "E-Business Suite",
    "added": "2025-10-20",
@@ -16865,6 +16916,9 @@
   },
   {
    "cve": "CVE-2025-33073",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2025-33073",
+   "advisory": "https://msrc.microsoft.com/update-guide/en-US/advisory/CVE-2025-33073",
+   "due": "2025-11-10",
    "vendor": "Microsoft",
    "product": "Windows",
    "added": "2025-10-20",
@@ -16879,6 +16933,9 @@
   },
   {
    "cve": "CVE-2025-61882",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2025-61882",
+   "advisory": "https://www.oracle.com/security-alerts/alert-cve-2025-61882.html",
+   "due": "2025-10-27",
    "vendor": "Oracle",
    "product": "E-Business Suite",
    "added": "2025-10-06",
@@ -16890,6 +16947,9 @@
   },
   {
    "cve": "CVE-2025-32463",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2025-32463",
+   "advisory": "https://www.sudo.ws/security/advisories/chroot_bug/",
+   "due": "2025-10-20",
    "vendor": "Sudo",
    "product": "Sudo",
    "added": "2025-09-29",
@@ -16901,6 +16961,9 @@
   },
   {
    "cve": "CVE-2025-20362",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2025-20362",
+   "advisory": "https://sec.cloudapps.cisco.com/security/center/resources/asa_ftd_continued_attacks",
+   "due": "2025-09-26",
    "vendor": "Cisco",
    "product": "Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense",
    "added": "2025-09-25",
@@ -16912,6 +16975,9 @@
   },
   {
    "cve": "CVE-2025-20333",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2025-20333",
+   "advisory": "https://sec.cloudapps.cisco.com/security/center/resources/asa_ftd_continued_attacks",
+   "due": "2025-09-26",
    "vendor": "Cisco",
    "product": "Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense",
    "added": "2025-09-25",
@@ -16923,6 +16989,9 @@
   },
   {
    "cve": "CVE-2025-53770",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2025-53770",
+   "advisory": "https://www.microsoft.com/en-us/security/blog/2025/07/22/disrupting-active-exploitation-of-on-premises-sharepoint-vulnerabilities/",
+   "due": "2025-07-21",
    "vendor": "Microsoft",
    "product": "SharePoint",
    "added": "2025-07-20",
@@ -16935,6 +17004,9 @@
   },
   {
    "cve": "CVE-2025-5777",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2025-5777",
+   "advisory": "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX693420",
+   "due": "2025-07-11",
    "vendor": "Citrix",
    "product": "NetScaler ADC and Gateway",
    "added": "2025-07-10",
@@ -16946,6 +17018,9 @@
   },
   {
    "cve": "CVE-2025-31324",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2025-31324",
+   "advisory": "https://me.sap.com/notes/3594142",
+   "due": "2025-05-20",
    "vendor": "SAP",
    "product": "NetWeaver",
    "added": "2025-04-29",
@@ -16957,6 +17032,9 @@
   },
   {
    "cve": "CVE-2025-31161",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2025-31161",
+   "advisory": "https://www.crushftp.com/crush11wiki/Wiki.jsp?page=Update",
+   "due": "2025-04-28",
    "vendor": "CrushFTP",
    "product": "CrushFTP",
    "added": "2025-04-07",
@@ -16970,6 +17048,9 @@
   },
   {
    "cve": "CVE-2025-24813",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2025-24813",
+   "advisory": "https://lists.apache.org/thread/j5fkjv2k477os90nczf2v9l61fb0kkgq",
+   "due": "2025-04-22",
    "vendor": "Apache",
    "product": "Tomcat",
    "added": "2025-04-01",
@@ -16981,6 +17062,9 @@
   },
   {
    "cve": "CVE-2025-26633",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2025-26633",
+   "advisory": "https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2025-26633",
+   "due": "2025-04-01",
    "vendor": "Microsoft",
    "product": "Windows",
    "added": "2025-03-11",
@@ -16995,6 +17079,9 @@
   },
   {
    "cve": "CVE-2024-29824",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2024-29824",
+   "advisory": "https://forums.ivanti.com/s/article/Security-Advisory-May-2024",
+   "due": "2024-10-23",
    "vendor": "Ivanti",
    "product": "Endpoint Manager (EPM)",
    "added": "2024-10-02",
@@ -17006,6 +17093,9 @@
   },
   {
    "cve": "CVE-2024-23897",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2024-23897",
+   "advisory": "https://www.jenkins.io/security/advisory/2024-01-24/#SECURITY-3314",
+   "due": "2024-09-09",
    "vendor": "Jenkins",
    "product": "Jenkins Command Line Interface (CLI)",
    "added": "2024-08-19",
@@ -17017,6 +17107,9 @@
   },
   {
    "cve": "CVE-2024-37085",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2024-37085",
+   "advisory": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/24505",
+   "due": "2024-08-20",
    "vendor": "VMware",
    "product": "ESXi",
    "added": "2024-07-30",
@@ -17032,6 +17125,9 @@
   },
   {
    "cve": "CVE-2024-27198",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2024-27198",
+   "advisory": "https://www.jetbrains.com/help/teamcity/teamcity-2023-11-4-release-notes.html",
+   "due": "2024-03-28",
    "vendor": "JetBrains",
    "product": "TeamCity",
    "added": "2024-03-07",
@@ -17043,6 +17139,9 @@
   },
   {
    "cve": "CVE-2024-1709",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2024-1709",
+   "advisory": "https://www.connectwise.com/company/trust/security-bulletins/connectwise-screenconnect-23.9.8",
+   "due": "2024-02-29",
    "vendor": "ConnectWise",
    "product": "ScreenConnect",
    "added": "2024-02-22",
@@ -17057,6 +17156,9 @@
   },
   {
    "cve": "CVE-2024-21893",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2024-21893",
+   "advisory": "https://forums.ivanti.com/s/article/KB-CVE-2023-46805-Authentication-Bypass-CVE-2024-21887-Command-Injection-for-Ivanti-Connect-Secure-and-Ivanti-Policy-Secure-Gateways?language=en_US",
+   "due": "2024-02-02",
    "vendor": "Ivanti",
    "product": "Connect Secure, Policy Secure, and Neurons",
    "added": "2024-01-31",
@@ -17068,6 +17170,9 @@
   },
   {
    "cve": "CVE-2023-22527",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2023-22527",
+   "advisory": "https://confluence.atlassian.com/security/cve-2023-22527-rce-remote-code-execution-vulnerability-in-confluence-data-center-and-confluence-server-1333990257.html",
+   "due": "2024-02-14",
    "vendor": "Atlassian",
    "product": "Confluence Data Center and Server",
    "added": "2024-01-24",
@@ -17079,6 +17184,9 @@
   },
   {
    "cve": "CVE-2023-35082",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2023-35082",
+   "advisory": "https://forums.ivanti.com/s/article/CVE-2023-35082-Remote-Unauthenticated-API-Access-Vulnerability-in-MobileIron-Core-11-2-and-older",
+   "due": "2024-02-08",
    "vendor": "Ivanti",
    "product": "Endpoint Manager Mobile (EPMM) and MobileIron Core",
    "added": "2024-01-18",
@@ -17090,6 +17198,9 @@
   },
   {
    "cve": "CVE-2024-21887",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2024-21887",
+   "advisory": "https://forums.ivanti.com/s/article/KB-CVE-2023-46805-Authentication-Bypass-CVE-2024-21887-Command-Injection-for-Ivanti-Connect-Secure-and-Ivanti-Policy-Secure-Gateways?language=en_US",
+   "due": "2024-01-22",
    "vendor": "Ivanti",
    "product": "Connect Secure and Policy Secure",
    "added": "2024-01-10",
@@ -17101,6 +17212,9 @@
   },
   {
    "cve": "CVE-2023-46805",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2023-46805",
+   "advisory": "https://forums.ivanti.com/s/article/KB-CVE-2023-46805-Authentication-Bypass-CVE-2024-21887-Command-Injection-for-Ivanti-Connect-Secure-and-Ivanti-Policy-Secure-Gateways?language=en_US",
+   "due": "2024-01-22",
    "vendor": "Ivanti",
    "product": "Connect Secure and Policy Secure",
    "added": "2024-01-10",
@@ -17112,6 +17226,9 @@
   },
   {
    "cve": "CVE-2023-29357",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2023-29357",
+   "advisory": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-29357",
+   "due": "2024-01-31",
    "vendor": "Microsoft",
    "product": "SharePoint Server",
    "added": "2024-01-10",
@@ -17123,6 +17240,9 @@
   },
   {
    "cve": "CVE-2023-36847",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2023-36847",
+   "advisory": "https://supportportal.juniper.net/s/article/2023-08-Out-of-Cycle-Security-Bulletin-Junos-OS-SRX-Series-and-EX-Series-Multiple-vulnerabilities-in-J-Web-can-be-combined-to-allow-a-preAuth-Remote-Code-Execution?language=en_US",
+   "due": "2023-11-17",
    "vendor": "Juniper",
    "product": "Junos OS",
    "added": "2023-11-13",
@@ -17134,6 +17254,9 @@
   },
   {
    "cve": "CVE-2023-36846",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2023-36846",
+   "advisory": "https://supportportal.juniper.net/s/article/2023-08-Out-of-Cycle-Security-Bulletin-Junos-OS-SRX-Series-and-EX-Series-Multiple-vulnerabilities-in-J-Web-can-be-combined-to-allow-a-preAuth-Remote-Code-Execution?language=en_US",
+   "due": "2023-11-17",
    "vendor": "Juniper",
    "product": "Junos OS",
    "added": "2023-11-13",
@@ -17145,6 +17268,9 @@
   },
   {
    "cve": "CVE-2023-36845",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2023-36845",
+   "advisory": "https://supportportal.juniper.net/s/article/2023-08-Out-of-Cycle-Security-Bulletin-Junos-OS-SRX-Series-and-EX-Series-Multiple-vulnerabilities-in-J-Web-can-be-combined-to-allow-a-preAuth-Remote-Code-Execution?language=en_US",
+   "due": "2023-11-17",
    "vendor": "Juniper",
    "product": "Junos OS",
    "added": "2023-11-13",
@@ -17156,6 +17282,9 @@
   },
   {
    "cve": "CVE-2023-36844",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2023-36844",
+   "advisory": "https://supportportal.juniper.net/s/article/2023-08-Out-of-Cycle-Security-Bulletin-Junos-OS-SRX-Series-and-EX-Series-Multiple-vulnerabilities-in-J-Web-can-be-combined-to-allow-a-preAuth-Remote-Code-Execution?language=en_US",
+   "due": "2023-11-17",
    "vendor": "Juniper",
    "product": "Junos OS",
    "added": "2023-11-13",
@@ -17167,6 +17296,9 @@
   },
   {
    "cve": "CVE-2023-22518",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2023-22518",
+   "advisory": "https://confluence.atlassian.com/security/cve-2023-22518-improper-authorization-vulnerability-in-confluence-data-center-and-server-1311473907.html",
+   "due": "2023-11-28",
    "vendor": "Atlassian",
    "product": "Confluence Data Center and Server",
    "added": "2023-11-07",
@@ -17178,6 +17310,9 @@
   },
   {
    "cve": "CVE-2023-46747",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2023-46747",
+   "advisory": "https://my.f5.com/manage/s/article/K000137353",
+   "due": "2023-11-21",
    "vendor": "F5",
    "product": "BIG-IP Configuration Utility",
    "added": "2023-10-31",
@@ -17189,6 +17324,9 @@
   },
   {
    "cve": "CVE-2023-20198",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2023-20198",
+   "advisory": "https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-dublin-17121/221128-software-fix-availability-for-cisco-ios.html",
+   "due": "2023-10-20",
    "vendor": "Cisco",
    "product": "IOS XE Web UI",
    "added": "2023-10-16",
@@ -17200,6 +17338,9 @@
   },
   {
    "cve": "CVE-2023-40044",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2023-40044",
+   "advisory": "https://community.progress.com/s/article/WS-FTP-Server-Critical-Vulnerability-September-2023",
+   "due": "2023-10-26",
    "vendor": "Progress",
    "product": "WS_FTP Server",
    "added": "2023-10-05",
@@ -17211,6 +17352,9 @@
   },
   {
    "cve": "CVE-2023-42793",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2023-42793",
+   "advisory": "https://blog.jetbrains.com/teamcity/2023/09/critical-security-issue-affecting-teamcity-on-premises-update-to-2023-05-4-now/",
+   "due": "2023-10-25",
    "vendor": "JetBrains",
    "product": "TeamCity",
    "added": "2023-10-04",
@@ -17222,6 +17366,9 @@
   },
   {
    "cve": "CVE-2023-38831",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2023-38831",
+   "advisory": "",
+   "due": "2023-09-14",
    "vendor": "RARLAB",
    "product": "WinRAR",
    "added": "2023-08-24",
@@ -17235,6 +17382,9 @@
   },
   {
    "cve": "CVE-2023-24489",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2023-24489",
+   "advisory": "https://support.citrix.com/article/CTX559517/sharefile-storagezones-controller-security-update-for-cve202324489",
+   "due": "2023-09-06",
    "vendor": "Citrix",
    "product": "Content Collaboration",
    "added": "2023-08-16",
@@ -17246,6 +17396,9 @@
   },
   {
    "cve": "CVE-2023-35078",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2023-35078",
+   "advisory": "https://forums.ivanti.com/s/article/CVE-2023-35078-Remote-unauthenticated-API-access-vulnerability?language=en_US",
+   "due": "2023-08-15",
    "vendor": "Ivanti",
    "product": "Endpoint Manager Mobile (EPMM)",
    "added": "2023-07-25",
@@ -17257,6 +17410,9 @@
   },
   {
    "cve": "CVE-2023-29298",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2023-29298",
+   "advisory": "https://helpx.adobe.com/security/products/coldfusion/apsb23-40.html",
+   "due": "2023-08-10",
    "vendor": "Adobe",
    "product": "ColdFusion",
    "added": "2023-07-20",
@@ -17268,6 +17424,9 @@
   },
   {
    "cve": "CVE-2023-3519",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2023-3519",
+   "advisory": "https://support.citrix.com/article/CTX561482/citrix-adc-and-citrix-gateway-security-bulletin-for-cve20233519-cve20233466-cve20233467",
+   "due": "2023-08-09",
    "vendor": "Citrix",
    "product": "NetScaler ADC and NetScaler Gateway",
    "added": "2023-07-19",
@@ -17279,6 +17438,9 @@
   },
   {
    "cve": "CVE-2023-20867",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2023-20867",
+   "advisory": "https://www.vmware.com/security/advisories/VMSA-2023-0013.html",
+   "due": "2023-07-14",
    "vendor": "VMware",
    "product": "Tools",
    "added": "2023-06-23",
@@ -17292,6 +17454,9 @@
   },
   {
    "cve": "CVE-2023-20887",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2023-20887",
+   "advisory": "https://www.vmware.com/security/advisories/VMSA-2023-0012.html",
+   "due": "2023-07-13",
    "vendor": "VMware",
    "product": "Aria Operations for Networks",
    "added": "2023-06-22",
@@ -17303,6 +17468,9 @@
   },
   {
    "cve": "CVE-2023-26360",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2023-26360",
+   "advisory": "https://helpx.adobe.com/security/products/coldfusion/apsb23-25.html",
+   "due": "2023-04-05",
    "vendor": "Adobe",
    "product": "ColdFusion",
    "added": "2023-03-15",
@@ -17314,6 +17482,9 @@
   },
   {
    "cve": "CVE-2023-23397",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2023-23397",
+   "advisory": "https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2023-23397,",
+   "due": "2023-04-04",
    "vendor": "Microsoft",
    "product": "Office",
    "added": "2023-03-14",
@@ -17328,6 +17499,9 @@
   },
   {
    "cve": "CVE-2022-40684",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2022-40684",
+   "advisory": "https://www.fortiguard.com/psirt/FG-IR-22-377",
+   "due": "2022-11-01",
    "vendor": "Fortinet",
    "product": "Multiple Products",
    "added": "2022-10-11",
@@ -17339,6 +17513,9 @@
   },
   {
    "cve": "CVE-2022-41082",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2022-41082",
+   "advisory": "https://msrc-blog.microsoft.com/2022/09/29/customer-guidance-for-reported-zero-day-vulnerabilities-in-microsoft-exchange-server/",
+   "due": "2022-10-21",
    "vendor": "Microsoft",
    "product": "Exchange Server",
    "added": "2022-09-30",
@@ -17350,6 +17527,9 @@
   },
   {
    "cve": "CVE-2022-41040",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2022-41040",
+   "advisory": "https://msrc-blog.microsoft.com/2022/09/29/customer-guidance-for-reported-zero-day-vulnerabilities-in-microsoft-exchange-server/",
+   "due": "2022-10-21",
    "vendor": "Microsoft",
    "product": "Exchange Server",
    "added": "2022-09-30",
@@ -17361,6 +17541,9 @@
   },
   {
    "cve": "CVE-2021-4034",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2021-4034",
+   "advisory": "",
+   "due": "2022-07-18",
    "vendor": "Red Hat",
    "product": "Polkit",
    "added": "2022-06-27",
@@ -17372,6 +17555,9 @@
   },
   {
    "cve": "CVE-2022-30190",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2022-30190",
+   "advisory": "",
+   "due": "2022-07-05",
    "vendor": "Microsoft",
    "product": "Windows",
    "added": "2022-06-14",
@@ -17385,6 +17571,9 @@
   },
   {
    "cve": "CVE-2022-26134",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2022-26134",
+   "advisory": "",
+   "due": "2022-06-06",
    "vendor": "Atlassian",
    "product": "Confluence Server/Data Center",
    "added": "2022-06-02",
@@ -17396,6 +17585,9 @@
   },
   {
    "cve": "CVE-2022-1388",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2022-1388",
+   "advisory": "",
+   "due": "2022-05-31",
    "vendor": "F5",
    "product": "BIG-IP",
    "added": "2022-05-10",
@@ -17407,6 +17599,9 @@
   },
   {
    "cve": "CVE-2022-22954",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2022-22954",
+   "advisory": "",
+   "due": "2022-05-05",
    "vendor": "VMware",
    "product": "Workspace ONE Access and Identity Manager",
    "added": "2022-04-14",
@@ -17418,6 +17613,9 @@
   },
   {
    "cve": "CVE-2021-42287",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2021-42287",
+   "advisory": "",
+   "due": "2022-05-02",
    "vendor": "Microsoft",
    "product": "Active Directory",
    "added": "2022-04-11",
@@ -17430,6 +17628,9 @@
   },
   {
    "cve": "CVE-2021-42278",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2021-42278",
+   "advisory": "",
+   "due": "2022-05-02",
    "vendor": "Microsoft",
    "product": "Active Directory",
    "added": "2022-04-11",
@@ -17442,6 +17643,9 @@
   },
   {
    "cve": "CVE-2021-31166",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2021-31166",
+   "advisory": "",
+   "due": "2022-04-27",
    "vendor": "Microsoft",
    "product": "HTTP Protocol Stack",
    "added": "2022-04-06",
@@ -17455,6 +17659,9 @@
   },
   {
    "cve": "CVE-2022-22965",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2022-22965",
+   "advisory": "",
+   "due": "2022-04-25",
    "vendor": "VMware",
    "product": "Spring Framework",
    "added": "2022-04-04",
@@ -17467,6 +17674,9 @@
   },
   {
    "cve": "CVE-2022-0543",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2022-0543",
+   "advisory": "",
+   "due": "2022-04-18",
    "vendor": "Redis",
    "product": "Debian-specific Redis Servers",
    "added": "2022-03-28",
@@ -17478,6 +17688,9 @@
   },
   {
    "cve": "CVE-2021-41379",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2021-41379",
+   "advisory": "",
+   "due": "2022-03-17",
    "vendor": "Microsoft",
    "product": "Windows",
    "added": "2022-03-03",
@@ -17489,6 +17702,9 @@
   },
   {
    "cve": "CVE-2021-36934",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2021-36934",
+   "advisory": "",
+   "due": "2022-02-24",
    "vendor": "Microsoft",
    "product": "Windows",
    "added": "2022-02-10",
@@ -17501,6 +17717,9 @@
   },
   {
    "cve": "CVE-2021-44228",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2021-44228",
+   "advisory": "",
+   "due": "2021-12-24",
    "vendor": "Apache",
    "product": "Log4j2",
    "added": "2021-12-10",
@@ -17520,6 +17739,9 @@
   },
   {
    "cve": "CVE-2021-40444",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2021-40444",
+   "advisory": "",
+   "due": "2021-11-17",
    "vendor": "Microsoft",
    "product": "MSHTML",
    "added": "2021-11-03",
@@ -17536,6 +17758,9 @@
   },
   {
    "cve": "CVE-2021-36942",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2021-36942",
+   "advisory": "",
+   "due": "2021-11-17",
    "vendor": "Microsoft",
    "product": "Windows",
    "added": "2021-11-03",
@@ -17549,6 +17774,9 @@
   },
   {
    "cve": "CVE-2021-34527",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2021-34527",
+   "advisory": "",
+   "due": "2022-05-03",
    "vendor": "Microsoft",
    "product": "Windows",
    "added": "2021-11-03",
@@ -17567,6 +17795,9 @@
   },
   {
    "cve": "CVE-2021-34523",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2021-34523",
+   "advisory": "",
+   "due": "2021-11-17",
    "vendor": "Microsoft",
    "product": "Exchange Server",
    "added": "2021-11-03",
@@ -17578,6 +17809,9 @@
   },
   {
    "cve": "CVE-2021-34473",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2021-34473",
+   "advisory": "",
+   "due": "2021-11-17",
    "vendor": "Microsoft",
    "product": "Exchange Server",
    "added": "2021-11-03",
@@ -17589,6 +17823,9 @@
   },
   {
    "cve": "CVE-2021-31207",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2021-31207",
+   "advisory": "",
+   "due": "2021-11-17",
    "vendor": "Microsoft",
    "product": "Exchange Server",
    "added": "2021-11-03",
@@ -17600,6 +17837,9 @@
   },
   {
    "cve": "CVE-2020-1472",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2020-1472",
+   "advisory": "",
+   "due": "2022-05-03",
    "vendor": "Microsoft",
    "product": "Netlogon",
    "added": "2021-11-03",
@@ -17611,6 +17851,9 @@
   },
   {
    "cve": "CVE-2018-0171",
+   "nvd": "https://nvd.nist.gov/vuln/detail/CVE-2018-0171",
+   "advisory": "",
+   "due": "2022-05-03",
    "vendor": "Cisco",
    "product": "IOS and IOS XE",
    "added": "2021-11-03",
@@ -17829,11 +18072,11 @@
    "rules": 1
   },
   {
-   "name": "Windows Event Log System 4720",
+   "name": "Windows Event Log System 4726",
    "rules": 1
   },
   {
-   "name": "Windows Event Log System 4726",
+   "name": "Windows Event Log System 4720",
    "rules": 1
   },
   {
@@ -17884,12 +18127,12 @@
    "cost": "Built in",
    "investigate": "What ran, when, under which account, with what arguments, and which process started it. The backbone of any host timeline.",
    "starter": true,
-   "retention": "Kept only in the local Security log, which overwrites its oldest events when full. The default maximum size is reported as 20,480 KB, which a busy system can fill quickly. Forward events off the host or raise the size.",
+   "retention": "Kept only in the local Security log, which overwrites its oldest events when full. Microsoft documents a 20 MB default maximum size, which a busy system can fill quickly. Forward events off the host or raise the size.",
    "verification": {
-    "status": "partly",
+    "status": "checked",
     "date": "2026-12-26",
-    "confirmed": "Both policy names and paths, event 4688, that the command line field is empty without the second setting, and that command lines are logged in plain text.",
-    "not_confirmed": "The auditpol verification command. The default log size comes from a secondary source.",
+    "confirmed": "Both policy names and paths, event 4688, that the command line field is empty without the second setting, that command lines are logged in plain text, the auditpol syntax, and the 20 MB default log size.",
+    "not_confirmed": "",
     "sources": [
      {
       "title": "Microsoft: Command line process auditing",
@@ -17900,8 +18143,12 @@
       "url": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-auditsettings"
      },
      {
-      "title": "CIS benchmark text on the default Security log size (via Tenable; secondary source)",
-      "url": "https://www.tenable.com/audits/items/CIS_MS_SERVER_2016_Level_1_v1.4.0.audit:2e177dbd3abca832437e0d76c7b19d1b"
+      "title": "Microsoft: Event Log policy settings (default maximum log size)",
+      "url": "https://learn.microsoft.com/id-id/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd349798(v=ws.10)"
+     },
+     {
+      "title": "Microsoft: auditpol get",
+      "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/auditpol-get"
      }
     ]
    },
@@ -18079,7 +18326,7 @@
    "cost": "Built in",
    "investigate": "The actual script content that ran, including code that was obfuscated or downloaded and never saved to disk.",
    "starter": true,
-   "retention": "Kept only in the local PowerShell Operational log. Its default size was not checked.",
+   "retention": "Kept only in the local PowerShell Operational log, which overwrites when full. A community source reports a 15 MB default; Microsoft's figure was not found.",
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
@@ -18235,20 +18482,24 @@
    "cost": "Built in",
    "investigate": "Who created, enabled or changed an account, who was added to a privileged group, and when.",
    "starter": true,
-   "retention": "Kept only in the local Security log, which overwrites its oldest events when full. The default maximum size is reported as 20,480 KB, which a busy system can fill quickly. Forward events off the host or raise the size.",
+   "retention": "Kept only in the local Security log, which overwrites its oldest events when full. Microsoft documents a 20 MB default maximum size, which a busy system can fill quickly. Forward events off the host or raise the size.",
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
-    "confirmed": "Events 4720, 4726 and 4738 belong to Audit User Account Management, and group membership events such as 4728 and 4732 to Audit Security Group Management.",
-    "not_confirmed": "The computer account events and the auditpol verification command. The default log size comes from a secondary source.",
+    "confirmed": "Events 4720, 4726 and 4738 belong to Audit User Account Management, and group membership events such as 4728 and 4732 to Audit Security Group Management. The auditpol syntax and the 20 MB default log size.",
+    "not_confirmed": "That 4741 and 4742 belong to Audit Computer Account Management (secondary source only).",
     "sources": [
      {
       "title": "Microsoft: Audit User Account Management",
       "url": "https://learn.microsoft.com/windows/security/threat-protection/auditing/audit-user-account-management"
      },
      {
-      "title": "CIS benchmark text on the default Security log size (via Tenable; secondary source)",
-      "url": "https://www.tenable.com/audits/items/CIS_MS_SERVER_2016_Level_1_v1.4.0.audit:2e177dbd3abca832437e0d76c7b19d1b"
+      "title": "Microsoft: Event Log policy settings (default maximum log size)",
+      "url": "https://learn.microsoft.com/id-id/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd349798(v=ws.10)"
+     },
+     {
+      "title": "Microsoft: auditpol get",
+      "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/auditpol-get"
      }
     ]
    },
@@ -18405,20 +18656,24 @@
    "cost": "Built in",
    "investigate": "Exactly which directory attribute or Group Policy object changed, the old and new values, and who changed it.",
    "starter": false,
-   "retention": "Kept only in the local Security log, which overwrites its oldest events when full. The default maximum size is reported as 20,480 KB, which a busy system can fill quickly. Forward events off the host or raise the size.",
+   "retention": "Kept only in the local Security log, which overwrites its oldest events when full. Microsoft documents a 20 MB default maximum size, which a busy system can fill quickly. Forward events off the host or raise the size.",
    "verification": {
-    "status": "partly",
+    "status": "checked",
     "date": "2026-12-26",
-    "confirmed": "Events 5136, 5137 and 5141 belong to Audit Directory Service Changes, 4662 to Audit Directory Service Access, events need SACLs on the objects, and the subcategory applies only on domain controllers.",
-    "not_confirmed": "The default log size comes from a secondary source.",
+    "confirmed": "Events 5136, 5137 and 5141 belong to Audit Directory Service Changes, 4662 to Audit Directory Service Access, events need SACLs on the objects, and the subcategory applies only on domain controllers. The 20 MB default log size.",
+    "not_confirmed": "",
     "sources": [
      {
       "title": "Microsoft: Audit Directory Service Changes",
       "url": "https://learn.microsoft.com/windows/security/threat-protection/auditing/audit-directory-service-changes"
      },
      {
-      "title": "CIS benchmark text on the default Security log size (via Tenable; secondary source)",
-      "url": "https://www.tenable.com/audits/items/CIS_MS_SERVER_2016_Level_1_v1.4.0.audit:2e177dbd3abca832437e0d76c7b19d1b"
+      "title": "Microsoft: Event Log policy settings (default maximum log size)",
+      "url": "https://learn.microsoft.com/id-id/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd349798(v=ws.10)"
+     },
+     {
+      "title": "Microsoft: auditpol get",
+      "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/auditpol-get"
      }
     ]
    },
@@ -18541,13 +18796,22 @@
    "cost": "Built in",
    "investigate": "Which services were installed or reconfigured, with the binary path, which often names the attacker's tool.",
    "starter": true,
-   "retention": "",
+   "retention": "Kept only in the local System log, which overwrites its oldest events when full. Microsoft documents a 20 MB default maximum size. Forward events off the host.",
    "verification": {
-    "status": "not",
-    "date": "",
-    "confirmed": "",
-    "not_confirmed": "",
-    "sources": []
+    "status": "partly",
+    "date": "2026-12-26",
+    "confirmed": "Events 7036 and 7040 come from the Service Control Manager in the System log (third-party documentation).",
+    "not_confirmed": "No Microsoft page was found for event 7045 or for these events being on by default; the event meanings come from third-party sources.",
+    "sources": [
+     {
+      "title": "Logpoint: Windows event log collection (secondary source)",
+      "url": "https://docs.logpoint.com/integrations-1/microsoft/windows/windows-event-log-collection"
+     },
+     {
+      "title": "Microsoft: Event Log policy settings (default maximum log size)",
+      "url": "https://learn.microsoft.com/id-id/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd349798(v=ws.10)"
+     }
+    ]
    },
    "cis": [
     {
@@ -18631,7 +18895,7 @@
    "priority": 1,
    "name": "Audit policy change and log clearing (1100, 1102, 4703, 4719)",
    "environment": "Windows endpoints and servers",
-   "turn_on": "Nothing to enable for the two key events: 1102 (Security log cleared) and 4719 (audit policy changed) are logged regardless of audit policy. Forward the Security log.",
+   "turn_on": "Nothing to enable for the two key events: 1102 (Security log cleared) and 4719 (audit policy changed) are logged regardless of audit policy. Event 4703 needs Policy Change > Audit Authorization Policy Change, which Microsoft warns can be noisy. Forward the Security log.",
    "verify": "Clear the Security log on a test host and confirm event 1102 arrives.",
    "why": "Few rules but high signal: an attacker covering tracks.",
    "volume": "Low",
@@ -18639,12 +18903,12 @@
    "cost": "Built in",
    "investigate": "Whether and when logging was switched off or logs were cleared, and by which account. Marks the gap in every other timeline.",
    "starter": true,
-   "retention": "Kept only in the local Security log, which overwrites its oldest events when full. The default maximum size is reported as 20,480 KB, which a busy system can fill quickly. Forward events off the host or raise the size.",
+   "retention": "Kept only in the local Security log, which overwrites its oldest events when full. Microsoft documents a 20 MB default maximum size, which a busy system can fill quickly. Forward events off the host or raise the size.",
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
-    "confirmed": "Event 1102 is generated every time the Security log is cleared, and event 4719 is always logged regardless of the Audit Policy Change setting.",
-    "not_confirmed": "Events 1100 and 4703 and the settings that produce them. The default log size comes from a secondary source.",
+    "confirmed": "Event 1102 is generated every time the Security log is cleared, and event 4719 is always logged regardless of the Audit Policy Change setting. Event 4703 belongs to Audit Authorization Policy Change. The 20 MB default log size.",
+    "not_confirmed": "Event 1100 and what produces it.",
     "sources": [
      {
       "title": "Microsoft: Event 4719",
@@ -18655,8 +18919,16 @@
       "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102"
      },
      {
-      "title": "CIS benchmark text on the default Security log size (via Tenable; secondary source)",
-      "url": "https://www.tenable.com/audits/items/CIS_MS_SERVER_2016_Level_1_v1.4.0.audit:2e177dbd3abca832437e0d76c7b19d1b"
+      "title": "Microsoft: Event Log policy settings (default maximum log size)",
+      "url": "https://learn.microsoft.com/id-id/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd349798(v=ws.10)"
+     },
+     {
+      "title": "Microsoft: auditpol get",
+      "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/auditpol-get"
+     },
+     {
+      "title": "Microsoft: Event 4703",
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4703"
      }
     ]
    },
@@ -19405,12 +19677,12 @@
    "cost": "Built in",
    "investigate": "Who logged on to what, from where, by which logon type, and what failed. Needed to trace lateral movement and scope compromised accounts.",
    "starter": true,
-   "retention": "Kept only in the local Security log, which overwrites its oldest events when full. The default maximum size is reported as 20,480 KB, which a busy system can fill quickly. Forward events off the host or raise the size.",
+   "retention": "Kept only in the local Security log, which overwrites its oldest events when full. Microsoft documents a 20 MB default maximum size, which a busy system can fill quickly. Forward events off the host or raise the size.",
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
-    "confirmed": "Events 4624, 4625 and 4648 belong to Audit Logon, and 4776 to Audit Credential Validation, which records NTLM credential checks.",
-    "not_confirmed": "That 4672 belongs to Audit Special Logon (secondary sources only) and the auditpol verification command. The default log size comes from a secondary source.",
+    "confirmed": "Events 4624, 4625 and 4648 belong to Audit Logon, and 4776 to Audit Credential Validation, which records NTLM credential checks. The auditpol syntax and the 20 MB default log size.",
+    "not_confirmed": "That 4672 belongs to Audit Special Logon: Microsoft's description of that subcategory matches, but the event-to-subcategory link was found only in a third-party table.",
     "sources": [
      {
       "title": "Microsoft: Audit Logon",
@@ -19421,8 +19693,16 @@
       "url": "https://learn.microsoft.com/windows/security/threat-protection/auditing/audit-credential-validation"
      },
      {
-      "title": "CIS benchmark text on the default Security log size (via Tenable; secondary source)",
-      "url": "https://www.tenable.com/audits/items/CIS_MS_SERVER_2016_Level_1_v1.4.0.audit:2e177dbd3abca832437e0d76c7b19d1b"
+      "title": "Microsoft: Event Log policy settings (default maximum log size)",
+      "url": "https://learn.microsoft.com/id-id/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd349798(v=ws.10)"
+     },
+     {
+      "title": "Microsoft: auditpol get",
+      "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/auditpol-get"
+     },
+     {
+      "title": "Palo Alto Networks: Windows security auditing event table (secondary source for 4672)",
+      "url": "https://cortex-docs.paloaltonetworks.com/cortex-xdr/reference-and-developer-docs/microsoft-windows-security-auditing-setup/enable-security-auditing-event-ids/set-up-local-machine-security-auditing-with-gpo"
      }
     ]
    },
@@ -19503,21 +19783,34 @@
    "priority": 2,
    "name": "Sysmon process creation (Event ID 1)",
    "environment": "Windows endpoints and servers",
-   "turn_on": "Deploy Sysmon with a maintained configuration. Splunk's own notes point to the SwiftOnSecurity sysmon-config baseline.",
-   "verify": "Run sysmon -c to print the active configuration. Check Microsoft-Windows-Sysmon/Operational for Event ID 1.",
+   "turn_on": "Deploy Sysmon with a maintained configuration. It is available as the Sysinternals download and, from February 2026, as a built-in optional feature on Windows 11 that is off by default. Splunk's own notes point to the SwiftOnSecurity sysmon-config baseline.",
+   "verify": "Run sysmon -c to print the active configuration. Check Applications and Services Logs > Microsoft > Windows > Sysmon > Operational for Event ID 1.",
    "why": "Overlaps with 4688: most of these rules run on either. Sysmon adds file hashes and the parent command line.",
    "volume": "Medium",
    "effort": "Medium",
    "cost": "Free tool; needs deployment and upkeep",
    "investigate": "Everything 4688 gives plus file hashes and the parent command line, which let you match known malware and rebuild process trees.",
    "starter": false,
-   "retention": "",
+   "retention": "Kept only in the local Sysmon Operational log, which overwrites when full. Its default size was not checked. Forward events off the host.",
    "verification": {
-    "status": "not",
-    "date": "",
-    "confirmed": "",
+    "status": "checked",
+    "date": "2026-12-26",
+    "confirmed": "Event ID 1 and what it records, that sysmon -c prints the active configuration, the log location, and the built-in Windows 11 option.",
     "not_confirmed": "",
-    "sources": []
+    "sources": [
+     {
+      "title": "Microsoft: Sysmon (Sysinternals)",
+      "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"
+     },
+     {
+      "title": "Microsoft: sysmon command",
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sysmon"
+     },
+     {
+      "title": "Microsoft: How to enable built-in Sysmon",
+      "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/how-to-enable-sysmon"
+     }
+    ]
    },
    "cis": [
     {
@@ -19700,13 +19993,18 @@
    "cost": "Free tool; needs deployment and upkeep",
    "investigate": "Which process set which registry value, used to find persistence and disabled security controls.",
    "starter": false,
-   "retention": "",
+   "retention": "Kept only in the local Sysmon Operational log, which overwrites when full. Its default size was not checked. Forward events off the host.",
    "verification": {
-    "status": "not",
-    "date": "",
-    "confirmed": "",
+    "status": "checked",
+    "date": "2026-12-26",
+    "confirmed": "Event IDs 12 (object create and delete), 13 (value set) and 14 (key and value rename), and the log location.",
     "not_confirmed": "",
-    "sources": []
+    "sources": [
+     {
+      "title": "Microsoft: Sysmon (Sysinternals)",
+      "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"
+     }
+    ]
    },
    "cis": [
     {
@@ -19823,13 +20121,18 @@
    "cost": "Free tool; needs deployment and upkeep",
    "investigate": "Which process wrote or deleted which file, and when. Shows payload drops, staging and clean-up.",
    "starter": false,
-   "retention": "",
+   "retention": "Kept only in the local Sysmon Operational log, which overwrites when full. Its default size was not checked. Forward events off the host.",
    "verification": {
-    "status": "not",
-    "date": "",
-    "confirmed": "",
+    "status": "checked",
+    "date": "2026-12-26",
+    "confirmed": "Event IDs 11 (FileCreate), 15 (FileCreateStreamHash), 23 (FileDelete archived) and 26 (FileDeleteDetected), and the log location.",
     "not_confirmed": "",
-    "sources": []
+    "sources": [
+     {
+      "title": "Microsoft: Sysmon (Sysinternals)",
+      "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"
+     }
+    ]
    },
    "cis": [
     {
@@ -19972,13 +20275,30 @@
    "cost": "Built in",
    "investigate": "Which account requested tickets for which service, from which address, and with what encryption type.",
    "starter": false,
-   "retention": "",
+   "retention": "Kept only in the local Security log, which overwrites its oldest events when full. Microsoft documents a 20 MB default maximum size, which a busy system can fill quickly. Forward events off the host or raise the size.",
    "verification": {
-    "status": "not",
-    "date": "",
-    "confirmed": "",
+    "status": "checked",
+    "date": "2026-12-26",
+    "confirmed": "Events 4768 and 4771 belong to Audit Kerberos Authentication Service and 4769 to Audit Kerberos Service Ticket Operations, both only meaningful on domain controllers, with high to very high volume. The auditpol syntax.",
     "not_confirmed": "",
-    "sources": []
+    "sources": [
+     {
+      "title": "Microsoft: Event 4768",
+      "url": "https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4768"
+     },
+     {
+      "title": "Microsoft: Event 4769",
+      "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4769"
+     },
+     {
+      "title": "Microsoft: auditpol get",
+      "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/auditpol-get"
+     },
+     {
+      "title": "Microsoft: Event Log policy settings (default maximum log size)",
+      "url": "https://learn.microsoft.com/id-id/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd349798(v=ws.10)"
+     }
+    ]
    },
    "cis": [
     {
@@ -20086,13 +20406,22 @@
    "cost": "Built in",
    "investigate": "Task name, command and creator for every scheduled task created or changed.",
    "starter": false,
-   "retention": "",
+   "retention": "Kept only in the local Security log, which overwrites its oldest events when full. Microsoft documents a 20 MB default maximum size, which a busy system can fill quickly. Forward events off the host or raise the size.",
    "verification": {
-    "status": "not",
-    "date": "",
-    "confirmed": "",
+    "status": "checked",
+    "date": "2026-12-26",
+    "confirmed": "Events 4698 to 4702 belong to Audit Other Object Access Events, which Microsoft rates as low volume.",
     "not_confirmed": "",
-    "sources": []
+    "sources": [
+     {
+      "title": "Microsoft: Audit Other Object Access Events",
+      "url": "https://learn.microsoft.com/windows/security/threat-protection/auditing/audit-other-object-access-events"
+     },
+     {
+      "title": "Microsoft: Event Log policy settings (default maximum log size)",
+      "url": "https://learn.microsoft.com/id-id/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd349798(v=ws.10)"
+     }
+    ]
    },
    "cis": [
     {
@@ -21637,7 +21966,7 @@
    "priority": 3,
    "name": "Sysmon network and DNS (IDs 3, 22)",
    "environment": "Windows endpoints and servers",
-   "turn_on": "Include network connection and DNS query rules in the Sysmon configuration, with tight filters.",
+   "turn_on": "Include network connection and DNS query rules in the Sysmon configuration, with tight filters. Network connection logging is disabled by default.",
    "verify": "Resolve a test domain and confirm Event ID 22.",
    "why": "Command-and-control and DNS-based rules. Filter carefully because volume is high.",
    "volume": "High",
@@ -21645,13 +21974,18 @@
    "cost": "Free tool; needs deployment and upkeep",
    "investigate": "Which process made which network connection or DNS lookup. Links a suspicious address back to the program responsible.",
    "starter": false,
-   "retention": "",
+   "retention": "Kept only in the local Sysmon Operational log, which overwrites when full. Its default size was not checked. Forward events off the host.",
    "verification": {
-    "status": "not",
-    "date": "",
-    "confirmed": "",
+    "status": "checked",
+    "date": "2026-12-26",
+    "confirmed": "Event IDs 3 (network connection) and 22 (DNS query), and that network connection logging is disabled by default.",
     "not_confirmed": "",
-    "sources": []
+    "sources": [
+     {
+      "title": "Microsoft: Sysmon (Sysinternals)",
+      "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"
+     }
+    ]
    },
    "cis": [
     {
@@ -21791,7 +22125,7 @@
    "priority": 3,
    "name": "Sysmon driver and image loads (IDs 6, 7)",
    "environment": "Windows endpoints and servers",
-   "turn_on": "Image load logging is off in many baseline configurations. Enable it with targeted include rules only.",
+   "turn_on": "Image load logging is disabled by default. Enable it with targeted include rules only, because logging every image load generates a very large volume.",
    "verify": "Confirm Event ID 7 appears for a monitored process.",
    "why": "DLL side-loading and vulnerable driver rules. Very high volume if unfiltered.",
    "volume": "High",
@@ -21799,13 +22133,18 @@
    "cost": "Free tool; needs deployment and upkeep",
    "investigate": "Which DLLs and drivers a process loaded, with hashes and signature status.",
    "starter": false,
-   "retention": "",
+   "retention": "Kept only in the local Sysmon Operational log, which overwrites when full. Its default size was not checked. Forward events off the host.",
    "verification": {
-    "status": "not",
-    "date": "",
-    "confirmed": "",
+    "status": "checked",
+    "date": "2026-12-26",
+    "confirmed": "Event IDs 6 (driver loaded) and 7 (image loaded), and that image load logging is disabled by default and generates significant volume.",
     "not_confirmed": "",
-    "sources": []
+    "sources": [
+     {
+      "title": "Microsoft: Sysmon (Sysinternals)",
+      "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"
+     }
+    ]
    },
    "cis": [
     {
@@ -21923,13 +22262,18 @@
    "cost": "Free tool; needs deployment and upkeep",
    "investigate": "Which process opened or injected into another, including reads of LSASS memory.",
    "starter": false,
-   "retention": "",
+   "retention": "Kept only in the local Sysmon Operational log, which overwrites when full. Its default size was not checked. Forward events off the host.",
    "verification": {
-    "status": "not",
-    "date": "",
-    "confirmed": "",
+    "status": "checked",
+    "date": "2026-12-26",
+    "confirmed": "Event IDs 8 (CreateRemoteThread), 10 (ProcessAccess), 17 (pipe created) and 18 (pipe connected), and the log location.",
     "not_confirmed": "",
-    "sources": []
+    "sources": [
+     {
+      "title": "Microsoft: Sysmon (Sysinternals)",
+      "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"
+     }
+    ]
    },
    "cis": [
     {
@@ -22032,13 +22376,22 @@
    "cost": "Built in",
    "investigate": "Who opened, changed or deleted specific audited files and folders.",
    "starter": false,
-   "retention": "",
+   "retention": "Kept only in the local Security log, which overwrites its oldest events when full. Microsoft documents a 20 MB default maximum size, which a busy system can fill quickly. Forward events off the host or raise the size.",
    "verification": {
-    "status": "not",
-    "date": "",
-    "confirmed": "",
+    "status": "checked",
+    "date": "2026-12-26",
+    "confirmed": "Event 4663 is produced by Audit File System (and the kernel object, registry and removable storage subcategories), only for objects whose SACL covers the access, and has no failure events.",
     "not_confirmed": "",
-    "sources": []
+    "sources": [
+     {
+      "title": "Microsoft: Event 4663",
+      "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4663"
+     },
+     {
+      "title": "Microsoft: Event Log policy settings (default maximum log size)",
+      "url": "https://learn.microsoft.com/id-id/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd349798(v=ws.10)"
+     }
+    ]
    },
    "cis": [
     {
@@ -22155,13 +22508,22 @@
    "cost": "Built in",
    "investigate": "Which account reached which file over a network share, and from which address.",
    "starter": false,
-   "retention": "",
+   "retention": "Kept only in the local Security log, which overwrites its oldest events when full. Microsoft documents a 20 MB default maximum size, which a busy system can fill quickly. Forward events off the host or raise the size.",
    "verification": {
-    "status": "not",
-    "date": "",
-    "confirmed": "",
-    "not_confirmed": "",
-    "sources": []
+    "status": "partly",
+    "date": "2026-12-26",
+    "confirmed": "Event 5145 belongs to Audit Detailed File Share and is generated on every access to a shared file or folder; Microsoft warns of high volume on domain controllers.",
+    "not_confirmed": "That 5140 is the event produced by Audit File Share.",
+    "sources": [
+     {
+      "title": "Microsoft: Event 5145",
+      "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-5145"
+     },
+     {
+      "title": "Microsoft: Event Log policy settings (default maximum log size)",
+      "url": "https://learn.microsoft.com/id-id/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd349798(v=ws.10)"
+     }
+    ]
    },
    "cis": [
     {
@@ -22264,21 +22626,30 @@
    "priority": 3,
    "name": "NTLM auditing (NTLM Operational 8004 to 8006)",
    "environment": "Active Directory",
-   "turn_on": "Security Options > Network security: Restrict NTLM: Audit NTLM authentication in this domain, and Audit Incoming NTLM Traffic.",
+   "turn_on": "Security Options: set Network security: Restrict NTLM: Audit NTLM authentication in this domain to Enable all, on domain controllers only. Set Audit Incoming NTLM Traffic and Outgoing NTLM traffic to remote servers (Audit all) on all computers.",
    "verify": "Check the Microsoft-Windows-NTLM/Operational log on a domain controller for event 8004.",
-   "why": "Few rules, but this is also the data needed before NTLM can be retired.",
+   "why": "Few rules, but this is also the data needed before NTLM can be retired. Windows 11 24H2 and Windows Server 2025 add richer NTLM audit events in the same log.",
    "volume": "Medium",
    "effort": "Low",
    "cost": "Built in",
    "investigate": "Which systems and accounts still authenticate with NTLM, and from where.",
    "starter": false,
-   "retention": "",
+   "retention": "Kept only in a local operational log, which overwrites when full. Its default size was not checked. Forward events off the host.",
    "verification": {
-    "status": "not",
-    "date": "",
-    "confirmed": "",
+    "status": "checked",
+    "date": "2026-12-26",
+    "confirmed": "The three Restrict NTLM audit settings and their values, that the domain setting belongs on domain controllers only, the NTLM Operational log location, and event 8004 on domain controllers.",
     "not_confirmed": "",
-    "sources": []
+    "sources": [
+     {
+      "title": "Microsoft: NTLM blocking and you (auditing methodology)",
+      "url": "https://techcommunity.microsoft.com/blog/askds/ntlm-blocking-and-you-application-analysis-and-auditing-methodologies-in-windows/397191"
+     },
+     {
+      "title": "Microsoft: NTLM auditing enhancements in Windows 11 24H2 and later",
+      "url": "https://support.microsoft.com/help/5064479"
+     }
+    ]
    },
    "cis": [
     {
@@ -22337,13 +22708,18 @@
    "cost": "Built in",
    "investigate": "What the antivirus detected, where, and whether it was blocked, plus any time protection was turned off.",
    "starter": false,
-   "retention": "",
+   "retention": "Kept only in a local operational log, which overwrites when full. Its default size was not checked. Forward events off the host.",
    "verification": {
-    "status": "not",
-    "date": "",
-    "confirmed": "",
-    "not_confirmed": "",
-    "sources": []
+    "status": "partly",
+    "date": "2026-12-26",
+    "confirmed": "The Windows Defender Operational log location, and event 5001 (real-time protection disabled).",
+    "not_confirmed": "That 1116 is the malware-detected event (third-party sources only) and the EICAR test step.",
+    "sources": [
+     {
+      "title": "Microsoft: Troubleshoot Microsoft Defender Antivirus (event log)",
+      "url": "https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus"
+     }
+    ]
    },
    "cis": [
     {
@@ -23560,13 +23936,22 @@
    "cost": "Built in",
    "investigate": "Each PowerShell command as it ran, with the values passed to it.",
    "starter": false,
-   "retention": "",
+   "retention": "Kept only in the local PowerShell Operational log, which overwrites when full. A community source reports a 15 MB default; Microsoft's figure was not found.",
    "verification": {
-    "status": "not",
-    "date": "",
-    "confirmed": "",
-    "not_confirmed": "",
-    "sources": []
+    "status": "partly",
+    "date": "2026-12-26",
+    "confirmed": "The Turn on Module Logging policy and the * module name, and that module logging records pipeline execution for the named modules.",
+    "not_confirmed": "That module logging writes event 4103 to the PowerShell Operational log (Elastic's documentation only, not Microsoft's).",
+    "sources": [
+     {
+      "title": "Microsoft: about_Logging_Windows",
+      "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging_windows"
+     },
+     {
+      "title": "Elastic: Winlogbeat PowerShell module (secondary source for 4103)",
+      "url": "https://www.elastic.co/guide/en/beats/winlogbeat/8.3/winlogbeat-module-powershell.html"
+     }
+    ]
    },
    "cis": [
     {
@@ -23606,5 +23991,32 @@
    "new_rules": 0,
    "new_cves": []
   }
- ]
+ ],
+ "retention": {
+  "note": "These are published minimums for particular audiences, not advice for your organisation. Legal, contractual and insurance requirements can be longer.",
+  "gap": "By default Entra ID keeps 7 or 30 days, CloudTrail event history keeps 90 days, and a Windows Security log at its default size can roll over far sooner, so meeting even the shortest benchmark usually needs export or forwarding.",
+  "benchmarks": [
+   {
+    "name": "CIS Controls v8.1, Safeguard 8.10",
+    "period": "At least 90 days",
+    "applies": "Any organisation following the CIS Controls",
+    "basis": "primary",
+    "url": "https://controls-assessment-specification.readthedocs.io/en/latest/control-8/control-8.10.html"
+   },
+   {
+    "name": "PCI DSS v4, Requirement 10.5.1",
+    "period": "At least 12 months, with the latest 3 months immediately available",
+    "applies": "Systems that store, process or transmit payment card data",
+    "basis": "secondary",
+    "url": "https://coralogix.com/guides/log-retention-best-practices/"
+   },
+   {
+    "name": "US OMB Memorandum M-26-14 (May 2026)",
+    "period": "6 months actively searchable and 12 months retrievable",
+    "applies": "US federal agencies. It replaced M-21-31, which asked for 12 months active plus 18 months cold storage and still appears in older contracts",
+    "basis": "secondary",
+    "url": "https://www.wiley.law/alert-OMB-Overhauls-Federal-Cyber-Logging-Requirements-Providing-Clarity-for-Private-Sector"
+   }
+  ]
+ }
 }

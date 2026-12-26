@@ -1,0 +1,20 @@
+# Published retention minimums. Each was checked on 2026-12-26 against the source listed.
+# "secondary" means the publisher's own text was not read; the figure comes from a third party quoting it.
+note: These are published minimums for particular audiences, not advice for your organisation. Legal, contractual and insurance requirements can be longer.
+gap: By default Entra ID keeps 7 or 30 days, CloudTrail event history keeps 90 days, and a Windows Security log at its default size can roll over far sooner, so meeting even the shortest benchmark usually needs export or forwarding.
+benchmarks:
+- name: CIS Controls v8.1, Safeguard 8.10
+  period: At least 90 days
+  applies: Any organisation following the CIS Controls
+  basis: primary
+  url: https://controls-assessment-specification.readthedocs.io/en/latest/control-8/control-8.10.html
+- name: PCI DSS v4, Requirement 10.5.1
+  period: At least 12 months, with the latest 3 months immediately available
+  applies: Systems that store, process or transmit payment card data
+  basis: secondary
+  url: https://coralogix.com/guides/log-retention-best-practices/
+- name: US OMB Memorandum M-26-14 (May 2026)
+  period: 6 months actively searchable and 12 months retrievable
+  applies: US federal agencies. It replaced M-21-31, which asked for 12 months active plus 18 months cold storage and still appears in older contracts
+  basis: secondary
+  url: https://www.wiley.law/alert-OMB-Overhauls-Federal-Cyber-Logging-Requirements-Providing-Clarity-for-Private-Sector

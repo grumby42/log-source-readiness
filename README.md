@@ -24,7 +24,9 @@ A starter set marks the sources that need no new agents or sensors. Searching a 
 |---|---|
 | `docs/index.html` | The public page (GitHub Pages, served from `/docs`) |
 | `docs/data.json` | Generated data the page reads |
+| `docs/rules.json` | Rule names and paths per log source, loaded on demand so each rule can link to its publisher's repository |
 | `docs/checklist.csv` | The same checklist as a spreadsheet-friendly file |
+| `config/retention.yml` | Published retention minimums, with sources |
 | `config/sources.yml` | The log source rows: guidance text and the pattern that matches source names |
 | `scripts/build.py` | The generator |
 | `.github/workflows/update.yml` | The scheduled update job |
@@ -71,4 +73,4 @@ Code and guidance text in this repository are released under the MIT licence. Th
 
 ## Credits
 
-Rule metadata comes from [Splunk Security Content](https://github.com/splunk/security_content) (Apache-2.0) and [Sigma](https://github.com/SigmaHQ/sigma) (Detection Rule License 1.1). No rule text is reproduced. Exploitation status comes from the [CISA KEV catalog](https://github.com/cisagov/kev-data). MITRE ATT&CK data comes from [attack-stix-data](https://github.com/mitre-attack/attack-stix-data). ATT&CK is a registered trademark of The MITRE Corporation.
+Rule metadata comes from [Splunk Security Content](https://github.com/splunk/security_content) (Apache-2.0) and [Sigma](https://github.com/SigmaHQ/sigma) (Detection Rule License 1.1). Rule names link to the publishers' repositories at the commit that was counted; no rule text is reproduced. Exploitation status comes from the [CISA KEV catalog](https://github.com/cisagov/kev-data). MITRE ATT&CK data comes from [attack-stix-data](https://github.com/mitre-attack/attack-stix-data). ATT&CK is a registered trademark of The MITRE Corporation.
