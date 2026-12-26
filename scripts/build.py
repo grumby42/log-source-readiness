@@ -82,13 +82,17 @@ def load_sigma(path):
             ids = set()
             event_ids(r.get("detection"), ids)
             techs = set()
+            cves = set()
             for t in r.get("tags") or []:
                 m = re.fullmatch(r"attack\.(t\d{4}(?:\.\d{3})?)", str(t).lower())
                 if m:
                     techs.add(m.group(1).upper())
+                m = re.fullmatch(r"cve\.(\d{4})[-.](\d{4,7})", str(t).lower())
+                if m:
+                    cves.add(f"CVE-{m.group(1)}-{m.group(2)}")
             rules.append({"title": str(r.get("title") or ""), "path": os.path.relpath(f, path).replace(os.sep, "/"),
                           "product": ls.get("product"), "category": ls.get("category"), "service": ls.get("service"),
-                          "level": str(r.get("level") or "").lower(), "event_ids": ids, "techniques": techs,
+                          "level": str(r.get("level") or "").lower(), "event_ids": ids, "techniques": techs, "cves": cves, "i": len(rules),
                           "date": str(r.get("date") or "")})
     return rules
 
@@ -156,6 +160,22 @@ def main():
         bad = {t for t in sr["techniques"] if t not in tech or tech[t]["retired"]}
         sigma_retired |= bad
         sr["techniques"] -= bad
+    for i, r in enumerate(prod):
+        r["_i"] = i
+    cve_index = collections.defaultdict(lambda: {"s": set(), "g": set()})
+    for r in prod:
+        for c in r.get("cve") or []:
+            cve_index[str(c)]["s"].add(r["_i"])
+    for sr in sigma_rules:
+        for c in sr["cves"]:
+            cve_index[c]["g"].add(sr["i"])
+
+    def exploited_entry(c):
+        k = kev[c]
+        return exploited.setdefault(c, {"cve": c, "nvd": "https://nvd.nist.gov/vuln/detail/" + c, "advisory": kev_links(k),
+                                        "due": k.get("dueDate"), "vendor": k.get("vendorProject"), "product": k.get("product"),
+                                        "added": k.get("dateAdded"), "ransomware": k.get("knownRansomwareCampaignUse"),
+                                        "sources": []})
     sigma_used = [False] * len(sigma_rules)
     kev, kev_meta = {}, {}
     if a.kev:
@@ -244,20 +264,13 @@ def main():
                 srules.append(sr)
                 sigma_used[i] = True
         stechs = {t for sr in srules for t in sr["techniques"]}
+        cves = sorted(set(cves) | {c for sr in srules for c in sr["cves"]})
         row_kev = []
         for c in cves:
             if c in kev:
-                k = kev[c]
                 row_kev.append(c)
-                e = exploited.setdefault(c, {"cve": c, "nvd": "https://nvd.nist.gov/vuln/detail/" + c, "advisory": kev_links(k),
-                                             "due": k.get("dueDate"), "vendor": k.get("vendorProject"), "product": k.get("product"),
-                                             "added": k.get("dateAdded"), "ransomware": k.get("knownRansomwareCampaignUse"),
-                                             "sources": [], "rules": set()})
-                e["sources"].append(src["name"])
-                e["rules"].update(r.get("id") or r.get("name") for r in rules if c in (r.get("cve") or []))
-        rule_index[src["id"]] = {
-            "splunk": sorted([r.get("name", ""), r["_path"], r.get("type", ""), ", ".join(r.get("cve") or [])] for r in rules),
-            "sigma": sorted([sr["title"], sr["path"], sr["level"]] for sr in srules)}
+                exploited_entry(c)["sources"].append(src["name"])
+        rule_index[src["id"]] = {"s": sorted(r["_i"] for r in rules), "g": sorted(sr["i"] for sr in srules)}
         order = [t for t in TACTIC_ORDER if t in tac] + sorted(t for t in tac if t not in TACTIC_ORDER)
         rows.append({
             "id": src["id"], "priority": src["priority"], "name": src["name"],
@@ -302,7 +315,8 @@ def main():
                 "starter_rules": sum(1 for r in rule_list if starter_idx & set(rule_rows.get(id(r), []))),
                 "no_row": sum(1 for r in rule_list if not rule_rows.get(id(r))),
                 "kev_cves": sorted({c for r in rule_list for c in (r.get("cve") or []) if c in kev}),
-                "sources": [[i, n, alert[i]] for i, n in per.most_common()]}
+                "sources": [[i, n, alert[i]] for i, n in per.most_common()],
+                "_idx": sorted(r["_i"] for r in rule_list)}
 
     by_story = collections.defaultdict(list)
     for r in prod:
@@ -337,9 +351,16 @@ def main():
         e.update(id=pk["id"], name=pk["name"], basis=basis)
         packs.append(e)
 
+    for c in cve_index:
+        if c in kev:
+            exploited_entry(c)
     exploited_list = sorted(exploited.values(), key=lambda e: (e["added"] or "", e["cve"]), reverse=True)
     for e in exploited_list:
-        e["rules"] = len(e["rules"])
+        e["splunk_rules"] = len(cve_index[e["cve"]]["s"])
+        e["sigma_rules"] = len(cve_index[e["cve"]]["g"])
+        e["rules"] = e["splunk_rules"] + e["sigma_rules"]
+    pack_index = {p_["id"]: p_.pop("_idx") for p_ in packs}
+    story_index = {s_["name"]: s_.pop("_idx") for s_ in stories}
     sig_unmapped = collections.Counter(
         " / ".join(str(x) for x in (sr["product"], sr["category"], sr["service"]) if x)
         for i, sr in enumerate(sigma_rules) if not sigma_used[i])
@@ -363,7 +384,7 @@ def main():
                   "unmapped": [{"logsource": n, "rules": c} for n, c in sig_unmapped.most_common(15)]},
         "attack_version": attack_version,
         "totals": {"rules_all": len(all_rules), "rules_production": len(prod),
-                   "techniques": len(all_tech), "techniques_all": len(all_tech | sig_tech), "distinct_cves": len({c for r in prod for c in (r.get("cve") or [])}),
+                   "techniques": len(all_tech), "techniques_all": len(all_tech | sig_tech), "distinct_cves": len(cve_index),
                    "retired_technique_ids": sorted(t for t in all_tech if tech.get(t, {}).get("retired")),
                    "unknown_technique_ids": sorted(unknown_ids),
                    "malformed_cve_ids": cve_bad},
@@ -380,7 +401,11 @@ def main():
         json.dump({"build_id": stamp,
                    "splunk_base": f"https://github.com/splunk/security_content/blob/{a.commit or 'develop'}/",
                    "sigma_base": f"https://github.com/SigmaHQ/sigma/blob/{a.sigma_commit or 'master'}/",
-                   "rows": rule_index}, fh, ensure_ascii=False, separators=(",", ":"))
+                   "splunk": [[r.get("name", ""), r["_path"], r.get("type", ""), ", ".join(r.get("cve") or [])] for r in prod],
+                   "sigma": [[sr["title"], sr["path"], sr["level"]] for sr in sigma_rules],
+                   "rows": rule_index, "packs": pack_index, "stories": story_index,
+                   "cves": {c: {"s": sorted(v["s"]), "g": sorted(v["g"])} for c, v in sorted(cve_index.items())}},
+                  fh, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(a.out, "data.json"), "w", encoding="utf-8") as fh:
         json.dump(data, fh, indent=1, ensure_ascii=False)
     with open(os.path.join(a.out, "checklist.csv"), "w", encoding="utf-8", newline="") as fh:

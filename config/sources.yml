@@ -514,8 +514,8 @@ sources:
   name: Sysmon for Linux (IDs 1, 3, 5, 11)
   environment: Linux
   match: ^Sysmon for Linux
-  turn_on: Install Sysmon for Linux with a configuration that includes process creation and file creation.
-  verify: Run systemctl status sysmon, then look for Event ID 1 records in syslog or the journal.
+  turn_on: Install the sysinternalsebpf and sysmonforlinux packages from Microsoft's Linux repository, then run sudo sysmon -accepteula -i <config.xml> with a configuration that enables the event types you want. Event types have to be named in the configuration to be collected.
+  verify: Sysmon writes to syslog. Run sudo tail -f /var/log/syslog | sudo /opt/sysmon/sysmonLogView, run a test command, and confirm a process creation event appears.
   why: Mostly anomaly-grade rules, so plan for aggregation or risk scoring, not one alert per hit.
   volume: Medium
   effort: Medium
@@ -529,13 +529,24 @@ sources:
     category: file_event
   - product: linux
     category: network_connection
+  retention: Events live in the system's syslog files, so they are kept only as long as local syslog rotation allows. Forward syslog off the host.
+  verification:
+    status: checked
+    date: '2026-12-26'
+    confirmed: The two packages to install, the install command with a configuration file, that events are written to syslog, and the sysmonLogView viewer.
+    not_confirmed: ''
+    sources:
+    - title: 'Microsoft: SysmonForLinux (GitHub)'
+      url: https://github.com/Sysinternals/SysmonForLinux
+    - title: 'Microsoft: Technique coverage with Sysmon for Linux'
+      url: https://techcommunity.microsoft.com/blog/microsoftsentinelblog/mitre-attck-technique-coverage-with-sysmon-for-linux/2858219
 - id: linux-auditd
   priority: 2
   name: Linux auditd
   environment: Linux
   match: ^Linux Auditd
-  turn_on: Install auditd with rules covering execve and key system calls. Splunk's own notes point to the Neo23x0 auditd baseline.
-  verify: auditctl -s shows auditing enabled and auditctl -l lists the rules. Run a command and find it with ausearch -m EXECVE.
+  turn_on: Install and enable auditd (it ships by default on Red Hat Enterprise Linux 7 and later), then load rules covering execve and key system calls, using auditctl -a always,exit -S <system call> -k <key> or a rules file. Splunk's own notes point to the Neo23x0 auditd baseline.
+  verify: auditctl -s shows enabled=1 and auditctl -l lists the loaded rules. Run a test command and find it in /var/log/audit/audit.log with ausearch.
   why: Mostly anomaly-grade rules. A good option where an extra agent is not allowed.
   volume: High
   effort: Medium
@@ -545,13 +556,26 @@ sources:
   sigma:
   - product: linux
     service: auditd
+  retention: Local files in /var/log/audit rotate by size. Whether old files are overwritten depends on max_log_file_action in auditd.conf; Red Hat suggests keep_logs where records must not be lost. Default sizes were not checked.
+  verification:
+    status: checked
+    date: '2026-12-26'
+    confirmed: That auditctl -s reports status and auditctl -l lists loaded rules, the system call rule syntax, the default log location, the ausearch utility, and the max_log_file_action setting.
+    not_confirmed: ''
+    sources:
+    - title: 'Red Hat: Defining Audit rules'
+      url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html/security_guide/sec-defining_audit_rules_and_controls
+    - title: 'Red Hat: Auditing the system'
+      url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/security_hardening/auditing-the-system_security-hardening
+    - title: 'Red Hat: Configure Linux auditing with auditd'
+      url: https://www.redhat.com/en/blog/configure-linux-auditing-auditd
 - id: network-intrusion
   priority: 2
   name: Network intrusion detection (Suricata)
   environment: Network
   match: ^Suricata
-  turn_on: Run Suricata or an equivalent sensor on internet-facing segments with a current rule set, and forward alerts and HTTP events.
-  verify: Trigger a harmless test signature and confirm the alert arrives.
+  turn_on: Run Suricata or an equivalent sensor on internet-facing segments with a current rule set. In suricata.yaml, enable the eve-log output with at least the alert and http event types, and forward eve.json.
+  verify: Watch eve.json (commonly /var/log/suricata/eve.json), trigger a harmless test signature, and confirm an alert event arrives.
   why: Most of these rules are tied to specific CVEs. The fastest source for coverage of newly exploited vulnerabilities.
   volume: Medium
   effort: High
@@ -559,6 +583,17 @@ sources:
   investigate: Exploit attempts against exposed services, with source address and payload indicators, including on devices that cannot run an agent.
   starter: false
   sigma: []
+  retention: eve.json grows until it is rotated; rotation and how many files to keep are set by the operator. Forward it off the sensor.
+  verification:
+    status: partly
+    date: '2026-12-26'
+    confirmed: Suricata's EVE output writes alerts and protocol events such as http to a single eve.json file when eve-log is enabled, and it can be rotated on a schedule.
+    not_confirmed: The default file path and the test-signature step come from Elastic's integration guide, not Suricata's documentation.
+    sources:
+    - title: 'Suricata: EVE JSON output'
+      url: https://docs.suricata.io/en/latest/output/eve/eve-json-output.html
+    - title: 'Elastic: Suricata integration (secondary source)'
+      url: https://www.elastic.co/guide/en/integrations/current/suricata.html
 - id: web-server
   priority: 2
   name: Web server access logs (Nginx, Apache, IIS)
@@ -566,7 +601,7 @@ sources:
   match: ^(Nginx|Apache|Windows IIS)
   turn_on: Forward access and error logs from internet-facing web servers and reverse proxies, with full URI, user agent and status code.
   verify: Request a unique test URL and find it in the collected logs.
-  why: Many of these rules are tied to specific CVEs. Covers exploitation attempts against public applications.
+  why: Many of these rules are tied to specific CVEs. Covers exploitation attempts against public applications. The default formats record the request line, status and user agent but not request bodies, so attacks delivered in a POST body will not be visible.
   volume: High
   effort: Low
   cost: Built in
@@ -574,6 +609,19 @@ sources:
   starter: false
   sigma:
   - category: webserver
+  retention: Kept in local files until rotated; rotation is set per server and was not checked. Forward logs off internet-facing hosts, because an attacker who gets in can edit them.
+  verification:
+    status: partly
+    date: '2026-12-26'
+    confirmed: Nginx logs to access.log in the combined format by default, and IIS uses the W3C Extended format by default with selectable fields.
+    not_confirmed: Apache's default format and the IIS default log folder come from third-party sources. The Microsoft IIS page found dates from Windows Server 2003.
+    sources:
+    - title: 'Nginx: ngx_http_log_module'
+      url: http://nginx.org/en/docs/http/ngx_http_log_module.html#log_format
+    - title: 'Microsoft: W3C Extended log file format (IIS)'
+      url: https://technet.microsoft.com/ar-sa/library/cc786596(v=ws.10)
+    - title: 'Splunk: Web server logs (secondary source)'
+      url: https://www.splunk.com/en_us/blog/learn/web-server-logs.html
 - id: okta
   priority: 2
   name: Okta system log
@@ -873,8 +921,8 @@ sources:
   name: Linux syslog (messages, secure)
   environment: Linux
   match: ^Linux (Messages|Secure)
-  turn_on: Forward /var/log/messages and /var/log/secure, or auth.log on Debian-family systems.
-  verify: Fail an SSH login on purpose and find it in the collected logs.
+  turn_on: Forward /var/log/secure (Red Hat family) or /var/log/auth.log (Debian, Ubuntu). On systems without rsyslog, reported to include a default Debian 12 install, these files do not exist and the same events are only in the systemd journal, so collect the journal instead.
+  verify: Fail an SSH login on purpose and find it in the collected logs. If the file is missing, check journalctl -u ssh (Debian family) or journalctl -u sshd (Red Hat family).
   why: Most of these rules are tied to specific CVEs.
   volume: Medium
   effort: Low
@@ -890,6 +938,17 @@ sources:
     service: auth
   - product: linux
     service: sudo
+  retention: Rotated locally by logrotate; a commonly cited default keeps about four weeks. Read the active logrotate configuration to be sure.
+  verification:
+    status: partly
+    date: '2026-12-26'
+    confirmed: Authentication events are written to /var/log/secure on Red Hat family systems and /var/log/auth.log on Debian and Ubuntu.
+    not_confirmed: All sources are third-party. That a default Debian 12 install has no auth.log, and the four-week rotation default, each come from a single third-party source.
+    sources:
+    - title: 'Elastic: Grokking the Linux authorization logs (secondary source)'
+      url: https://www.elastic.co/de/blog/grokking-the-linux-authorization-logs
+    - title: 'SOC Prime: Where to find sshd logs (secondary source)'
+      url: https://socprime.com/blog/where-to-find-ssh-sshd-logs-on-linux-and-how-to-export-them/
 - id: github
   priority: 3
   name: GitHub audit log
@@ -954,7 +1013,7 @@ sources:
   name: Zeek network logs
   environment: Network
   match: ^Zeek
-  turn_on: Run a Zeek sensor at the network edge and forward conn, http and ssh logs as JSON.
+  turn_on: Run a Zeek sensor at the network edge. Add @load policy/tuning/json-logs to local.zeek so logs are written as JSON, and forward conn, dns, http and ssh logs.
   verify: Request a unique test URL and find it in the http log.
   why: Mostly anomaly-grade rules, many tied to specific CVEs.
   volume: High
@@ -964,6 +1023,17 @@ sources:
   starter: false
   sigma:
   - product: zeek
+  retention: Written to local files on the sensor. Rotation and archive retention were not checked. Forward logs off the sensor.
+  verification:
+    status: checked
+    date: '2026-12-26'
+    confirmed: Zeek writes conn, dns, http and ssh logs, and writes them as JSON when policy/tuning/json-logs is loaded or LogAscii::use_json is set.
+    not_confirmed: ''
+    sources:
+    - title: 'Zeek: json-logs policy script'
+      url: https://docs.zeek.org/en/master/scripts/policy/tuning/json-logs.zeek.html
+    - title: 'Zeek: conn.log'
+      url: https://docs.zeek.org/logs/conn.html
 - id: cisco-ios
   priority: 3
   name: Cisco IOS device logs

@@ -14,7 +14,7 @@ For each log source the page shows:
 
 - the CIS Controls v8.1 safeguards and NIST CSF 2.0 subcategories it supports
 
-An investigation lookup shows which log sources the published rules depend on for nine incident types and for every named threat, malware family and campaign that Splunk groups rules under. Pack definitions are in `config/packs.yml` and use only labels the rule authors applied (analytic story names or ATT&CK technique IDs). Framework mappings are in `config/frameworks.yml`.
+Every row, investigation pack, named threat and CVE can list its published rules by name, each linked to the publisher's repository. An investigation lookup shows which log sources the published rules depend on for nine incident types and for every named threat, malware family and campaign that Splunk groups rules under. Pack definitions are in `config/packs.yml` and use only labels the rule authors applied (analytic story names or ATT&CK technique IDs). Framework mappings are in `config/frameworks.yml`.
 
 A starter set marks the sources that need no new agents or sensors. Searching a CVE ID filters the checklist to the sources that matter for that vulnerability.
 
