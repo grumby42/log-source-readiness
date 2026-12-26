@@ -1,6 +1,6 @@
 {
- "build_id": "LSRC-20261226-0640Z",
- "generated_utc": "2026-12-26 06:40 UTC",
+ "build_id": "LSRC-20261226-0702Z",
+ "generated_utc": "2026-12-26 07:02 UTC",
  "source": {
   "name": "Splunk Security Content",
   "url": "https://github.com/splunk/security_content",
@@ -19529,19 +19529,19 @@
    "rules": 1
   },
   {
-   "name": "Windows Event Log Printservice 4909",
-   "rules": 1
-  },
-  {
    "name": "Windows Event Log Printservice 808",
    "rules": 1
   },
   {
-   "name": "Windows Event Log System 4726",
+   "name": "Windows Event Log Printservice 4909",
    "rules": 1
   },
   {
    "name": "Windows Event Log System 4720",
+   "rules": 1
+  },
+  {
+   "name": "Windows Event Log System 4726",
    "rules": 1
   },
   {
@@ -19848,7 +19848,79 @@
     "Windows Event Log Security 4688"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "CommandLine",
+      1114
+     ],
+     [
+      "Image",
+      1108
+     ],
+     [
+      "OriginalFileName",
+      635
+     ],
+     [
+      "ParentImage",
+      343
+     ],
+     [
+      "ParentCommandLine",
+      84
+     ],
+     [
+      "Description",
+      74
+     ],
+     [
+      "Product",
+      54
+     ],
+     [
+      "Hashes",
+      45
+     ]
+    ],
+    "sigma_rules": 1426,
+    "splunk": [
+     [
+      "Processes.process",
+      378
+     ],
+     [
+      "Processes.process_name",
+      287
+     ],
+     [
+      "Processes.original_file_name",
+      113
+     ],
+     [
+      "Processes.parent_process_name",
+      75
+     ],
+     [
+      "Processes.process_path",
+      31
+     ],
+     [
+      "Processes.parent_process_path",
+      10
+     ],
+     [
+      "Processes.user",
+      8
+     ],
+     [
+      "Processes.action",
+      3
+     ]
+    ],
+    "splunk_rules": 483
+   }
   },
   {
    "id": "powershell-script-block",
@@ -20008,7 +20080,22 @@
     "Powershell Script Block Logging 4104"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "ScriptBlockText",
+      181
+     ],
+     [
+      "Path",
+      3
+     ]
+    ],
+    "sigma_rules": 181,
+    "splunk": [],
+    "splunk_rules": 0
+   }
   },
   {
    "id": "ad-account-and-group",
@@ -20191,7 +20278,46 @@
     "Windows Event Log Security 4798"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "TargetUserName",
+      4
+     ],
+     [
+      "AttributeLDAPDisplayName",
+      2
+     ],
+     [
+      "NewTargetUserName",
+      2
+     ],
+     [
+      "SamAccountName",
+      2
+     ],
+     [
+      "AllowedToDelegateTo",
+      1
+     ],
+     [
+      "AttributeValue",
+      1
+     ],
+     [
+      "NewUacValue",
+      1
+     ],
+     [
+      "ObjectClass",
+      1
+     ]
+    ],
+    "sigma_rules": 10,
+    "splunk": [],
+    "splunk_rules": 0
+   }
   },
   {
    "id": "ad-directory-object",
@@ -20336,7 +20462,46 @@
     "Windows Event Log Security 5141"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "AttributeLDAPDisplayName",
+      8
+     ],
+     [
+      "AttributeValue",
+      6
+     ],
+     [
+      "ObjectClass",
+      4
+     ],
+     [
+      "ObjectType",
+      4
+     ],
+     [
+      "AccessMask",
+      3
+     ],
+     [
+      "SubjectUserName",
+      3
+     ],
+     [
+      "AccessList",
+      2
+     ],
+     [
+      "ObjectDN",
+      2
+     ]
+    ],
+    "sigma_rules": 16,
+    "splunk": [],
+    "splunk_rules": 0
+   }
   },
   {
    "id": "windows-system-log-service",
@@ -20451,7 +20616,42 @@
     "Windows Event Log System 7045"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "Provider_Name",
+      47
+     ],
+     [
+      "ImagePath",
+      39
+     ],
+     [
+      "ServiceName",
+      27
+     ],
+     [
+      "AccountName",
+      1
+     ],
+     [
+      "ProcessId",
+      1
+     ],
+     [
+      "param1",
+      1
+     ],
+     [
+      "param2",
+      1
+     ]
+    ],
+    "sigma_rules": 49,
+    "splunk": [],
+    "splunk_rules": 0
+   }
   },
   {
    "id": "audit-policy-change",
@@ -20564,7 +20764,30 @@
     "Windows Event Log Security 4719"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "Provider_Name",
+      3
+     ],
+     [
+      "AuditPolicyChanges",
+      2
+     ],
+     [
+      "Channel",
+      2
+     ],
+     [
+      "SubcategoryGuid",
+      2
+     ]
+    ],
+    "sigma_rules": 5,
+    "splunk": [],
+    "splunk_rules": 0
+   }
   },
   {
    "id": "microsoft-365-unified",
@@ -20732,7 +20955,46 @@
     "Office 365 Universal Audit Log"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "eventSource",
+      15
+     ],
+     [
+      "eventName",
+      14
+     ],
+     [
+      "status",
+      14
+     ],
+     [
+      "Operation",
+      6
+     ],
+     [
+      "Parameters",
+      2
+     ],
+     [
+      "ApplicationId",
+      1
+     ],
+     [
+      "DeliveryAction",
+      1
+     ],
+     [
+      "Directionality",
+      1
+     ]
+    ],
+    "sigma_rules": 21,
+    "splunk": [],
+    "splunk_rules": 0
+   }
   },
   {
    "id": "microsoft-entra",
@@ -20891,7 +21153,59 @@
     "Azure Active Directory User registered security info"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "riskEventType",
+      26
+     ],
+     [
+      "properties.message",
+      25
+     ],
+     [
+      "Category",
+      9
+     ],
+     [
+      "ResultType",
+      9
+     ],
+     [
+      "Status",
+      9
+     ],
+     [
+      "OperationName",
+      8
+     ],
+     [
+      "operationName",
+      7
+     ],
+     [
+      "AuthenticationRequirement",
+      5
+     ]
+    ],
+    "sigma_rules": 89,
+    "splunk": [
+     [
+      "Authentication.action",
+      1
+     ],
+     [
+      "Authentication.src",
+      1
+     ],
+     [
+      "Authentication.user_agent",
+      1
+     ]
+    ],
+    "splunk_rules": 1
+   }
   },
   {
    "id": "aws-cloudtrail",
@@ -21142,7 +21456,51 @@
     "AWS Security Hub"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "eventName",
+      55
+     ],
+     [
+      "eventSource",
+      51
+     ],
+     [
+      "errorCode",
+      6
+     ],
+     [
+      "userAgent",
+      6
+     ],
+     [
+      "userIdentity.type",
+      4
+     ],
+     [
+      "userIdentity.arn",
+      3
+     ],
+     [
+      "errorMessage",
+      2
+     ],
+     [
+      "requestParameters",
+      2
+     ]
+    ],
+    "sigma_rules": 58,
+    "splunk": [
+     [
+      "Authentication.signature",
+      4
+     ]
+    ],
+    "splunk_rules": 4
+   }
   },
   {
    "id": "vmware-esxi",
@@ -21264,7 +21622,13 @@
     "VMWare ESXi Syslog"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [],
+    "sigma_rules": 0,
+    "splunk": [],
+    "splunk_rules": 0
+   }
   },
   {
    "id": "logon-and-credential",
@@ -21390,7 +21754,55 @@
     "Windows Event Log Security 4776"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "LogonType",
+      13
+     ],
+     [
+      "IpAddress",
+      7
+     ],
+     [
+      "AuthenticationPackageName",
+      5
+     ],
+     [
+      "TargetUserName",
+      5
+     ],
+     [
+      "ProcessName",
+      4
+     ],
+     [
+      "LogonProcessName",
+      3
+     ],
+     [
+      "WorkstationName",
+      3
+     ],
+     [
+      "SubjectUserName",
+      2
+     ]
+    ],
+    "sigma_rules": 20,
+    "splunk": [
+     [
+      "Authentication.action",
+      1
+     ],
+     [
+      "Authentication.src",
+      1
+     ]
+    ],
+    "splunk_rules": 1
+   }
   },
   {
    "id": "sysmon-process-creation",
@@ -21664,7 +22076,79 @@
     "Sysmon EventID 1"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "CommandLine",
+      1114
+     ],
+     [
+      "Image",
+      1108
+     ],
+     [
+      "OriginalFileName",
+      635
+     ],
+     [
+      "ParentImage",
+      343
+     ],
+     [
+      "ParentCommandLine",
+      84
+     ],
+     [
+      "Description",
+      74
+     ],
+     [
+      "Product",
+      54
+     ],
+     [
+      "Hashes",
+      45
+     ]
+    ],
+    "sigma_rules": 1426,
+    "splunk": [
+     [
+      "Processes.process",
+      402
+     ],
+     [
+      "Processes.process_name",
+      319
+     ],
+     [
+      "Processes.original_file_name",
+      122
+     ],
+     [
+      "Processes.parent_process_name",
+      91
+     ],
+     [
+      "Processes.process_path",
+      35
+     ],
+     [
+      "Processes.parent_process",
+      18
+     ],
+     [
+      "Processes.parent_process_path",
+      13
+     ],
+     [
+      "Processes.user",
+      11
+     ]
+    ],
+    "splunk_rules": 538
+   }
   },
   {
    "id": "sysmon-registry",
@@ -21808,7 +22292,67 @@
     "Sysmon EventID 14"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "TargetObject",
+      280
+     ],
+     [
+      "Details",
+      187
+     ],
+     [
+      "Image",
+      65
+     ],
+     [
+      "EventType",
+      9
+     ],
+     [
+      "NewName",
+      4
+     ],
+     [
+      "User",
+      3
+     ]
+    ],
+    "sigma_rules": 280,
+    "splunk": [
+     [
+      "Registry.registry_path",
+      170
+     ],
+     [
+      "Registry.registry_value_data",
+      115
+     ],
+     [
+      "Registry.registry_value_name",
+      51
+     ],
+     [
+      "Registry.action",
+      17
+     ],
+     [
+      "Processes.process_current_directory",
+      1
+     ],
+     [
+      "Registry.registry_key_name",
+      1
+     ],
+     [
+      "Registry.user",
+      1
+     ]
+    ],
+    "splunk_rules": 175
+   }
   },
   {
    "id": "sysmon-file",
@@ -21994,7 +22538,67 @@
     "Sysmon EventID 26"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "TargetFilename",
+      240
+     ],
+     [
+      "Image",
+      113
+     ],
+     [
+      "Contents",
+      6
+     ],
+     [
+      "CommandLine",
+      4
+     ],
+     [
+      "ParentImage",
+      3
+     ],
+     [
+      "User",
+      3
+     ],
+     [
+      "Hash",
+      2
+     ],
+     [
+      "CreationUtcTime",
+      1
+     ]
+    ],
+    "sigma_rules": 244,
+    "splunk": [
+     [
+      "Filesystem.file_path",
+      47
+     ],
+     [
+      "Filesystem.file_name",
+      45
+     ],
+     [
+      "Filesystem.action",
+      15
+     ],
+     [
+      "Processes.process_name",
+      6
+     ],
+     [
+      "Processes.process_path",
+      3
+     ]
+    ],
+    "splunk_rules": 71
+   }
   },
   {
    "id": "kerberos",
@@ -22129,7 +22733,46 @@
     "Windows Event Log Security 4771"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "ServiceName",
+      3
+     ],
+     [
+      "Status",
+      3
+     ],
+     [
+      "TargetUserName",
+      3
+     ],
+     [
+      "TicketEncryptionType",
+      3
+     ],
+     [
+      "CertThumbprint",
+      1
+     ],
+     [
+      "IpAddress",
+      1
+     ],
+     [
+      "PreAuthType",
+      1
+     ],
+     [
+      "TicketOptions",
+      1
+     ]
+    ],
+    "sigma_rules": 6,
+    "splunk": [],
+    "splunk_rules": 0
+   }
   },
   {
    "id": "scheduled-task",
@@ -22227,7 +22870,30 @@
     "Windows Event Log Security 4702"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "TaskName",
+      7
+     ],
+     [
+      "TaskContent",
+      4
+     ],
+     [
+      "SubjectUserName",
+      1
+     ],
+     [
+      "TaskContentNew",
+      1
+     ]
+    ],
+    "sigma_rules": 10,
+    "splunk": [],
+    "splunk_rules": 0
+   }
   },
   {
    "id": "sysmon-for-linux",
@@ -22448,7 +23114,79 @@
     "Sysmon for Linux EventID 5"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "Image",
+      131
+     ],
+     [
+      "CommandLine",
+      126
+     ],
+     [
+      "TargetFilename",
+      18
+     ],
+     [
+      "ParentImage",
+      16
+     ],
+     [
+      "ParentCommandLine",
+      9
+     ],
+     [
+      "CurrentDirectory",
+      3
+     ],
+     [
+      "DestinationHostname",
+      3
+     ],
+     [
+      "User",
+      3
+     ]
+    ],
+    "sigma_rules": 168,
+    "splunk": [
+     [
+      "Processes.process",
+      89
+     ],
+     [
+      "Processes.process_name",
+      61
+     ],
+     [
+      "Filesystem.file_path",
+      27
+     ],
+     [
+      "Filesystem.action",
+      12
+     ],
+     [
+      "Processes.parent_process_name",
+      7
+     ],
+     [
+      "Processes.parent_process_path",
+      6
+     ],
+     [
+      "Processes.process_current_directory",
+      5
+     ],
+     [
+      "Processes.process_path",
+      4
+     ]
+    ],
+    "splunk_rules": 132
+   }
   },
   {
    "id": "linux-auditd",
@@ -22623,7 +23361,46 @@
     "Linux Auditd Syscall"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "type",
+      52
+     ],
+     [
+      "a0",
+      28
+     ],
+     [
+      "a1",
+      25
+     ],
+     [
+      "a2",
+      14
+     ],
+     [
+      "name",
+      12
+     ],
+     [
+      "SYSCALL",
+      7
+     ],
+     [
+      "a3",
+      7
+     ],
+     [
+      "exe",
+      7
+     ]
+    ],
+    "sigma_rules": 54,
+    "splunk": [],
+    "splunk_rules": 0
+   }
   },
   {
    "id": "network-intrusion",
@@ -22644,10 +23421,10 @@
     "label": "Until the operator's rotation removes it"
    },
    "verification": {
-    "status": "partly",
+    "status": "checked",
     "date": "2026-12-26",
-    "confirmed": "Suricata's EVE output writes alerts and protocol events such as http to a single eve.json file when eve-log is enabled, and it can be rotated on a schedule.",
-    "not_confirmed": "The default file path and the test-signature step come from Elastic's integration guide, not Suricata's documentation.",
+    "confirmed": "Suricata's EVE output writes alerts and protocol events such as http to a single eve.json file when eve-log is enabled, and it can be rotated on a schedule. Suricata's own documentation gives /var/log/suricata as the default log directory, shows the EVE JSON output enabled in the default configuration, and its quickstart tests detection with signature ID 2100498.",
+    "not_confirmed": "",
     "sources": [
      {
       "title": "Suricata: EVE JSON output",
@@ -22656,6 +23433,14 @@
      {
       "title": "Elastic: Suricata integration (secondary source)",
       "url": "https://www.elastic.co/guide/en/integrations/current/suricata.html"
+     },
+     {
+      "title": "Suricata: EVE JSON output",
+      "url": "https://docs.suricata.io/en/latest/output/eve/eve-json-output.html"
+     },
+     {
+      "title": "Suricata: suricata.yaml",
+      "url": "https://docs.suricata.io/en/latest/configuration/suricata-yaml.html"
      }
     ]
    },
@@ -22795,7 +23580,30 @@
     "Suricata"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [],
+    "sigma_rules": 0,
+    "splunk": [
+     [
+      "Web.url",
+      27
+     ],
+     [
+      "Web.status",
+      22
+     ],
+     [
+      "Web.http_method",
+      20
+     ],
+     [
+      "Web.http_user_agent",
+      4
+     ]
+    ],
+    "splunk_rules": 31
+   }
   },
   {
    "id": "web-server",
@@ -23057,7 +23865,79 @@
     "Windows IIS 29"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "cs-uri-query",
+      67
+     ],
+     [
+      "cs-method",
+      45
+     ],
+     [
+      "sc-status",
+      25
+     ],
+     [
+      "cs-uri-stem",
+      14
+     ],
+     [
+      "cs-user-agent",
+      9
+     ],
+     [
+      "cs-referer",
+      4
+     ],
+     [
+      "cs-username",
+      2
+     ],
+     [
+      "cs-content-type",
+      1
+     ]
+    ],
+    "sigma_rules": 82,
+    "splunk": [
+     [
+      "Web.http_method",
+      8
+     ],
+     [
+      "Web.status",
+      8
+     ],
+     [
+      "Web.url",
+      7
+     ],
+     [
+      "Web.http_user_agent",
+      5
+     ],
+     [
+      "Web.uri_path",
+      3
+     ],
+     [
+      "Web.cookie",
+      2
+     ],
+     [
+      "Web.dest",
+      2
+     ],
+     [
+      "Web.src",
+      1
+     ]
+    ],
+    "splunk_rules": 18
+   }
   },
   {
    "id": "okta",
@@ -23187,7 +24067,63 @@
     "Okta"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "eventType",
+      18
+     ],
+     [
+      "debugContext.debugData.requestUri",
+      2
+     ],
+     [
+      "displayMessage",
+      2
+     ],
+     [
+      "securityContext.isProxy",
+      2
+     ],
+     [
+      "target.displayName",
+      2
+     ],
+     [
+      "actor.alternateId",
+      1
+     ],
+     [
+      "debugContext.debugData.behaviors",
+      1
+     ],
+     [
+      "debugContext.debugData.logOnlySecurityData",
+      1
+     ]
+    ],
+    "sigma_rules": 23,
+    "splunk": [
+     [
+      "Authentication.signature",
+      4
+     ],
+     [
+      "Authentication.action",
+      3
+     ],
+     [
+      "All_Risk.analyticstories",
+      1
+     ],
+     [
+      "All_Risk.risk_object_type",
+      1
+     ]
+    ],
+    "splunk_rules": 5
+   }
   },
   {
    "id": "cisco-duo",
@@ -23283,7 +24219,22 @@
     "Cisco Duo Administrator"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "event_type",
+      1
+     ],
+     [
+      "reason",
+      1
+     ]
+    ],
+    "sigma_rules": 1,
+    "splunk": [],
+    "splunk_rules": 0
+   }
   },
   {
    "id": "firewall-logs",
@@ -23452,7 +24403,47 @@
    "new_rules": 1,
    "new_cves": [
     "CVE-2026-131524"
-   ]
+   ],
+   "fields": {
+    "sigma": [
+     [
+      "action",
+      1
+     ],
+     [
+      "blocked",
+      1
+     ],
+     [
+      "dst_ip",
+      1
+     ],
+     [
+      "dst_port",
+      1
+     ],
+     [
+      "src_ip",
+      1
+     ]
+    ],
+    "sigma_rules": 2,
+    "splunk": [
+     [
+      "All_Traffic.dest",
+      1
+     ],
+     [
+      "All_Traffic.dest_ip",
+      1
+     ],
+     [
+      "All_Traffic.dest_port",
+      1
+     ]
+    ],
+    "splunk_rules": 1
+   }
   },
   {
    "id": "azure-activity-log",
@@ -23579,7 +24570,30 @@
     "Azure Monitor Activity"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "operationName",
+      31
+     ],
+     [
+      "category",
+      2
+     ],
+     [
+      "resourceId",
+      2
+     ],
+     [
+      "properties.message",
+      1
+     ]
+    ],
+    "sigma_rules": 32,
+    "splunk": [],
+    "splunk_rules": 0
+   }
   },
   {
    "id": "crowdstrike",
@@ -23780,7 +24794,46 @@
     "CrowdStrike ProcessRollup2"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [],
+    "sigma_rules": 0,
+    "splunk": [
+     [
+      "Processes.process",
+      371
+     ],
+     [
+      "Processes.process_name",
+      279
+     ],
+     [
+      "Processes.original_file_name",
+      117
+     ],
+     [
+      "Processes.parent_process_name",
+      73
+     ],
+     [
+      "Processes.process_path",
+      26
+     ],
+     [
+      "Processes.parent_process_path",
+      8
+     ],
+     [
+      "Processes.user",
+      8
+     ],
+     [
+      "Processes.action",
+      3
+     ]
+    ],
+    "splunk_rules": 473
+   }
   },
   {
    "id": "cisco-secure-client",
@@ -23963,7 +25016,46 @@
     "Cisco Network Visibility Module Flow Data"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [],
+    "sigma_rules": 0,
+    "splunk": [
+     [
+      "Processes.process",
+      314
+     ],
+     [
+      "Processes.process_name",
+      228
+     ],
+     [
+      "Processes.original_file_name",
+      96
+     ],
+     [
+      "Processes.parent_process_name",
+      45
+     ],
+     [
+      "Filesystem.file_name",
+      19
+     ],
+     [
+      "Processes.process_path",
+      17
+     ],
+     [
+      "Filesystem.file_path",
+      15
+     ],
+     [
+      "Processes.parent_process",
+      13
+     ]
+    ],
+    "splunk_rules": 419
+   }
   },
   {
    "id": "sysmon-network",
@@ -24126,7 +25218,75 @@
     "Sysmon EventID 3"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "Image",
+      64
+     ],
+     [
+      "Initiated",
+      49
+     ],
+     [
+      "QueryName",
+      26
+     ],
+     [
+      "DestinationHostname",
+      22
+     ],
+     [
+      "DestinationIp",
+      18
+     ],
+     [
+      "DestinationPort",
+      18
+     ],
+     [
+      "CommandLine",
+      4
+     ],
+     [
+      "ParentImage",
+      3
+     ]
+    ],
+    "sigma_rules": 90,
+    "splunk": [
+     [
+      "Processes.process_name",
+      6
+     ],
+     [
+      "All_Traffic.app",
+      5
+     ],
+     [
+      "Processes.process",
+      5
+     ],
+     [
+      "All_Traffic.dest_port",
+      4
+     ],
+     [
+      "All_Traffic.dest_ip",
+      2
+     ],
+     [
+      "Processes.original_file_name",
+      2
+     ],
+     [
+      "Processes.parent_process_name",
+      1
+     ]
+    ],
+    "splunk_rules": 14
+   }
   },
   {
    "id": "sysmon-driver",
@@ -24269,7 +25429,59 @@
     "Sysmon EventID 7"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "ImageLoaded",
+      127
+     ],
+     [
+      "Image",
+      88
+     ],
+     [
+      "Signed",
+      15
+     ],
+     [
+      "Hashes",
+      10
+     ],
+     [
+      "OriginalFileName",
+      9
+     ],
+     [
+      "SignatureStatus",
+      9
+     ],
+     [
+      "Description",
+      7
+     ],
+     [
+      "Signature",
+      4
+     ]
+    ],
+    "sigma_rules": 136,
+    "splunk": [
+     [
+      "Processes.loaded_file",
+      1
+     ],
+     [
+      "Processes.process_path",
+      1
+     ],
+     [
+      "Processes.user",
+      1
+     ]
+    ],
+    "splunk_rules": 1
+   }
   },
   {
    "id": "sysmon-process-access",
@@ -24389,7 +25601,46 @@
     "Sysmon EventID 8"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "SourceImage",
+      34
+     ],
+     [
+      "TargetImage",
+      34
+     ],
+     [
+      "GrantedAccess",
+      20
+     ],
+     [
+      "PipeName",
+      19
+     ],
+     [
+      "CallTrace",
+      18
+     ],
+     [
+      "Image",
+      5
+     ],
+     [
+      "StartModule",
+      3
+     ],
+     [
+      "SourceCommandLine",
+      2
+     ]
+    ],
+    "sigma_rules": 64,
+    "splunk": [],
+    "splunk_rules": 0
+   }
   },
   {
    "id": "file-and-object",
@@ -24527,7 +25778,46 @@
     "Windows Event Log Security 4663"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "ObjectName",
+      21
+     ],
+     [
+      "ObjectType",
+      12
+     ],
+     [
+      "ProcessName",
+      11
+     ],
+     [
+      "AccessMask",
+      8
+     ],
+     [
+      "AccessList",
+      4
+     ],
+     [
+      "FileName",
+      1
+     ],
+     [
+      "NewValue",
+      1
+     ],
+     [
+      "ObjectServer",
+      1
+     ]
+    ],
+    "sigma_rules": 22,
+    "splunk": [],
+    "splunk_rules": 0
+   }
   },
   {
    "id": "file-share",
@@ -24667,7 +25957,46 @@
     "Windows Event Log Security 5145"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "RelativeTargetName",
+      18
+     ],
+     [
+      "ShareName",
+      15
+     ],
+     [
+      "AccessList",
+      5
+     ],
+     [
+      "SubjectUserName",
+      5
+     ],
+     [
+      "AccessMask",
+      2
+     ],
+     [
+      "AttributeLDAPDisplayName",
+      2
+     ],
+     [
+      "AttributeValue",
+      2
+     ],
+     [
+      "ObjectType",
+      2
+     ]
+    ],
+    "sigma_rules": 21,
+    "splunk": [],
+    "splunk_rules": 0
+   }
   },
   {
    "id": "ntlm",
@@ -24745,7 +26074,22 @@
     "NTLM Operational 8006"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "TargetName",
+      1
+     ],
+     [
+      "WorkstationName",
+      1
+     ]
+    ],
+    "sigma_rules": 2,
+    "splunk": [],
+    "splunk_rules": 0
+   }
   },
   {
    "id": "microsoft-defender",
@@ -24872,7 +26216,46 @@
     "Windows Event Log Defender 5007"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "NewValue",
+      4
+     ],
+     [
+      "ProcessName",
+      3
+     ],
+     [
+      "Path",
+      2
+     ],
+     [
+      "SourceName",
+      2
+     ],
+     [
+      "Feature_Name",
+      1
+     ],
+     [
+      "OldValue",
+      1
+     ],
+     [
+      "Reason",
+      1
+     ],
+     [
+      "ThreatName",
+      1
+     ]
+    ],
+    "sigma_rules": 10,
+    "splunk": [],
+    "splunk_rules": 0
+   }
   },
   {
    "id": "osquery",
@@ -24999,7 +26382,26 @@
     "Osquery Results"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [],
+    "sigma_rules": 0,
+    "splunk": [
+     [
+      "Processes.process",
+      16
+     ],
+     [
+      "Processes.process_name",
+      10
+     ],
+     [
+      "Processes.process_path",
+      1
+     ]
+    ],
+    "splunk_rules": 17
+   }
   },
   {
    "id": "linux-syslog",
@@ -25125,7 +26527,18 @@
     "Linux Secure"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "USER",
+      1
+     ]
+    ],
+    "sigma_rules": 1,
+    "splunk": [],
+    "splunk_rules": 0
+   }
   },
   {
    "id": "github",
@@ -25217,7 +26630,18 @@
     "GitHub Organizations Audit Logs"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "action",
+      15
+     ]
+    ],
+    "sigma_rules": 15,
+    "splunk": [],
+    "splunk_rules": 0
+   }
   },
   {
    "id": "kubernetes",
@@ -25326,7 +26750,46 @@
     "Kubernetes Falco"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "objectRef.resource",
+      14
+     ],
+     [
+      "verb",
+      14
+     ],
+     [
+      "objectRef.apiGroup",
+      3
+     ],
+     [
+      "apiGroup",
+      2
+     ],
+     [
+      "responseStatus.code",
+      2
+     ],
+     [
+      "capabilities",
+      1
+     ],
+     [
+      "hostPath",
+      1
+     ],
+     [
+      "objectRef.namespace",
+      1
+     ]
+    ],
+    "sigma_rules": 16,
+    "splunk": [],
+    "splunk_rules": 0
+   }
   },
   {
    "id": "google",
@@ -25341,16 +26804,17 @@
    "cost": "Included",
    "investigate": "Sign-ins, administrator changes and data access across Workspace and Google Cloud.",
    "starter": false,
-   "retention": "Depends on the log bucket the logs are stored in. Default periods were not checked.",
+   "retention": "Google Cloud keeps Admin Activity, System Event and Workspace admin and login audit logs for 400 days in the _Required bucket, which cannot be changed. Data Access logs go to the _Default bucket, kept 30 days unless you set a longer period.",
    "expiry": {
-    "kind": "unknown",
-    "label": "Depends on the log bucket; defaults not checked"
+    "kind": "days",
+    "days": 30,
+    "label": "Data Access logs 30 days; Admin Activity logs 400 days"
    },
    "verification": {
     "status": "partly",
     "date": "2026-12-26",
-    "confirmed": "Google Cloud Admin Activity audit logs are always written and cannot be disabled; Data Access audit logs are off by default (except BigQuery) and are charged. Workspace audit logs reach Google Cloud only when Workspace data sharing is enabled.",
-    "not_confirmed": "Default retention periods, and collection through the Workspace Reports API.",
+    "confirmed": "Google Cloud Admin Activity audit logs are always written and cannot be disabled; Data Access audit logs are off by default (except BigQuery) and are charged. Workspace audit logs reach Google Cloud only when Workspace data sharing is enabled. Google's documentation gives 400 days for the _Required bucket and 30 days by default for the _Default bucket, and lists which audit logs go to each.",
+    "not_confirmed": "Collection through the Workspace Reports API.",
     "sources": [
      {
       "title": "Google Cloud: Best practices for Cloud Audit Logs",
@@ -25359,6 +26823,10 @@
      {
       "title": "Google Cloud: Audit logs for Google Workspace",
       "url": "https://docs.cloud.google.com/logging/docs/audit/gsuite-audit-logging"
+     },
+     {
+      "title": "Google Cloud: Log buckets and retention",
+      "url": "https://docs.cloud.google.com/logging/docs/store-log-entries"
      }
     ]
    },
@@ -25454,7 +26922,46 @@
     "Google Workspace login_failure"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "gcp.audit.method_name",
+      14
+     ],
+     [
+      "eventName",
+      7
+     ],
+     [
+      "eventService",
+      7
+     ],
+     [
+      "protoPayload.metadata.event.eventName",
+      3
+     ],
+     [
+      "protoPayload.serviceName",
+      3
+     ],
+     [
+      "data.protoPayload.authorizationInfo.granted",
+      1
+     ],
+     [
+      "data.protoPayload.authorizationInfo.permission",
+      1
+     ],
+     [
+      "data.protoPayload.logName",
+      1
+     ]
+    ],
+    "sigma_rules": 26,
+    "splunk": [],
+    "splunk_rules": 0
+   }
   },
   {
    "id": "palo-alto",
@@ -25581,7 +27088,42 @@
     "Palo Alto Network Traffic"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [],
+    "sigma_rules": 0,
+    "splunk": [
+     [
+      "Web.url",
+      8
+     ],
+     [
+      "Web.http_method",
+      6
+     ],
+     [
+      "All_Traffic.dest",
+      1
+     ],
+     [
+      "All_Traffic.dest_ip",
+      1
+     ],
+     [
+      "All_Traffic.dest_port",
+      1
+     ],
+     [
+      "Web.status",
+      1
+     ],
+     [
+      "Web.url_domain",
+      1
+     ]
+    ],
+    "splunk_rules": 10
+   }
   },
   {
    "id": "zeek",
@@ -25708,7 +27250,63 @@
     "Zeek SSH"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "name",
+      6
+     ],
+     [
+      "path",
+      5
+     ],
+     [
+      "query",
+      5
+     ],
+     [
+      "operation",
+      4
+     ],
+     [
+      "answers",
+      2
+     ],
+     [
+      "endpoint",
+      2
+     ],
+     [
+      "method",
+      2
+     ],
+     [
+      "resp_mime_types",
+      2
+     ]
+    ],
+    "sigma_rules": 24,
+    "splunk": [
+     [
+      "Web.http_user_agent",
+      4
+     ],
+     [
+      "Web.cookie",
+      1
+     ],
+     [
+      "Web.uri_query",
+      1
+     ],
+     [
+      "Web.url",
+      1
+     ]
+    ],
+    "splunk_rules": 4
+   }
   },
   {
    "id": "cisco-ios",
@@ -25852,7 +27450,18 @@
     "Cisco IOS Logs"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [],
+    "sigma_rules": 0,
+    "splunk": [
+     [
+      "All_Changes.command",
+      5
+     ]
+    ],
+    "splunk_rules": 5
+   }
   },
   {
    "id": "ai-and-llm",
@@ -25969,7 +27578,13 @@
     "Ollama Server"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [],
+    "sigma_rules": 0,
+    "splunk": [],
+    "splunk_rules": 0
+   }
   },
   {
    "id": "web-proxy",
@@ -26080,7 +27695,46 @@
     "Cisco Secure Access Proxy"
    ],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "c-uri",
+      24
+     ],
+     [
+      "c-useragent",
+      23
+     ],
+     [
+      "cs-method",
+      22
+     ],
+     [
+      "cs-host",
+      15
+     ],
+     [
+      "cs-uri",
+      8
+     ],
+     [
+      "sc-status",
+      6
+     ],
+     [
+      "c-uri-extension",
+      3
+     ],
+     [
+      "c-uri-query",
+      1
+     ]
+    ],
+    "sigma_rules": 56,
+    "splunk": [],
+    "splunk_rules": 0
+   }
   },
   {
    "id": "macos-process-execution",
@@ -26152,7 +27806,30 @@
    "data_components": [],
    "splunk_sources": [],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "Image",
+      62
+     ],
+     [
+      "CommandLine",
+      61
+     ],
+     [
+      "ParentImage",
+      11
+     ],
+     [
+      "OriginalFileName",
+      1
+     ]
+    ],
+    "sigma_rules": 70,
+    "splunk": [],
+    "splunk_rules": 0
+   }
   },
   {
    "id": "powershell-module-logging",
@@ -26224,9 +27901,200 @@
    "data_components": [],
    "splunk_sources": [],
    "new_rules": 0,
-   "new_cves": []
+   "new_cves": [],
+   "fields": {
+    "sigma": [
+     [
+      "Payload",
+      25
+     ],
+     [
+      "ContextInfo",
+      15
+     ]
+    ],
+    "sigma_rules": 34,
+    "splunk": [],
+    "splunk_rules": 0
+   }
   }
  ],
+ "digest": {
+  "days": 14,
+  "since": "2026-12-12",
+  "splunk_base": "https://github.com/splunk/security_content/blob/f6a6e4210c8d88053c8a3d9c0fcadb25db1213ba/",
+  "sigma_base": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/",
+  "splunk": [
+   [
+    "Cisco Secure Firewall - Malformed HTTP Chunk",
+    "detections/network/cisco_secure_firewall___malformed_http_chunk.yml",
+    "Anomaly",
+    "CVE-2026-131524",
+    [
+     "Firewall logs (Cisco Secure Firewall, ASA)"
+    ]
+   ]
+  ],
+  "sigma": [
+   [
+    "PHP Memory Corruption Log - Potential PHP2Shell Indicators",
+    "rules-emerging-threats/2026/Exploits/php2shell/web_error_php_exploit_php2shell_indicators.yml",
+    "high"
+   ]
+  ],
+  "kev": [
+   "CVE-2026-145705",
+   "CVE-2026-131524"
+  ]
+ },
+ "compare": {
+  "source": {
+   "title": "Priority logs for SIEM ingestion: practitioner guidance (Australian Signals Directorate and partner agencies)",
+   "url": "https://www.cyber.gov.au/publication/priority-logs-for-siem-ingestion-practitioner-guidance"
+  },
+  "note": "Their categories are listed in their own order, which the guidance calls loosely prioritised and not applicable to every organisation. The matching of categories to rows is this project's judgement, made from the category headings.",
+  "difference": "The two lists rank by different things. The Australian guidance starts with endpoint detection tools and network devices. This checklist ranks by effort and by how many published rules a source unlocks, so built-in Windows settings and cloud audit logs come first and anything needing an agent or sensor comes second. If the client already runs an endpoint detection tool, follow the Australian order and collect its telemetry first.",
+  "categories": [
+   [
+    "Endpoint detection and response (EDR) logs",
+    [
+     "crowdstrike",
+     "microsoft-defender",
+     "sysmon-process-creation",
+     "cisco-secure-client"
+    ]
+   ],
+   [
+    "Network device logs",
+    [
+     "firewall-logs",
+     "palo-alto",
+     "cisco-ios",
+     "network-intrusion",
+     "zeek",
+     "web-proxy"
+    ]
+   ],
+   [
+    "Microsoft Domain Controller",
+    [
+     "kerberos",
+     "logon-and-credential",
+     "ad-account-and-group",
+     "ntlm"
+    ]
+   ],
+   [
+    "Active Directory (AD) and Domain Service security logs",
+    [
+     "ad-directory-object"
+    ]
+   ],
+   [
+    "Microsoft Windows endpoints logs",
+    [
+     "windows-process-creation",
+     "powershell-script-block",
+     "windows-system-log-service",
+     "audit-policy-change",
+     "scheduled-task",
+     "file-share",
+     "file-and-object",
+     "powershell-module-logging"
+    ]
+   ],
+   [
+    "Virtualisation system logs",
+    [
+     "vmware-esxi"
+    ]
+   ],
+   [
+    "Operational technology logging",
+    []
+   ],
+   [
+    "Cloud platform logging",
+    [
+     "aws-cloudtrail",
+     "azure-activity-log",
+     "microsoft-entra",
+     "microsoft-365-unified",
+     "google"
+    ]
+   ],
+   [
+    "Container logs",
+    [
+     "kubernetes"
+    ]
+   ],
+   [
+    "Database logs",
+    []
+   ],
+   [
+    "Mobile device management",
+    []
+   ],
+   [
+    "Windows DNS server analytic event logs",
+    []
+   ],
+   [
+    "Linux endpoint auditing logs",
+    [
+     "linux-auditd",
+     "linux-syslog",
+     "sysmon-for-linux",
+     "osquery"
+    ]
+   ],
+   [
+    "Apple MacOS endpoint logs",
+    [
+     "macos-process-execution"
+    ]
+   ]
+  ],
+  "resources": [
+   [
+    "Yamato Security: EnableWindowsLogSettings",
+    "https://github.com/yamato-security/enablewindowslogsettings",
+    "Maintained scripts and guidance for Windows audit settings. Use it to apply the Windows rows here."
+   ],
+   [
+    "Australian Signals Directorate: Best practices for event logging and threat detection",
+    "https://www.cyber.gov.au/publication/best-practices-for-event-logging-and-threat-detection",
+    "Government baseline for a logging policy, written with partner agencies."
+   ],
+   [
+    "Splunk: A data-driven approach to Windows advanced audit policy",
+    "https://www.splunk.com/en_us/blog/security/windows-audit-policy-guide.html",
+    "Which Windows audit subcategories to enable and why."
+   ],
+   [
+    "MITRE Center for Threat-Informed Defense: Sensor Mappings to ATT&CK",
+    "https://ctid.mitre.org/projects/sensor-mappings-to-attack/",
+    "Maps individual sensor events to ATT&CK data sources."
+   ],
+   [
+    "DeTT&CT",
+    "https://github.com/rabobank-cdc/DeTTECT",
+    "A tool to score your own data sources and detection coverage against ATT&CK."
+   ],
+   [
+    "Splunk Security Essentials: Data Inventory",
+    "https://docs.splunk.com/Documentation/SSE/latest/User/SSEdata",
+    "Inside Splunk: shows which content can run on the data you already have."
+   ],
+   [
+    "Microsoft Sentinel: SOC optimization",
+    "https://learn.microsoft.com/azure/sentinel/soc-optimization/soc-optimization-access",
+    "Inside Sentinel: recommends data sources and rules by threat scenario."
+   ]
+  ]
+ },
  "retention": {
   "note": "These are published minimums for particular audiences, not advice for your organisation. Legal, contractual and insurance requirements can be longer.",
   "gap": "By default Entra ID keeps 7 or 30 days, CloudTrail event history keeps 90 days, and a Windows Security log at its default size can roll over far sooner, so meeting even the shortest benchmark usually needs export or forwarding.",

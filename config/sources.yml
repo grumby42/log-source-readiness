@@ -656,15 +656,19 @@ sources:
   sigma: []
   retention: eve.json grows until it is rotated; rotation and how many files to keep are set by the operator. Forward it off the sensor.
   verification:
-    status: partly
+    status: checked
     date: '2026-12-26'
-    confirmed: Suricata's EVE output writes alerts and protocol events such as http to a single eve.json file when eve-log is enabled, and it can be rotated on a schedule.
-    not_confirmed: The default file path and the test-signature step come from Elastic's integration guide, not Suricata's documentation.
+    confirmed: Suricata's EVE output writes alerts and protocol events such as http to a single eve.json file when eve-log is enabled, and it can be rotated on a schedule. Suricata's own documentation gives /var/log/suricata as the default log directory, shows the EVE JSON output enabled in the default configuration, and its quickstart tests detection with signature ID 2100498.
+    not_confirmed: ''
     sources:
     - title: 'Suricata: EVE JSON output'
       url: https://docs.suricata.io/en/latest/output/eve/eve-json-output.html
     - title: 'Elastic: Suricata integration (secondary source)'
       url: https://www.elastic.co/guide/en/integrations/current/suricata.html
+    - title: 'Suricata: EVE JSON output'
+      url: https://docs.suricata.io/en/latest/output/eve/eve-json-output.html
+    - title: 'Suricata: suricata.yaml'
+      url: https://docs.suricata.io/en/latest/configuration/suricata-yaml.html
   expiry:
     kind: rotation
     label: Until the operator's rotation removes it
@@ -1231,20 +1235,23 @@ sources:
   starter: false
   sigma:
   - product: gcp
-  retention: Depends on the log bucket the logs are stored in. Default periods were not checked.
+  retention: Google Cloud keeps Admin Activity, System Event and Workspace admin and login audit logs for 400 days in the _Required bucket, which cannot be changed. Data Access logs go to the _Default bucket, kept 30 days unless you set a longer period.
   verification:
     status: partly
     date: '2026-12-26'
-    confirmed: Google Cloud Admin Activity audit logs are always written and cannot be disabled; Data Access audit logs are off by default (except BigQuery) and are charged. Workspace audit logs reach Google Cloud only when Workspace data sharing is enabled.
-    not_confirmed: Default retention periods, and collection through the Workspace Reports API.
+    confirmed: Google Cloud Admin Activity audit logs are always written and cannot be disabled; Data Access audit logs are off by default (except BigQuery) and are charged. Workspace audit logs reach Google Cloud only when Workspace data sharing is enabled. Google's documentation gives 400 days for the _Required bucket and 30 days by default for the _Default bucket, and lists which audit logs go to each.
+    not_confirmed: Collection through the Workspace Reports API.
     sources:
     - title: 'Google Cloud: Best practices for Cloud Audit Logs'
       url: https://docs.cloud.google.com/logging/docs/audit/best-practices
     - title: 'Google Cloud: Audit logs for Google Workspace'
       url: https://docs.cloud.google.com/logging/docs/audit/gsuite-audit-logging
+    - title: 'Google Cloud: Log buckets and retention'
+      url: https://docs.cloud.google.com/logging/docs/store-log-entries
   expiry:
-    kind: unknown
-    label: Depends on the log bucket; defaults not checked
+    kind: days
+    days: 30
+    label: Data Access logs 30 days; Admin Activity logs 400 days
 - id: palo-alto
   priority: 3
   name: Palo Alto threat and traffic logs

@@ -1,0 +1,81 @@
+source:
+  title: 'Priority logs for SIEM ingestion: practitioner guidance (Australian Signals Directorate and partner agencies)'
+  url: https://www.cyber.gov.au/publication/priority-logs-for-siem-ingestion-practitioner-guidance
+note: Their categories are listed in their own order, which the guidance calls loosely prioritised and not applicable to every organisation. The matching of categories to rows is this project's judgement, made from the category headings.
+difference: The two lists rank by different things. The Australian guidance starts with endpoint detection tools and network devices. This checklist ranks by effort and by how many published rules a source unlocks, so built-in Windows settings and cloud audit logs come first and anything needing an agent or sensor comes second. If the client already runs an endpoint detection tool, follow the Australian order and collect its telemetry first.
+categories:
+- - Endpoint detection and response (EDR) logs
+  - - crowdstrike
+    - microsoft-defender
+    - sysmon-process-creation
+    - cisco-secure-client
+- - Network device logs
+  - - firewall-logs
+    - palo-alto
+    - cisco-ios
+    - network-intrusion
+    - zeek
+    - web-proxy
+- - Microsoft Domain Controller
+  - - kerberos
+    - logon-and-credential
+    - ad-account-and-group
+    - ntlm
+- - Active Directory (AD) and Domain Service security logs
+  - - ad-directory-object
+- - Microsoft Windows endpoints logs
+  - - windows-process-creation
+    - powershell-script-block
+    - windows-system-log-service
+    - audit-policy-change
+    - scheduled-task
+    - file-share
+    - file-and-object
+    - powershell-module-logging
+- - Virtualisation system logs
+  - - vmware-esxi
+- - Operational technology logging
+  - []
+- - Cloud platform logging
+  - - aws-cloudtrail
+    - azure-activity-log
+    - microsoft-entra
+    - microsoft-365-unified
+    - google
+- - Container logs
+  - - kubernetes
+- - Database logs
+  - []
+- - Mobile device management
+  - []
+- - Windows DNS server analytic event logs
+  - []
+- - Linux endpoint auditing logs
+  - - linux-auditd
+    - linux-syslog
+    - sysmon-for-linux
+    - osquery
+- - Apple MacOS endpoint logs
+  - - macos-process-execution
+resources:
+- - 'Yamato Security: EnableWindowsLogSettings'
+  - https://github.com/yamato-security/enablewindowslogsettings
+  - Maintained scripts and guidance for Windows audit settings. Use it to apply the Windows rows here.
+- - 'Australian Signals Directorate: Best practices for event logging and threat detection'
+  - https://www.cyber.gov.au/publication/best-practices-for-event-logging-and-threat-detection
+  - Government baseline for a logging policy, written with partner agencies.
+- - 'Splunk: A data-driven approach to Windows advanced audit policy'
+  - https://www.splunk.com/en_us/blog/security/windows-audit-policy-guide.html
+  - Which Windows audit subcategories to enable and why.
+- - 'MITRE Center for Threat-Informed Defense: Sensor Mappings to ATT&CK'
+  - https://ctid.mitre.org/projects/sensor-mappings-to-attack/
+  - Maps individual sensor events to ATT&CK data sources.
+- - DeTT&CT
+  - https://github.com/rabobank-cdc/DeTTECT
+  - A tool to score your own data sources and detection coverage against ATT&CK.
+- - 'Splunk Security Essentials: Data Inventory'
+  - https://docs.splunk.com/Documentation/SSE/latest/User/SSEdata
+  - 'Inside Splunk: shows which content can run on the data you already have.'
+- - 'Microsoft Sentinel: SOC optimization'
+  - https://learn.microsoft.com/azure/sentinel/soc-optimization/soc-optimization-access
+  - 'Inside Sentinel: recommends data sources and rules by threat scenario.'

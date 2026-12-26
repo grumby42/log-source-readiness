@@ -67,6 +67,43 @@ def event_ids(node, out):
             event_ids(x, out)
 
 
+def sigma_fields(det):
+    """Field names a Sigma rule's detection section reads (modifiers stripped)."""
+    out = set()
+    if not isinstance(det, dict):
+        return out
+    for key, val in det.items():
+        if key in ("condition", "timeframe"):
+            continue
+        for item in (val if isinstance(val, list) else [val]):
+            if isinstance(item, dict):
+                for k in item:
+                    name = str(k).split("|")[0].strip()
+                    if name and name != "EventID":
+                        out.add(name)
+    return out
+
+
+def splunk_fields(rule):
+    """Data model fields a Splunk rule filters on (its WHERE clause), for rules that query a data model."""
+    s = str(rule.get("search") or "")
+    sets = {m.group(2) or m.group(1) for m in re.finditer(r"datamodel\s*=\s*([A-Za-z_]+)(?:\.([A-Za-z_]+))?", s)}
+    out = set()
+    seg = re.search(r"(?is)\bwhere\b(.*?)\bby\b", s)
+    if not seg:
+        return out
+    s = seg.group(1)
+    for ds in sets:
+        for m in re.finditer(r"\b" + re.escape(ds) + r"\.([a-z_][A-Za-z0-9_]*)", s):
+            out.add(ds + "." + m.group(1))
+    return out
+
+
+def top_fields(sets, n=8):
+    cnt = collections.Counter(f for s in sets for f in s)
+    return [[f, k] for f, k in sorted(cnt.items(), key=lambda x: (-x[1], x[0]))[:n]]
+
+
 def load_sigma(path):
     rules = []
     for d in SIGMA_DIRS:
@@ -93,7 +130,7 @@ def load_sigma(path):
             rules.append({"title": str(r.get("title") or ""), "path": os.path.relpath(f, path).replace(os.sep, "/"),
                           "product": ls.get("product"), "category": ls.get("category"), "service": ls.get("service"),
                           "level": str(r.get("level") or "").lower(), "event_ids": ids, "techniques": techs, "cves": cves, "i": len(rules),
-                          "date": str(r.get("date") or "")})
+                          "date": str(r.get("date") or ""), "fields": sigma_fields(r.get("detection"))})
     return rules
 
 
@@ -302,6 +339,9 @@ def main():
             "tactics": [{"id": t, "name": tactic_names.get(t, t), "rules": tac[t]} for t in order],
             "data_components": comps, "splunk_sources": sorted(names),
             "new_rules": len(recent), "new_cves": recent_cve,
+            "fields": {"sigma": top_fields([sr["fields"] for sr in srules]), "sigma_rules": sum(1 for sr in srules if sr["fields"]),
+                       "splunk": top_fields([f for f in (splunk_fields(r) for r in rules) if f]),
+                       "splunk_rules": sum(1 for r in rules if splunk_fields(r))},
         })
 
     all_names = collections.Counter(s for r in prod for s in split_sources(r))
@@ -404,6 +444,28 @@ def main():
         "unmapped_source_count": len(unmapped),
         "sources": rows,
     }
+    needs = collections.defaultdict(list)
+    for row in rows:
+        for i in rule_index[row["id"]]["s"]:
+            needs[i].append(row["name"])
+    sig_recent = [sr for sr in sigma_rules if sr["date"].replace("/", "-") >= cutoff]
+    data["digest"] = {
+        "days": a.recent_days, "since": cutoff,
+        "splunk_base": f"https://github.com/splunk/security_content/blob/{a.commit or 'develop'}/",
+        "sigma_base": f"https://github.com/SigmaHQ/sigma/blob/{a.sigma_commit or 'master'}/",
+        "splunk": [[r.get("name", ""), r["_path"], r.get("type", ""), ", ".join(r.get("cve") or []), needs.get(r["_i"], [])] for r in recent_all],
+        "sigma": [[sr["title"], sr["path"], sr["level"]] for sr in sorted(sig_recent, key=lambda x: x["date"], reverse=True)],
+        "kev": [e["cve"] for e in data["exploited"] if (e.get("added") or "") >= cutoff],
+    }
+    cmp_path = os.path.join(os.path.dirname(a.config), "compare.yml")
+    if os.path.exists(cmp_path):
+        cmp = load_yaml(cmp_path)
+        known = {row["id"] for row in rows}
+        for name, ids in cmp.get("categories") or []:
+            bad = [i for i in ids if i not in known]
+            if bad:
+                sys.exit(f"compare.yml names unknown row ids under {name}: {bad}")
+        data["compare"] = cmp
     ret = load_yaml(a.retention) if os.path.exists(a.retention) else {}
     data["retention"] = ret
     os.makedirs(a.out, exist_ok=True)

@@ -63,6 +63,7 @@ a{color:var(--acc)}
 .qs{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;margin-top:8px;font-size:.85rem}
 .qs select,#gapname{font:inherit;padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%}
 #exp h3{font-size:.92rem;margin:14px 0 2px}#exp ul{margin:4px 0 0;padding-left:18px}#exp li{margin:3px 0}#exp select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%}
+#dig h3,#cmp h3{font-size:.92rem;margin:14px 0 2px}#dig ul,#cmp ul{margin:4px 0 0;padding-left:18px}#dig li,#cmp li{margin:3px 0}#dig textarea{width:100%;height:150px;margin-top:8px;font:12px/1.4 ui-monospace,monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px}
 #gap h3{font-size:.92rem;margin:14px 0 2px}
 #gap .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
 @media (max-width:640px){
@@ -85,6 +86,7 @@ body.printrep main>*:not(#gap){display:none}body.printrep .noprint{display:none}
 <div id="banner"></div>
 <div class="stats" id="stats"></div>
 <div class="panel" id="start"></div>
+<details class="panel" id="dig"><summary id="digsum">What changed recently</summary><div id="digbody"></div></details>
 <details class="panel" id="kev"><summary>Known-exploited vulnerabilities with published detections</summary><div id="kevbody"></div></details>
 <details class="panel" id="ret"><summary>How long should logs be kept?</summary><div id="retbody"></div></details>
 <details class="panel" id="exp"><summary>What evidence disappears first?</summary><div id="expbody"></div></details>
@@ -102,6 +104,7 @@ body.printrep main>*:not(#gap){display:none}body.printrep .noprint{display:none}
   <select id="so" aria-label="Sort"><option value="">Recommended order</option><option value="rules">Most rules</option><option value="kev">Most known-exploited CVEs</option><option value="effort">Lowest effort</option></select>
 </div>
 <div id="list"></div>
+<details class="panel" id="cmp"><summary>How this compares with other guidance</summary><div id="cmpbody"></div></details>
 <footer>
 <p><b>How to read this.</b> Rule counts are the number of published rules that can run on that source. Many rules accept several sources, so rows overlap and must not be added together. Splunk rules are production status only. Alert-grade rules are designed to alert on their own; anomaly rules feed risk scoring; hunting rules are run by an analyst. Sigma counts are matched by log source and, for Windows Security and System logs, by event ID.</p>
 <p><b>Limits.</b> Counts show where published detection logic exists. They are not proof of coverage: every rule has to be tested and tuned in your environment. Setting names, effort and cost notes are hand-written guidance. Each row states whether it has been checked against vendor documentation, what was confirmed, what was not, and the sources; confirm anything unchecked before changing production systems. "Known-exploited" means the CVE is in the CISA Known Exploited Vulnerabilities catalog on the build date.</p>
@@ -168,6 +171,10 @@ function draw(){
     if(s.cis&&s.cis.length)chips(b,D.frameworks.cis,s.cis.map(function(x){return x.id+" "+x.title}));
     if(s.csf&&s.csf.length)chips(b,D.frameworks.csf,s.csf.map(function(x){return x.id+" ("+x.title+")"}));
     if(s.new_rules||s.sigma_new)sec(b,"New in the last "+D.recent.days+" days",s.new_rules+" Splunk and "+s.sigma_new+" Sigma rule(s)"+(s.new_cves.length?": "+s.new_cves.join(", "):""));
+    var F=s.fields||{};function fl(a){return a.map(function(x){return x[0]+" "+x[1]})}
+    if((F.sigma||[]).length||(F.splunk||[]).length){b.appendChild(el("h3",null,"Fields the rules read most"));b.appendChild(el("p",null,"A rule cannot match if a field it reads is missing or empty in your logs. Check that these arrive filled in. The number is how many rules read the field. Sigma and Splunk each use their own standard field names, which your SIEM maps from the raw log, so the raw name can differ."));
+      if((F.sigma||[]).length)chips(b,"Sigma rules, Sigma field names ("+F.sigma_rules+" rules)",fl(F.sigma));
+      if((F.splunk||[]).length)chips(b,"Splunk rules, data model fields they filter on ("+F.splunk_rules+" rules that query a data model)",fl(F.splunk))}
     var VL={checked:"Checked against vendor documentation",partly:"Partly checked against vendor documentation",not:"Not yet checked against vendor documentation"},v=s.verification;
     b.appendChild(el("h3",null,"Verification"));var vp=el("p");vp.appendChild(el("span","vk v"+v.status,VL[v.status]+(v.date?" on "+v.date:"")+". "));
     if(v.confirmed)vp.appendChild(document.createTextNode("Confirmed: "+v.confirmed+" "));if(v.not_confirmed)vp.appendChild(document.createTextNode("Not confirmed: "+v.not_confirmed));
@@ -235,6 +242,30 @@ fetch("data.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(
       rows.forEach(function(r){var s=r[0],li=el("li"),b=el("button","link",s.name);b.type="button";b.addEventListener("click",function(){$("q").value=s.name;$("fv").value="";$("fe").value="";$("ft").value="";draw();$("list").scrollIntoView({behavior:"smooth"})});li.appendChild(b);li.appendChild(document.createTextNode(": "+s.expiry.label+"."));ul.appendChild(li)});XO.appendChild(ul)});
     if(!XO.firstChild)XO.appendChild(el("p","sub","No ranked source for this selection."))}
   xs.addEventListener("change",drawExp);drawExp();
+  var DG=d.digest,DB=$("digbody");
+  if(DG){$("digsum").textContent="What changed in the last "+DG.days+" days";var exs={};ex.forEach(function(e){exs[e.cve]=e});
+    var lines=["Log source readiness: changes since "+DG.since+" (build "+d.build_id+")",""];
+    DB.appendChild(el("p",null,"Since "+DG.since+": "+DG.kev.length+" vulnerability(ies) added to the CISA catalog that have a published rule, "+DG.splunk.length+" new Splunk rule(s) and "+DG.sigma.length+" new Sigma rule(s). Dates are the rule authors' creation dates."));
+    function lst(title,items,render,text){if(!items.length)return;DB.appendChild(el("h3",null,title+" ("+items.length+")"));var ul=el("ul");items.slice(0,40).forEach(function(x){ul.appendChild(render(x))});if(items.length>40)ul.appendChild(el("li",null,"and "+(items.length-40)+" more"));DB.appendChild(ul);lines.push(title+" ("+items.length+"):");items.slice(0,40).forEach(function(x){lines.push("- "+text(x))});if(items.length>40)lines.push("- and "+(items.length-40)+" more");lines.push("")}
+    function lk(t,u){var a=el("a",null,t);a.href=u;a.rel="noopener noreferrer";a.target="_blank";return a}
+    function enc(p){return p.split("/").map(encodeURIComponent).join("/")}
+    lst("Newly listed as exploited, with a published rule",DG.kev,function(c){var e=exs[c]||{},li=el("li");li.appendChild(document.createTextNode(c+" ("+(e.vendor||"")+" "+(e.product||"")+"), added "+(e.added||"")+". Needs: "+((e.sources||[]).join("; ")||"a source this checklist does not rank yet")+"."));return li},function(c){var e=exs[c]||{};return c+" ("+(e.vendor||"")+" "+(e.product||"")+"), added "+(e.added||"")+". Needs: "+((e.sources||[]).join("; ")||"a source not ranked here")});
+    lst("New Splunk rules",DG.splunk,function(r){var li=el("li");li.appendChild(lk(r[0],DG.splunk_base+enc(r[1])));li.appendChild(document.createTextNode(" \u2014 "+r[2]+(r[3]?", "+r[3]:"")+". Needs: "+(r[4].join("; ")||"a source this checklist does not rank yet")+"."));return li},function(r){return r[0]+" ("+r[2]+(r[3]?", "+r[3]:"")+"). Needs: "+(r[4].join("; ")||"a source not ranked here")});
+    lst("New Sigma rules",DG.sigma,function(r){var li=el("li");li.appendChild(lk(r[0],DG.sigma_base+enc(r[1])));if(r[2])li.appendChild(document.createTextNode(" \u2014 "+r[2]));return li},function(r){return r[0]+(r[2]?" ["+r[2]+"]":"")});
+    lines.push("Rule counts show where published detection logic exists, not tested coverage.");lines.push(location.href.split("#")[0]);
+    DB.appendChild(el("h3",null,"Plain text to forward"));var ta=document.createElement("textarea");ta.readOnly=true;ta.value=lines.join("\n");ta.setAttribute("aria-label","Digest as plain text");DB.appendChild(ta);
+    var cb=el("button","btn","Copy text");cb.type="button";cb.addEventListener("click",function(){ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(function(){cb.textContent="Copied"},function(){cb.textContent=ok?"Copied":"Select the text and copy it"})}else cb.textContent=ok?"Copied":"Select the text and copy it"});DB.appendChild(cb)}
+  else $("dig").style.display="none";
+  var CM=d.compare,CB2=$("cmpbody");
+  if(CM){var byid={};d.sources.forEach(function(s){byid[s.id]=s});CB2.appendChild(el("h3",null,"Against government guidance on priority logs"));var cp=el("p");cp.appendChild(document.createTextNode("Compared with "));var ca=el("a",null,CM.source.title);ca.href=CM.source.url;ca.rel="noopener noreferrer";ca.target="_blank";cp.appendChild(ca);cp.appendChild(document.createTextNode(". "+CM.note));CB2.appendChild(cp);
+    var sc2=el("div","scroll"),T2=el("table"),h2=el("tr");["Their order","Their category","Rows here","Priority here"].forEach(function(x){h2.appendChild(el("th",null,x))});T2.appendChild(h2);
+    CM.categories.forEach(function(c,i){var rs=c[1].map(function(id){return byid[id]}).filter(Boolean),tr=el("tr"),cnt={};rs.forEach(function(s){cnt[s.priority]=(cnt[s.priority]||0)+1});
+      tr.appendChild(el("td",null,String(i+1)));tr.appendChild(el("td",null,c[0]));tr.appendChild(el("td",null,rs.length?rs.map(function(s){return s.name}).join("; "):"No row here"));tr.appendChild(el("td",null,rs.length?[1,2,3].filter(function(k){return cnt[k]}).map(function(k){return PRI[k]+" \u00d7"+cnt[k]}).join(", "):"Not covered"));T2.appendChild(tr)});
+    stack(T2);sc2.appendChild(T2);CB2.appendChild(sc2);CB2.appendChild(el("p",null,CM.difference));
+    var used={};CM.categories.forEach(function(c){c[1].forEach(function(id){used[id]=1})});var extra=d.sources.filter(function(s){return !used[s.id]}).map(function(s){return s.name});
+    if(extra.length)CB2.appendChild(el("p","sub","Rows here with no matching category heading in that guidance: "+extra.join("; ")+"."));
+    CB2.appendChild(el("h3",null,"Related resources, and when to use them"));var ru=el("ul");(CM.resources||[]).forEach(function(r){var li=el("li");if(/^https:\/\//.test(r[1])){var a=el("a",null,r[0]);a.href=r[1];a.rel="noopener noreferrer";a.target="_blank";li.appendChild(a)}else li.appendChild(document.createTextNode(r[0]));li.appendChild(document.createTextNode(". "+r[2]));ru.appendChild(li)});CB2.appendChild(ru)}
+  else $("cmp").style.display="none";
   var G=$("gap");G.appendChild(el("h2",null,"Client gap report"));
   G.appendChild(el("p","noprint","Set a status for each log source, then build a one-page summary: which investigations the published rules can support today, and which three sources would add the most. Statuses stay in this browser; nothing is sent anywhere."));
   var qd=document.createElement("details");qd.className="noprint";qd.style.marginTop="8px";qd.appendChild(el("summary",null,"Set statuses quickly"));var qg=el("div","qs");qd.appendChild(qg);G.appendChild(qd);
