@@ -627,16 +627,29 @@ sources:
   name: Okta system log
   environment: Identity
   match: ^Okta
-  turn_on: Collect the Okta System Log through the API or a log stream.
+  turn_on: Collect the Okta System Log through the System Log API (/api/v1/logs), or use Log Streaming, which targets Amazon EventBridge or Splunk Cloud. Nothing has to be enabled for events to be recorded.
   verify: Fail a sign-in on purpose and confirm the event arrives.
   why: MFA fatigue, session hijacking and suspicious administrator activity.
   volume: Low
   effort: Low
-  cost: Included; retention is limited by the vendor
+  cost: Included
   investigate: Sign-ins, MFA events, and administrator and policy changes across every application behind single sign-on.
   starter: false
   sigma:
   - product: okta
+  retention: Okta keeps a 90-day sliding window of System Log events. Export or stream them to keep more.
+  verification:
+    status: checked
+    date: '2026-12-26'
+    confirmed: The System Log API, the two log streaming targets, and the 90-day retention window.
+    not_confirmed: ''
+    sources:
+    - title: 'Okta: Monitor Okta (developer documentation)'
+      url: https://developer.okta.com/docs/concepts/monitor
+    - title: 'Okta: Access and export System Log events'
+      url: https://support.okta.com/help/s/article/Exporting-Okta-Log-Data
+    - title: 'Okta: Log streaming'
+      url: https://help.okta.com/oie/en-us/content/Topics/reports/log-streaming/about-log-streams.htm
 - id: cisco-duo
   priority: 2
   name: Cisco Duo administrator and activity logs
@@ -658,7 +671,7 @@ sources:
   name: Firewall logs (Cisco Secure Firewall, ASA)
   environment: Network
   match: ^Cisco (Secure Firewall|ASA)
-  turn_on: Send intrusion, connection and file events to the SIEM by syslog or eStreamer.
+  turn_on: 'Secure Firewall Threat Defense: send security events (connection, Security Intelligence, intrusion, file and malware) to the SIEM by syslog or eStreamer. Cisco treats threat events as the first priority. File and malware events are a single on-or-off choice over syslog.'
   verify: Confirm each of the three event types arrives from every firewall.
   why: Mostly anomaly-grade rules. Connection logs are also essential for investigations.
   volume: High
@@ -668,22 +681,42 @@ sources:
   starter: false
   sigma:
   - category: firewall
+  retention: On-box retention was not checked. Forward events off the firewall.
+  verification:
+    status: partly
+    date: '2026-12-26'
+    confirmed: 'For Secure Firewall Threat Defense: security events are connection, Security Intelligence, intrusion, and file and malware events; they can be sent by syslog or eStreamer; and Cisco ranks threat events as the top priority for external logging.'
+    not_confirmed: ASA logging commands, and default on-box retention.
+    sources:
+    - title: 'Cisco: Secure Firewall logging best practices'
+      url: https://secure.cisco.com/secure-firewall/docs/logging-best-practices
+    - title: 'Cisco: Send security event syslog messages from FTD devices'
+      url: https://docs.manage.security.cisco.com/t_send-security-event-syslog-messages-from-ftd-devices.html
 - id: azure-activity-log
   priority: 2
   name: Azure activity log
   environment: Azure
   match: ^Azure (Audit|Monitor)
-  turn_on: 'Azure portal > Monitor > Activity log > Export Activity Logs: add a diagnostic setting on each subscription that sends the Administrative, Security and Policy categories to an Event Hub or Log Analytics workspace.'
+  turn_on: 'Azure portal > Monitor > Activity log > Export Activity Logs: add a diagnostic setting on each subscription that sends the categories you need (at least Administrative, Security and Policy) to a Log Analytics workspace, Event Hub or storage account.'
   verify: Create and delete a test resource group and confirm both operations arrive.
   why: 'The Azure counterpart of AWS CloudTrail: control-plane changes to subscriptions and resources. It is separate from Entra ID logs and has to be exported per subscription.'
   volume: Medium
   effort: Low
-  cost: Free to generate; the export destination is charged
+  cost: No charge for the 90 days Azure keeps, and Microsoft states no ingestion charge for activity log data in a Log Analytics workspace
   investigate: Who created, changed or deleted which Azure resource, from which address, including role assignments and network rule changes.
   starter: false
   sigma:
   - product: azure
     service: activitylogs
+  retention: Azure keeps activity log events for 90 days and then deletes them. Export them with a diagnostic setting to keep more.
+  verification:
+    status: checked
+    date: '2026-12-26'
+    confirmed: The Export Activity Logs diagnostic setting, the 90-day retention, and that there is no charge for those 90 days or for activity log data sent to a Log Analytics workspace.
+    not_confirmed: ''
+    sources:
+    - title: 'Microsoft: Activity log in Azure Monitor'
+      url: https://learn.microsoft.com/en-us/azure/azure-monitor/platform/activity-log
 - id: crowdstrike
   priority: 3
   name: CrowdStrike Falcon raw telemetry (ProcessRollup2)
@@ -907,8 +940,8 @@ sources:
   name: osquery results
   environment: Linux, macOS and Windows
   match: ^Osquery
-  turn_on: Deploy osquery with scheduled queries and forward the results log.
-  verify: Confirm scheduled query results arrive from each host.
+  turn_on: Deploy osquery with a schedule of queries in its configuration file, and forward the results log. By default results are written as JSON to /var/log/osquery/osqueryd.results.log, or to C:\Program Files\osquery\log on Windows.
+  verify: Add a simple scheduled query, restart the daemon, and confirm entries appear in osqueryd.results.log and reach the SIEM.
   why: Useful where Sysmon or auditd is not an option.
   volume: Low
   effort: Medium
@@ -916,6 +949,17 @@ sources:
   investigate: 'Point-in-time host state: installed software, listening ports, logged-in users and persistence items.'
   starter: false
   sigma: []
+  retention: A local file that grows until rotated; rotation was not checked. Forward it off the host.
+  verification:
+    status: checked
+    date: '2026-12-26'
+    confirmed: The default filesystem logger, the results log path on Linux and the log directory on Windows, and that results come from queries listed in the configuration's schedule.
+    not_confirmed: ''
+    sources:
+    - title: 'osquery: Logging (version 4.5.1 documentation)'
+      url: https://osquery.readthedocs.io/en/4.5.1/deployment/logging/
+    - title: 'Red Hat: How to schedule Osquery'
+      url: https://www.redhat.com/en/blog/osquery-scheduled-queries
 - id: linux-syslog
   priority: 3
   name: Linux syslog (messages, secure)
@@ -954,7 +998,7 @@ sources:
   name: GitHub audit log
   environment: Source code and CI/CD
   match: ^GitHub
-  turn_on: 'Enterprise: enable audit log streaming. Organisation: pull the audit log through the API.'
+  turn_on: 'GitHub Enterprise Cloud: set up audit log streaming, which GitHub strongly recommends, or pull the audit log through the API. Git events (clone, fetch, push) do not appear in the web view and are available only by export or streaming.'
   verify: Change and revert a test repository setting and confirm the event arrives.
   why: Anomaly-grade rules covering tampering with code protection and pipelines.
   volume: Low
@@ -964,12 +1008,23 @@ sources:
   starter: false
   sigma:
   - product: github
+  retention: GitHub Enterprise Cloud keeps most audit events for 180 days and Git events for 7 days. GitHub Enterprise Server keeps audit logs indefinitely unless configured otherwise.
+  verification:
+    status: checked
+    date: '2026-12-26'
+    confirmed: The 180-day audit log window, the 7-day window for Git events, that Git events are available only by export or streaming, and that streaming is a GitHub Enterprise Cloud feature.
+    not_confirmed: ''
+    sources:
+    - title: 'GitHub: Audit log for an enterprise'
+      url: https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/security-and-compliance/audit-log-for-an-enterprise
+    - title: 'GitHub: Access, capture and consume your audit logs'
+      url: https://resources.github.com/learn/pathways/administration-governance/essentials/access-capture-consume-audit-logs
 - id: kubernetes
   priority: 3
   name: Kubernetes audit log
   environment: Kubernetes
   match: ^Kube
-  turn_on: Set an audit policy on the API server, or enable control plane audit logging on the managed service.
+  turn_on: 'Self-managed: start the API server with --audit-policy-file and --audit-log-path; without a policy file no audit events are logged. Amazon EKS: turn on the audit log type under control plane logging, which is off by default. Other managed services have their own setting.'
   verify: Create a test pod and find the request in the audit log.
   why: Anomaly-grade rules. Splunk's coverage is thin, so compare the Sigma count.
   volume: High
@@ -979,12 +1034,23 @@ sources:
   starter: false
   sigma:
   - product: kubernetes
+  retention: 'Self-managed: a local file rotated by the API server''s audit log flags. Managed services: set by the cloud provider''s log service. Defaults were not checked.'
+  verification:
+    status: partly
+    date: '2026-12-26'
+    confirmed: The API server logs no audit events unless an audit policy file is supplied, the --audit-policy-file and --audit-log-path flags, and that Amazon EKS control plane logs are off by default, enabled per log type and charged through CloudWatch.
+    not_confirmed: Azure AKS and Google GKE were not checked.
+    sources:
+    - title: 'Kubernetes: Auditing'
+      url: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+    - title: 'AWS: Send EKS control plane logs to CloudWatch Logs'
+      url: https://docs.aws.amazon.com/eks/latest/userguide/api-server-flags.html
 - id: google
   priority: 3
   name: Google Workspace and Google Cloud audit logs
   environment: Google
   match: ^(G Suite|Google)
-  turn_on: 'Workspace: export audit logs or collect through the Reports API. Google Cloud: route Admin Activity logs with a log sink.'
+  turn_on: 'Google Cloud: Admin Activity audit logs are always written. Turn on Data Access audit logs for the services that matter (off by default and charged), and route logs with a log sink. Workspace: enable Workspace data sharing with Google Cloud to receive Workspace audit logs there.'
   verify: Fail a sign-in on purpose and confirm the event arrives.
   why: Coverage in this library is thin, so supplement from other rule sets.
   volume: Low
@@ -994,13 +1060,24 @@ sources:
   starter: false
   sigma:
   - product: gcp
+  retention: Depends on the log bucket the logs are stored in. Default periods were not checked.
+  verification:
+    status: partly
+    date: '2026-12-26'
+    confirmed: Google Cloud Admin Activity audit logs are always written and cannot be disabled; Data Access audit logs are off by default (except BigQuery) and are charged. Workspace audit logs reach Google Cloud only when Workspace data sharing is enabled.
+    not_confirmed: Default retention periods, and collection through the Workspace Reports API.
+    sources:
+    - title: 'Google Cloud: Best practices for Cloud Audit Logs'
+      url: https://docs.cloud.google.com/logging/docs/audit/best-practices
+    - title: 'Google Cloud: Audit logs for Google Workspace'
+      url: https://docs.cloud.google.com/logging/docs/audit/gsuite-audit-logging
 - id: palo-alto
   priority: 3
   name: Palo Alto threat and traffic logs
   environment: Network
   match: ^Palo
-  turn_on: Forward Threat and Traffic logs by syslog.
-  verify: Confirm both log types arrive from every firewall.
+  turn_on: Create a syslog server profile, then a Log Forwarding profile (Objects > Log Forwarding) that sends Traffic and Threat logs to it, and attach that profile to each security policy rule. Rules without the profile forward nothing. For Traffic logs choose logging at session end, start, or both.
+  verify: Confirm both log types arrive from every firewall, and spot-check that traffic matching several different rules appears.
   why: Most of these rules are tied to specific CVEs.
   volume: High
   effort: Medium
@@ -1008,6 +1085,17 @@ sources:
   investigate: Threat signatures triggered and traffic allowed or denied, by source, destination and application.
   starter: false
   sigma: []
+  retention: Local log storage on the firewall is limited and the oldest logs are deleted as it fills, so forward them.
+  verification:
+    status: checked
+    date: '2026-12-26'
+    confirmed: The syslog server profile, the Log Forwarding profile for Traffic and Threat logs, that the profile must be attached to security policy rules, the session start and end options, and that local log storage is limited.
+    not_confirmed: ''
+    sources:
+    - title: 'Palo Alto Networks: Configure syslog monitoring'
+      url: https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/monitoring/use-syslog-for-monitoring/configure-syslog-monitoring
+    - title: 'Palo Alto Networks: Configure log forwarding'
+      url: https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/monitoring/configure-log-forwarding
 - id: zeek
   priority: 3
   name: Zeek network logs
