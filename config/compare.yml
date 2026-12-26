@@ -36,7 +36,7 @@ categories:
 - - Virtualisation system logs
   - - vmware-esxi
 - - Operational technology logging
-  - []
+  - - operational-technology
 - - Cloud platform logging
   - - aws-cloudtrail
     - azure-activity-log
@@ -46,9 +46,9 @@ categories:
 - - Container logs
   - - kubernetes
 - - Database logs
-  - []
+  - - database-audit
 - - Mobile device management
-  - []
+  - - mobile-device-management
 - - Windows DNS server analytic event logs
   - - windows-dns-server
 - - Linux endpoint auditing logs

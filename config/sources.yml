@@ -314,7 +314,7 @@ sources:
   match: ^(ASL )?AWS(?! Bedrock)
   turn_on: Create a multi-Region trail for management events, as an organisation trail if AWS Organizations is used, delivered to S3. Trails created in the console are multi-Region by default.
   verify: Run aws cloudtrail describe-trails, then aws cloudtrail get-trail-status --name <trail> and confirm IsLogging is true. Status is reported per Region.
-  why: A large cloud rule set in both libraries. A second trail delivering the same management events is billed, so check for existing trails first. Check which rules need data events before paying for them.
+  why: 'A large cloud rule set in all three libraries. A second trail delivering the same management events is billed, so check for existing trails first. Almost every rule here runs on management events: one Splunk rule needs S3 data events (GetObject), which are off by default and charged per event.'
   volume: Medium
   effort: Low
   cost: First copy of management events is free; extra copies, data events and S3 storage are charged
@@ -327,8 +327,8 @@ sources:
   verification:
     status: partly
     date: '2026-12-26'
-    confirmed: 'The 90-day event history and its limits, that a trail is needed beyond that, the multi-Region recommendation, and the IsLogging field of get-trail-status. AWS pricing: the first copy of management events delivered in each Region is free, further copies are charged, and data events are charged from the first event.'
-    not_confirmed: Which rules in the two libraries need data events.
+    confirmed: 'The 90-day event history and its limits, that a trail is needed beyond that, the multi-Region recommendation, and the IsLogging field of get-trail-status. AWS pricing: the first copy of management events delivered in each Region is free, further copies are charged, and data events are charged from the first event. AWS says trails do not log data events by default and charges extra for them, and gives S3 GetObject, PutObject and DeleteObject and Lambda Invoke as examples. Checked against those examples, one Splunk rule relies on a data event (AWS Exfiltration via Anomalous GetObject API Activity); the other Splunk rules name management events or none.'
+    not_confirmed: 'Whether the S3 operations named by one Sigma rule (AWS S3 Data Management Tampering: RestoreObject, ReplicateObject) are data events. AWS''s page does not list them.'
     sources:
     - title: 'AWS: Working with CloudTrail event history'
       url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html
@@ -340,6 +340,8 @@ sources:
       url: https://aws.amazon.com/cloudtrail/pricing/
     - title: 'AWS: Managing CloudTrail trail costs'
       url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-trail-manage-costs.html
+    - title: 'AWS: Logging data events'
+      url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html
   expiry:
     kind: days
     label: 90 days of management events; data events are not kept at all without a trail
@@ -1146,7 +1148,7 @@ sources:
   name: Linux syslog (messages, secure)
   environment: Linux
   match: ^Linux (Messages|Secure)
-  turn_on: Forward /var/log/secure (Red Hat family) or /var/log/auth.log (Debian, Ubuntu). On systems without rsyslog, reported to include a default Debian 12 install, these files do not exist and the same events are only in the systemd journal, so collect the journal instead.
+  turn_on: 'Forward /var/log/secure (Red Hat family) or /var/log/auth.log (Debian, Ubuntu). On systems without rsyslog, reported to include a default Debian 12 install, these files do not exist and the same events are only in the systemd journal, so collect the journal instead. On Debian 12, rsyslog is no longer installed by default and logs go to the systemd journal, so the text files may not exist: forward the journal, or install rsyslog.'
   verify: Fail an SSH login on purpose and find it in the collected logs. If the file is missing, check journalctl -u ssh (Debian family) or journalctl -u sshd (Red Hat family).
   why: Most of these rules are tied to specific CVEs.
   volume: Medium
@@ -1167,13 +1169,15 @@ sources:
   verification:
     status: partly
     date: '2026-12-26'
-    confirmed: Authentication events are written to /var/log/secure on Red Hat family systems and /var/log/auth.log on Debian and Ubuntu.
-    not_confirmed: All sources are third-party. That a default Debian 12 install has no auth.log, and the four-week rotation default, each come from a single third-party source.
+    confirmed: Authentication events are written to /var/log/secure on Red Hat family systems and /var/log/auth.log on Debian and Ubuntu. Debian's release notes say rsyslog is no longer installed by default in Debian 12, that logs go to the systemd journal, and that journalctl reads them.
+    not_confirmed: The log rotation default and the Red Hat-family file names, which come from third-party sources.
     sources:
     - title: 'Elastic: Grokking the Linux authorization logs (secondary source)'
       url: https://www.elastic.co/de/blog/grokking-the-linux-authorization-logs
     - title: 'SOC Prime: Where to find sshd logs (secondary source)'
       url: https://socprime.com/blog/where-to-find-ssh-sshd-logs-on-linux-and-how-to-export-them/
+    - title: 'Debian 12 release notes: changes to system logging'
+      url: https://www.debian.org/releases/bookworm/amd64/release-notes/ch-information.en.html
   expiry:
     kind: rotation
     label: Set by logrotate on the host
@@ -1366,7 +1370,7 @@ sources:
   name: AI and LLM platform logs (Bedrock, Ollama, MCP servers, Microsoft 365 Copilot)
   environment: AI services
   match: (Bedrock|Ollama|MCP|Copilot)
-  turn_on: 'Amazon Bedrock: turn on model invocation logging in each Region where Bedrock is used (it is off by default) with an S3 or CloudWatch Logs destination, and forward it. Other platforms have their own setting.'
+  turn_on: 'Amazon Bedrock: turn on model invocation logging in each Region where Bedrock is used (it is off by default) with an S3 or CloudWatch Logs destination, and forward it. Microsoft 365 Copilot: interactions are recorded in the Microsoft 365 unified audit log automatically once auditing is on (record type CopilotInteraction), so collecting that log covers it. Ollama and MCP servers were not checked.'
   verify: Send a test prompt and confirm the invocation record arrives.
   why: 'A new area: nearly all rules are anomaly or hunting grade.'
   volume: Medium
@@ -1379,11 +1383,13 @@ sources:
   verification:
     status: partly
     date: '2026-12-26'
-    confirmed: Amazon Bedrock model invocation logging is disabled by default, is enabled per Region, and delivers to S3 or CloudWatch Logs in the same account and Region.
-    not_confirmed: Ollama, MCP servers and Microsoft 365 Copilot were not checked.
+    confirmed: Amazon Bedrock model invocation logging is disabled by default, is enabled per Region, and delivers to S3 or CloudWatch Logs in the same account and Region. Microsoft says audit records for Microsoft 365 Copilot interactions are generated automatically as part of Audit (Standard) once auditing is enabled, with the record type CopilotInteraction.
+    not_confirmed: Ollama and MCP servers.
     sources:
     - title: 'AWS: Monitor model invocation (Amazon Bedrock)'
       url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html
+    - title: 'Microsoft: Audit logs for Copilot and AI applications'
+      url: https://learn.microsoft.com/en-us/purview/audit-copilot
   expiry:
     kind: collector
     label: Nothing exists until logging is enabled; then kept where you send it
@@ -1492,42 +1498,47 @@ sources:
   effort: Low
   cost: Needs a Defender XDR licence; ingestion cost was not checked
   investigate: What ran, what it connected to and which files it touched on each onboarded device.
-  retention: Not checked. Retention in Sentinel is set on the workspace.
+  retention: Defender keeps up to 30 days of raw data for advanced hunting (up to 90 with an eligible licence, per Microsoft). Stream the tables to a SIEM to keep more.
   expiry:
-    kind: unknown
-    label: Default retention not checked
+    kind: days
+    days: 30
+    label: 30 days of raw data in Defender advanced hunting
   verification:
     status: partly
     date: '2026-12-26'
-    confirmed: Microsoft's connector page describes selecting each Defender for Endpoint table under Connect events and lists a Defender XDR licence among the prerequisites.
-    not_confirmed: The verify step, ingestion cost, default retention, and collection into SIEMs other than Sentinel.
+    confirmed: Microsoft's connector page describes selecting each Defender for Endpoint table under Connect events and lists a Defender XDR licence among the prerequisites. Microsoft says advanced hunting can query up to 30 days of raw data.
+    not_confirmed: The verify step, ingestion cost, and collection into SIEMs other than Sentinel.
     sources:
     - title: 'Microsoft: Connect data from Microsoft Defender XDR to Microsoft Sentinel'
       url: https://learn.microsoft.com/en-us/azure/sentinel/connect-microsoft-365-defender
+    - title: 'Microsoft: Advanced hunting overview'
+      url: https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview
 - id: windows-dns-server
   priority: 3
   name: Windows DNS server analytical events
   environment: Windows DNS servers
   match: (?!)
-  turn_on: Enable DNS-Server analytical event logging on the DNS server; it is not enabled by default. For Microsoft Sentinel, use the Windows DNS Events via AMA connector, which needs the Azure Monitor Agent with its DNS extension on Windows Server 2016 or later (or 2012 R2 with the auditing hotfix).
+  turn_on: On the DNS server, open Event Viewer > Applications and Services Logs > Microsoft > Windows > DNS-Server, choose View > Show Analytic and Debug Logs, then enable the Analytical log in its properties. It is not enabled by default; DNS audit events are. For Microsoft Sentinel, use the Windows DNS Events via AMA connector, which needs the Azure Monitor Agent with its DNS extension on Windows Server 2016 or later (or 2012 R2 with the auditing hotfix).
   verify: Resolve a test name through the server and confirm the query appears in the collected events.
   why: Shows which internal host asked for which domain, which endpoint logs often miss. Named as its own category in the Australian priority list. Rule coverage for it is thin in all three libraries.
   volume: High
   effort: Medium
   cost: Built in; the agent and ingestion are extra
   investigate: Which host looked up a malicious or tunnelling domain, and when it first did so.
-  retention: Not checked.
+  retention: Kept in a local analytical log. When enabling it you choose whether it stops when full or overwrites its oldest events. The default size was not found.
   expiry:
-    kind: unknown
-    label: Default retention not checked
+    kind: size
+    label: Local analytical log; stops or overwrites when full, as you choose
   verification:
     status: partly
     date: '2026-12-26'
-    confirmed: Microsoft's connector page says it collects the DNS server's analytical events, that analytical logging is a prerequisite and is not enabled by default, the supported Windows Server versions, and the agent required.
-    not_confirmed: The verify step, default retention, and that the older DnsEvents table most Sentinel DNS rules declare comes from the same server logs.
+    confirmed: Microsoft's connector page says it collects the DNS server's analytical events, that analytical logging is a prerequisite and is not enabled by default, the supported Windows Server versions, and the agent required. Microsoft's DNS logging guide gives the Event Viewer steps, says analytic logs are not enabled by default while DNS audit logs are, and describes two rollover choices.
+    not_confirmed: The verify step, the default log size, and that the older DnsEvents table most Sentinel DNS rules declare comes from the same server logs.
     sources:
     - title: 'Microsoft: Windows DNS Events via AMA connector'
       url: https://learn.microsoft.com/en-us/azure/sentinel/connect-dns-ama
+    - title: 'Microsoft: DNS logging and diagnostics'
+      url: https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-logging-and-diagnostics
 - id: honeypot-opencanary
   priority: 3
   name: Honeypot sensor alerts (OpenCanary)
@@ -1535,22 +1546,92 @@ sources:
   match: (?!)
   sigma:
   - product: opencanary
-  turn_on: Run OpenCanary, an open-source network honeypot, on a host inside the network. Create its configuration with opencanaryd --copyconfig, choose the fake services in opencanary.conf, start it with opencanaryd --start, and forward its log to the SIEM.
+  turn_on: Run OpenCanary, an open-source network honeypot, on a host inside the network. Create its configuration with opencanaryd --copyconfig, choose the fake services in opencanary.conf, and start it with opencanaryd --start. By default it writes to /var/tmp/opencanary.log; the same configuration can send events to syslog, a JSON TCP listener or a webhook, any of which is a better feed for a SIEM.
   verify: Connect to one of the fake services from another host and confirm an event arrives.
   why: A tripwire. Nothing legitimate should ever connect to it, so every event deserves a look, and volume is low by design. Its own project describes it as built to catch intruders after they have breached a non-public network.
   volume: Low
   effort: Medium
   cost: Free software (BSD-3-Clause); needs a host
   investigate: Which internal address touched the decoy, when, and which service or credentials it tried.
-  retention: The log destination is set in the configuration file. Defaults were not checked.
+  retention: A local file, /var/tmp/opencanary.log by default. Rotation was not checked, so send events off the host.
   expiry:
-    kind: unknown
-    label: Log destination set in its configuration; defaults not checked
+    kind: rotation
+    label: Local file in /var/tmp by default; rotation not checked
   verification:
     status: partly
     date: '2026-12-26'
-    confirmed: The project's page describes what OpenCanary is, its BSD-3-Clause licence, the configuration file and where it is looked for, and the commands to create the configuration and start the service.
-    not_confirmed: The default log path and format, and the verify step.
+    confirmed: The project's page describes what OpenCanary is, its BSD-3-Clause licence, the configuration file and where it is looked for, and the commands to create the configuration and start the service. The project's documentation shows the default configuration writing to /var/tmp/opencanary.log, with optional handlers for syslog, JSON over TCP and a webhook.
+    not_confirmed: The verify step and log rotation.
     sources:
     - title: 'Thinkst: OpenCanary'
       url: https://github.com/thinkst/opencanary
+    - title: 'OpenCanary documentation: configuration'
+      url: https://opencanary.readthedocs.io/en/latest/starting/configuration.html
+- priority: 3
+  match: (?!)
+  volume: Varies
+  retention: Depends on the product. Not checked.
+  expiry: &id004
+    kind: unknown
+    label: Depends on the product; not checked
+  id: operational-technology
+  name: Operational technology logs
+  environment: Operational technology
+  turn_on: Send and store logs from OT devices centrally where the devices allow it. Many have limited logging; for those, the Australian guidance suggests an industrial monitoring product, or a one-way gateway or data diode, to pass OT data to the SIEM. Test thoroughly before deployment so operations are not affected.
+  verify: With the plant owner, cause a known harmless event on one device and confirm it appears centrally.
+  why: None of the three rule libraries has rules matched to this row. It is here because government guidance names it as a priority category, so a client with OT should not read its absence as low priority.
+  effort: High
+  cost: Often needs a monitoring product or gateway
+  investigate: Whether and when someone reached or changed a control system.
+  verification:
+    status: partly
+    date: '2026-12-26'
+    confirmed: The approach and the caution about testing come from the Australian priority-logs guidance.
+    not_confirmed: Product-specific settings, the verify step and default retention.
+    sources:
+    - title: 'Australian Signals Directorate and partners: Priority logs for SIEM ingestion, practitioner guidance'
+      url: https://www.cyber.gov.au/publication/priority-logs-for-siem-ingestion-practitioner-guidance
+- priority: 3
+  match: (?!)
+  volume: Varies
+  retention: Depends on the product. Not checked.
+  expiry: *id004
+  id: database-audit
+  name: Database audit logs
+  environment: Databases
+  turn_on: Turn on the database's audit logging and forward it. The Australian guidance lists logons, privileged access, role and permission changes, table and object access, privilege elevation, command execution and password events, plus schema, version and key changes. The setting differs by product.
+  verify: Log on with a test account, change a permission and confirm both events arrive.
+  why: None of the three rule libraries has rules matched to this row. It is here because government guidance names it, and because database audit records show who read or changed data.
+  effort: Medium
+  cost: Depends on the product and edition
+  investigate: Who logged on to the database, what they read or changed, and whether privileges were altered.
+  verification:
+    status: partly
+    date: '2026-12-26'
+    confirmed: The event types listed come from the Australian priority-logs guidance.
+    not_confirmed: Product-specific settings, the verify step and default retention.
+    sources:
+    - title: 'Australian Signals Directorate and partners: Priority logs for SIEM ingestion, practitioner guidance'
+      url: https://www.cyber.gov.au/publication/priority-logs-for-siem-ingestion-practitioner-guidance
+- priority: 3
+  match: (?!)
+  volume: Varies
+  retention: Depends on the product. Not checked.
+  expiry: *id004
+  id: mobile-device-management
+  name: Mobile device management logs
+  environment: Mobile devices
+  turn_on: Forward the device management platform's logs. The Australian guidance lists device details and developer-mode changes, application installs, updates and permission changes, policy and configuration changes such as encryption and certificates, network configuration, user authentication and threat detection events.
+  verify: Change a policy on a test device and confirm the event arrives.
+  why: None of the three rule libraries has rules matched to this row. It is here because government guidance names it as a category.
+  effort: Medium
+  cost: Depends on the platform
+  investigate: Which device changed, what was installed on it, and whether its security policy was weakened.
+  verification:
+    status: partly
+    date: '2026-12-26'
+    confirmed: The event types listed come from the Australian priority-logs guidance.
+    not_confirmed: Platform-specific settings, the verify step and default retention.
+    sources:
+    - title: 'Australian Signals Directorate and partners: Priority logs for SIEM ingestion, practitioner guidance'
+      url: https://www.cyber.gov.au/publication/priority-logs-for-siem-ingestion-practitioner-guidance

@@ -129,7 +129,7 @@ def load_sentinel(path):
         rules.append({"name": str(d.get("name") or "").strip() or os.path.splitext(os.path.basename(f))[0], "path": os.path.relpath(f, path).replace(os.sep, "/"),
                       "severity": str(d.get("severity") or "").capitalize(),
                       "tables": {str(t) for cn in (d.get("requiredDataConnectors") or []) if isinstance(cn, dict) for t in (cn.get("dataTypes") or [])},
-                      "event_ids": ids, "sysmon": "sysmon" in q.lower(),
+                      "event_ids": ids, "sysmon": "microsoft-windows-sysmon" in q.lower(),
                       "cve_mention": bool(re.search(r"CVE-\d{4}-\d{4,7}", str(d.get("name")) + " " + str(d.get("description")))),
                       "techniques": {m.group(0).upper() for t in (d.get("relevantTechniques") or []) for m in [re.fullmatch(r"[Tt]\d{4}(?:\.\d{3})?", str(t).strip())] if m},
                       "vendors": set(re.findall(r"DeviceVendor\s*(?:==|=~)\s*\"([^\"]+)\"", q)), "i": len(rules)})
@@ -526,8 +526,8 @@ def main():
                 else:
                     extra.add(t)
             if r["tables"] & ev_tables:
-                key = "sysmon_ids" if r["sysmon"] else "event_ids"
-                hit = {rid for rid, mm in smap["rows"].items() if r["event_ids"] & set(mm.get(key) or [])}
+                hit = {rid for rid, mm in smap["rows"].items()
+                       if r["event_ids"] & (set(mm.get("event_ids") or []) | (set(mm.get("sysmon_ids") or []) if r["sysmon"] else set()))}
                 need |= hit
                 if not hit:
                     extra.add("Windows events")
