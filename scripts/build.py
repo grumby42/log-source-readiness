@@ -104,6 +104,46 @@ def top_fields(sets, n=8):
     return [[f, k] for f, k in sorted(cnt.items(), key=lambda x: (-x[1], x[0]))[:n]]
 
 
+def load_sentinel(path):
+    """Microsoft Sentinel analytic rules: one entry per distinct rule id."""
+    files = sorted(glob.glob(os.path.join(path, "Detections", "**", "*.yaml"), recursive=True)
+                   + glob.glob(os.path.join(path, "Solutions", "*", "Analytic Rules", "**", "*.yaml"), recursive=True))
+    seen, rules = set(), []
+    for f in files:
+        try:
+            with open(f, encoding="utf-8-sig") as fh:
+                d = yaml.safe_load(fh)
+        except Exception:
+            continue
+        if not isinstance(d, dict) or "query" not in d or "id" not in d or d["id"] in seen:
+            continue
+        seen.add(d["id"])
+        q = str(d.get("query") or "")
+        ids = {int(x) for x in re.findall(r"EventID\s*(?:==|=~)\s*\"?(\d{1,5})", q)}
+        for grp in re.findall(r"EventID\s+in~?\s*\(([^)]*)\)", q):
+            ids |= {int(x) for x in re.findall(r"\d{1,5}", grp)}
+        rules.append({"name": str(d.get("name") or "").strip() or os.path.splitext(os.path.basename(f))[0], "path": os.path.relpath(f, path).replace(os.sep, "/"),
+                      "severity": str(d.get("severity") or "").capitalize(),
+                      "tables": {str(t) for cn in (d.get("requiredDataConnectors") or []) if isinstance(cn, dict) for t in (cn.get("dataTypes") or [])},
+                      "event_ids": ids, "sysmon": "sysmon" in q.lower(),
+                      "vendors": set(re.findall(r"DeviceVendor\s*(?:==|=~)\s*\"([^\"]+)\"", q)), "i": len(rules)})
+    return rules
+
+
+def sentinel_match(rule, m, event_tables):
+    if rule["tables"] & set(m.get("tables") or []):
+        return True
+    if any(t.startswith(p) for t in rule["tables"] for p in (m.get("table_prefixes") or [])):
+        return True
+    if "CommonSecurityLog" in rule["tables"] and rule["vendors"] & set(m.get("vendors") or []):
+        return True
+    if rule["tables"] & event_tables:
+        if rule["sysmon"]:
+            return bool(rule["event_ids"] & set(m.get("sysmon_ids") or []))
+        return bool(rule["event_ids"] & set(m.get("event_ids") or []))
+    return False
+
+
 def load_sigma(path):
     rules = []
     for d in SIGMA_DIRS:
@@ -164,6 +204,9 @@ def main():
     ap.add_argument("--sigma-commit", default="")
     ap.add_argument("--sigma-date", default="")
     ap.add_argument("--kev", default="")
+    ap.add_argument("--sentinel", default="")
+    ap.add_argument("--sentinel-commit", default="")
+    ap.add_argument("--sentinel-date", default="")
     ap.add_argument("--commit", default="")
     ap.add_argument("--commit-date", default="")
     ap.add_argument("--recent-days", type=int, default=14)
@@ -444,6 +487,29 @@ def main():
         "unmapped_source_count": len(unmapped),
         "sources": rows,
     }
+    sent_rules = load_sentinel(a.sentinel) if a.sentinel else []
+    if a.sentinel and len(sent_rules) < 500:
+        sys.exit(f"Only {len(sent_rules)} Sentinel rules found; refusing to publish. Check the checkout.")
+    if sent_rules:
+        smap = load_yaml(os.path.join(os.path.dirname(a.config), "sentinel.yml"))
+        known = {row["id"] for row in rows}
+        bad = [k for k in smap["rows"] if k not in known]
+        if bad:
+            sys.exit(f"sentinel.yml names unknown row ids: {bad}")
+        ev_tables = set(smap.get("tables_event") or [])
+        used = set()
+        for row in rows:
+            mm = smap["rows"].get(row["id"])
+            hit = [r for r in sent_rules if mm and sentinel_match(r, mm, ev_tables)]
+            used |= {r["i"] for r in hit}
+            row["sentinel_rules"] = len(hit)
+            row["sentinel_high"] = sum(1 for r in hit if r["severity"] == "High")
+            rule_index[row["id"]]["m"] = sorted(r["i"] for r in hit)
+        left = collections.Counter(t for r in sent_rules if r["i"] not in used for t in r["tables"])
+        data["sentinel"] = {"rules": len(sent_rules), "mapped": len(used), "note": smap.get("note", ""),
+                            "unmatched_tables": [{"table": t, "rules": n} for t, n in left.most_common(12)]}
+        data["libraries"].append({"name": "Microsoft Sentinel", "url": "https://github.com/Azure/Azure-Sentinel", "license": "MIT",
+                                  "commit": a.sentinel_commit[:7], "commit_date": a.sentinel_date, "rules": len(sent_rules)})
     needs = collections.defaultdict(list)
     for row in rows:
         for i in rule_index[row["id"]]["s"]:
@@ -475,6 +541,8 @@ def main():
                    "sigma_base": f"https://github.com/SigmaHQ/sigma/blob/{a.sigma_commit or 'master'}/",
                    "splunk": [[r.get("name", ""), r["_path"], r.get("type", ""), ", ".join(r.get("cve") or [])] for r in prod],
                    "sigma": [[sr["title"], sr["path"], sr["level"]] for sr in sigma_rules],
+                   "sentinel_base": f"https://github.com/Azure/Azure-Sentinel/blob/{a.sentinel_commit or 'master'}/",
+                   "sentinel": [[r["name"], r["path"], r["severity"]] for r in sent_rules],
                    "rows": rule_index, "packs": pack_index, "stories": story_index,
                    "cves": {c: {"s": sorted(v["s"]), "g": sorted(v["g"])} for c, v in sorted(cve_index.items())}},
                   fh, ensure_ascii=False, separators=(",", ":"))
@@ -489,7 +557,7 @@ def main():
                     "Sigma rules", "Sigma high or critical", "Alert-grade rules", "Anomaly rules", "Hunting rules",
                     "CVE-linked rules", "Known-exploited CVEs", "ATT&CK techniques", "ATT&CK tactics",
                     "ATT&CK data components", "CIS Controls v8.1", "NIST CSF 2.0", "Log volume",
-                    "Default retention and limits", "Checked against vendor documentation", "Checked on", "Not confirmed"])
+                    "Default retention and limits", "Checked against vendor documentation", "Checked on", "Not confirmed", "Sentinel rules"])
         for r in rows:
             w.writerow([r["priority"], r["name"], r["environment"], "", r["rules"], r["turn_on"], r["verify"], r["why"],
                         r["investigate"], r["effort"], r["cost"], "Yes" if r["starter"] else "",
@@ -498,7 +566,7 @@ def main():
                         "; ".join(t["name"] for t in r["tactics"]), "; ".join(r["data_components"]),
                         "; ".join(x["id"] for x in r["cis"]), "; ".join(x["id"] for x in r["csf"]), r["volume"],
                         r["retention"], {"checked": "Yes", "partly": "Partly", "not": "No"}[r["verification"]["status"]],
-                        r["verification"]["date"], r["verification"]["not_confirmed"]])
+                        r["verification"]["date"], r["verification"]["not_confirmed"], r.get("sentinel_rules", "")])
     for label, items in (("retired ATT&CK IDs", data["totals"]["retired_technique_ids"]),
                          ("unknown ATT&CK IDs", data["totals"]["unknown_technique_ids"]),
                          ("malformed CVE IDs", cve_bad)):

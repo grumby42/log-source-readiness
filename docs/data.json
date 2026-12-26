@@ -1,6 +1,6 @@
 {
- "build_id": "LSRC-20261226-0703Z",
- "generated_utc": "2026-12-26 07:03 UTC",
+ "build_id": "LSRC-20261226-0719Z",
+ "generated_utc": "2026-12-26 07:19 UTC",
  "source": {
   "name": "Splunk Security Content",
   "url": "https://github.com/splunk/security_content",
@@ -24,6 +24,14 @@
    "commit": "7e5653f",
    "commit_date": "2026-12-22",
    "rules": 3779
+  },
+  {
+   "name": "Microsoft Sentinel",
+   "url": "https://github.com/Azure/Azure-Sentinel",
+   "license": "MIT",
+   "commit": "930df48",
+   "commit_date": "2026-12-24",
+   "rules": 2616
   }
  ],
  "packs": [
@@ -19920,7 +19928,9 @@
      ]
     ],
     "splunk_rules": 483
-   }
+   },
+   "sentinel_rules": 30,
+   "sentinel_high": 12
   },
   {
    "id": "powershell-script-block",
@@ -20095,7 +20105,9 @@
     "sigma_rules": 181,
     "splunk": [],
     "splunk_rules": 0
-   }
+   },
+   "sentinel_rules": 0,
+   "sentinel_high": 0
   },
   {
    "id": "ad-account-and-group",
@@ -20317,7 +20329,9 @@
     "sigma_rules": 10,
     "splunk": [],
     "splunk_rules": 0
-   }
+   },
+   "sentinel_rules": 10,
+   "sentinel_high": 0
   },
   {
    "id": "ad-directory-object",
@@ -20501,7 +20515,9 @@
     "sigma_rules": 16,
     "splunk": [],
     "splunk_rules": 0
-   }
+   },
+   "sentinel_rules": 24,
+   "sentinel_high": 18
   },
   {
    "id": "windows-system-log-service",
@@ -20651,7 +20667,9 @@
     "sigma_rules": 49,
     "splunk": [],
     "splunk_rules": 0
-   }
+   },
+   "sentinel_rules": 1,
+   "sentinel_high": 1
   },
   {
    "id": "audit-policy-change",
@@ -20787,7 +20805,9 @@
     "sigma_rules": 5,
     "splunk": [],
     "splunk_rules": 0
-   }
+   },
+   "sentinel_rules": 2,
+   "sentinel_high": 0
   },
   {
    "id": "microsoft-365-unified",
@@ -20994,7 +21014,9 @@
     "sigma_rules": 21,
     "splunk": [],
     "splunk_rules": 0
-   }
+   },
+   "sentinel_rules": 42,
+   "sentinel_high": 5
   },
   {
    "id": "microsoft-entra",
@@ -21205,7 +21227,9 @@
      ]
     ],
     "splunk_rules": 1
-   }
+   },
+   "sentinel_rules": 177,
+   "sentinel_high": 44
   },
   {
    "id": "aws-cloudtrail",
@@ -21500,7 +21524,9 @@
      ]
     ],
     "splunk_rules": 4
-   }
+   },
+   "sentinel_rules": 75,
+   "sentinel_high": 15
   },
   {
    "id": "vmware-esxi",
@@ -21628,7 +21654,9 @@
     "sigma_rules": 0,
     "splunk": [],
     "splunk_rules": 0
-   }
+   },
+   "sentinel_rules": 0,
+   "sentinel_high": 0
   },
   {
    "id": "logon-and-credential",
@@ -21802,7 +21830,9 @@
      ]
     ],
     "splunk_rules": 1
-   }
+   },
+   "sentinel_rules": 13,
+   "sentinel_high": 2
   },
   {
    "id": "sysmon-process-creation",
@@ -22148,7 +22178,9 @@
      ]
     ],
     "splunk_rules": 538
-   }
+   },
+   "sentinel_rules": 11,
+   "sentinel_high": 3
   },
   {
    "id": "sysmon-registry",
@@ -22352,7 +22384,9 @@
      ]
     ],
     "splunk_rules": 175
-   }
+   },
+   "sentinel_rules": 4,
+   "sentinel_high": 1
   },
   {
    "id": "sysmon-file",
@@ -22598,7 +22632,9 @@
      ]
     ],
     "splunk_rules": 71
-   }
+   },
+   "sentinel_rules": 1,
+   "sentinel_high": 1
   },
   {
    "id": "kerberos",
@@ -22772,7 +22808,9 @@
     "sigma_rules": 6,
     "splunk": [],
     "splunk_rules": 0
-   }
+   },
+   "sentinel_rules": 2,
+   "sentinel_high": 0
   },
   {
    "id": "scheduled-task",
@@ -22893,7 +22931,9 @@
     "sigma_rules": 10,
     "splunk": [],
     "splunk_rules": 0
-   }
+   },
+   "sentinel_rules": 1,
+   "sentinel_high": 0
   },
   {
    "id": "sysmon-for-linux",
@@ -23186,7 +23226,9 @@
      ]
     ],
     "splunk_rules": 132
-   }
+   },
+   "sentinel_rules": 0,
+   "sentinel_high": 0
   },
   {
    "id": "linux-auditd",
@@ -23400,7 +23442,9 @@
     "sigma_rules": 54,
     "splunk": [],
     "splunk_rules": 0
-   }
+   },
+   "sentinel_rules": 0,
+   "sentinel_high": 0
   },
   {
    "id": "network-intrusion",
@@ -23603,7 +23647,9 @@
      ]
     ],
     "splunk_rules": 31
-   }
+   },
+   "sentinel_rules": 0,
+   "sentinel_high": 0
   },
   {
    "id": "web-server",
@@ -23937,7 +23983,9 @@
      ]
     ],
     "splunk_rules": 18
-   }
+   },
+   "sentinel_rules": 25,
+   "sentinel_high": 8
   },
   {
    "id": "okta",
@@ -24123,7 +24171,9 @@
      ]
     ],
     "splunk_rules": 5
-   }
+   },
+   "sentinel_rules": 9,
+   "sentinel_high": 2
   },
   {
    "id": "cisco-duo",
@@ -24234,7 +24284,9 @@
     "sigma_rules": 1,
     "splunk": [],
     "splunk_rules": 0
-   }
+   },
+   "sentinel_rules": 12,
+   "sentinel_high": 3
   },
   {
    "id": "firewall-logs",
@@ -24443,7 +24495,9 @@
      ]
     ],
     "splunk_rules": 1
-   }
+   },
+   "sentinel_rules": 0,
+   "sentinel_high": 0
   },
   {
    "id": "azure-activity-log",
@@ -24593,7 +24647,9 @@
     "sigma_rules": 32,
     "splunk": [],
     "splunk_rules": 0
-   }
+   },
+   "sentinel_rules": 27,
+   "sentinel_high": 4
   },
   {
    "id": "crowdstrike",
@@ -24833,7 +24889,9 @@
      ]
     ],
     "splunk_rules": 473
-   }
+   },
+   "sentinel_rules": 0,
+   "sentinel_high": 0
   },
   {
    "id": "cisco-secure-client",
@@ -25055,7 +25113,9 @@
      ]
     ],
     "splunk_rules": 419
-   }
+   },
+   "sentinel_rules": 0,
+   "sentinel_high": 0
   },
   {
    "id": "sysmon-network",
@@ -25286,7 +25346,9 @@
      ]
     ],
     "splunk_rules": 14
-   }
+   },
+   "sentinel_rules": 3,
+   "sentinel_high": 2
   },
   {
    "id": "sysmon-driver",
@@ -25481,7 +25543,9 @@
      ]
     ],
     "splunk_rules": 1
-   }
+   },
+   "sentinel_rules": 1,
+   "sentinel_high": 0
   },
   {
    "id": "sysmon-process-access",
@@ -25640,7 +25704,9 @@
     "sigma_rules": 64,
     "splunk": [],
     "splunk_rules": 0
-   }
+   },
+   "sentinel_rules": 4,
+   "sentinel_high": 2
   },
   {
    "id": "file-and-object",
@@ -25817,7 +25883,9 @@
     "sigma_rules": 22,
     "splunk": [],
     "splunk_rules": 0
-   }
+   },
+   "sentinel_rules": 2,
+   "sentinel_high": 1
   },
   {
    "id": "file-share",
@@ -25996,7 +26064,9 @@
     "sigma_rules": 21,
     "splunk": [],
     "splunk_rules": 0
-   }
+   },
+   "sentinel_rules": 1,
+   "sentinel_high": 0
   },
   {
    "id": "ntlm",
@@ -26089,7 +26159,9 @@
     "sigma_rules": 2,
     "splunk": [],
     "splunk_rules": 0
-   }
+   },
+   "sentinel_rules": 2,
+   "sentinel_high": 0
   },
   {
    "id": "microsoft-defender",
@@ -26255,7 +26327,9 @@
     "sigma_rules": 10,
     "splunk": [],
     "splunk_rules": 0
-   }
+   },
+   "sentinel_rules": 0,
+   "sentinel_high": 0
   },
   {
    "id": "osquery",
@@ -26401,7 +26475,9 @@
      ]
     ],
     "splunk_rules": 17
-   }
+   },
+   "sentinel_rules": 0,
+   "sentinel_high": 0
   },
   {
    "id": "linux-syslog",
@@ -26538,7 +26614,9 @@
     "sigma_rules": 1,
     "splunk": [],
     "splunk_rules": 0
-   }
+   },
+   "sentinel_rules": 0,
+   "sentinel_high": 0
   },
   {
    "id": "github",
@@ -26641,7 +26719,9 @@
     "sigma_rules": 15,
     "splunk": [],
     "splunk_rules": 0
-   }
+   },
+   "sentinel_rules": 0,
+   "sentinel_high": 0
   },
   {
    "id": "kubernetes",
@@ -26789,7 +26869,9 @@
     "sigma_rules": 16,
     "splunk": [],
     "splunk_rules": 0
-   }
+   },
+   "sentinel_rules": 0,
+   "sentinel_high": 0
   },
   {
    "id": "google",
@@ -26961,7 +27043,9 @@
     "sigma_rules": 26,
     "splunk": [],
     "splunk_rules": 0
-   }
+   },
+   "sentinel_rules": 20,
+   "sentinel_high": 9
   },
   {
    "id": "palo-alto",
@@ -27123,7 +27207,9 @@
      ]
     ],
     "splunk_rules": 10
-   }
+   },
+   "sentinel_rules": 8,
+   "sentinel_high": 0
   },
   {
    "id": "zeek",
@@ -27306,7 +27392,9 @@
      ]
     ],
     "splunk_rules": 4
-   }
+   },
+   "sentinel_rules": 30,
+   "sentinel_high": 2
   },
   {
    "id": "cisco-ios",
@@ -27461,7 +27549,9 @@
      ]
     ],
     "splunk_rules": 5
-   }
+   },
+   "sentinel_rules": 0,
+   "sentinel_high": 0
   },
   {
    "id": "ai-and-llm",
@@ -27584,7 +27674,9 @@
     "sigma_rules": 0,
     "splunk": [],
     "splunk_rules": 0
-   }
+   },
+   "sentinel_rules": 4,
+   "sentinel_high": 3
   },
   {
    "id": "web-proxy",
@@ -27734,7 +27826,9 @@
     "sigma_rules": 56,
     "splunk": [],
     "splunk_rules": 0
-   }
+   },
+   "sentinel_rules": 24,
+   "sentinel_high": 1
   },
   {
    "id": "macos-process-execution",
@@ -27829,7 +27923,9 @@
     "sigma_rules": 70,
     "splunk": [],
     "splunk_rules": 0
-   }
+   },
+   "sentinel_rules": 0,
+   "sentinel_high": 0
   },
   {
    "id": "powershell-module-logging",
@@ -27916,9 +28012,66 @@
     "sigma_rules": 34,
     "splunk": [],
     "splunk_rules": 0
-   }
+   },
+   "sentinel_rules": 0,
+   "sentinel_high": 0
   }
  ],
+ "sentinel": {
+  "rules": 2616,
+  "mapped": 526,
+  "note": "A Sentinel rule is matched to a row by the table its author declared under requiredDataConnectors. For Windows event tables it is also matched by the event IDs written in the query, and for CommonSecurityLog by the vendor named in the query. Rules whose table could not be tied to one row are left unmatched.",
+  "unmatched_tables": [
+   {
+    "table": "Syslog",
+    "rules": 173
+   },
+   {
+    "table": "CommonSecurityLog",
+    "rules": 155
+   },
+   {
+    "table": "BHEAttackPathsData_CL",
+    "rules": 102
+   },
+   {
+    "table": "Pathlock_TDnR_CL",
+    "rules": 77
+   },
+   {
+    "table": "ThreatIntelIndicators",
+    "rules": 74
+   },
+   {
+    "table": "ThreatIntelligenceIndicator",
+    "rules": 52
+   },
+   {
+    "table": "CybleVisionAlerts_CL",
+    "rules": 44
+   },
+   {
+    "table": "AzureDiagnostics",
+    "rules": 42
+   },
+   {
+    "table": "DeviceProcessEvents",
+    "rules": 40
+   },
+   {
+    "table": "CyfirmaIndicators_CL",
+    "rules": 36
+   },
+   {
+    "table": "Guardian",
+    "rules": 29
+   },
+   {
+    "table": "DataverseActivity",
+    "rules": 27
+   }
+  ]
+ },
  "digest": {
   "days": 14,
   "since": "2026-12-12",

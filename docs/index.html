@@ -106,7 +106,7 @@ body.printrep main>*:not(#gap){display:none}body.printrep .noprint{display:none}
 <div id="list"></div>
 <details class="panel" id="cmp"><summary>How this compares with other guidance</summary><div id="cmpbody"></div></details>
 <footer>
-<p><b>How to read this.</b> Rule counts are the number of published rules that can run on that source. Many rules accept several sources, so rows overlap and must not be added together. Splunk rules are production status only. Alert-grade rules are designed to alert on their own; anomaly rules feed risk scoring; hunting rules are run by an analyst. Sigma counts are matched by log source and, for Windows Security and System logs, by event ID.</p>
+<p><b>How to read this.</b> Rule counts are the number of published rules that can run on that source. Many rules accept several sources, so rows overlap and must not be added together. Splunk rules are production status only. Alert-grade rules are designed to alert on their own; anomaly rules feed risk scoring; hunting rules are run by an analyst. Sigma counts are matched by log source and, for Windows Security and System logs, by event ID. Microsoft Sentinel counts are matched by the table each rule declares and, for Windows event tables, by the event IDs in its query; most Sentinel rules target tables of products this checklist does not rank, so they are not counted.</p>
 <p><b>Limits.</b> Counts show where published detection logic exists. They are not proof of coverage: every rule has to be tested and tuned in your environment. Setting names, effort and cost notes are hand-written guidance. Each row states whether it has been checked against vendor documentation, what was confirmed, what was not, and the sources; confirm anything unchecked before changing production systems. "Known-exploited" means the CVE is in the CISA Known Exploited Vulnerabilities catalog on the build date.</p>
 <p><b>What the links between rules and threats rest on.</b> A rule is tied to a CVE, a named threat or an incident type only where its author labelled it that way. A rule with no such label can still be relevant, and a label does not prove the rule will detect that threat in your environment. Framework references (CIS Controls v8.1, NIST CSF 2.0) use the publishers' identifiers; which row maps to which reference is this project's judgement.</p>
 <p>Status choices on this page are saved in this browser only. <a href="checklist.csv">Download the checklist as CSV</a>.</p>
@@ -125,11 +125,11 @@ function chips(p,h,arr,max){if(!arr.length)return;p.appendChild(el("h3",null,h))
 var D=null,RP=null;
 function rulesButton(box,label,pick){var rb=el("button","link",label);rb.type="button";var out=el("div");box.appendChild(rb);box.appendChild(out);
   rb.addEventListener("click",function(){rb.disabled=true;rb.textContent="Loading rules\u2026";loadRules().then(function(R){rb.style.display="none";var x=pick(R)||{};if(Array.isArray(x))x={s:x,g:[]};
-    [["Splunk Security Content",(x.s||[]).map(function(i){return R.splunk[i]}),R.splunk_base,function(r){return r[2]+(r[3]?" \u00b7 "+r[3]:"")}],["Sigma",(x.g||[]).map(function(i){return R.sigma[i]}),R.sigma_base,function(r){return r[2]}]].forEach(function(g){
+    [["Splunk Security Content",(x.s||[]).map(function(i){return R.splunk[i]}),R.splunk_base,function(r){return r[2]+(r[3]?" \u00b7 "+r[3]:"")}],["Sigma",(x.g||[]).map(function(i){return R.sigma[i]}),R.sigma_base,function(r){return r[2]}],["Microsoft Sentinel",(x.m||[]).map(function(i){return (R.sentinel||[])[i]}).filter(Boolean),R.sentinel_base,function(r){return r[2]}]].forEach(function(g){
       if(!g[1].length)return;g[1].sort(function(a,b){return a[0]<b[0]?-1:1});var dt=el("details");dt.open=g[1].length<=40;dt.appendChild(el("summary",null,g[0]+" ("+g[1].length+")"));var ul=el("ul");
       g[1].forEach(function(r){var li=el("li"),a=el("a",null,r[0]);a.href=g[2]+r[1].split("/").map(encodeURIComponent).join("/");a.rel="noopener noreferrer";a.target="_blank";li.appendChild(a);var m=g[3](r);if(m)li.appendChild(document.createTextNode(" \u2014 "+m));ul.appendChild(li)});
       dt.appendChild(ul);out.appendChild(dt)});
-    if(!(x.s||[]).length&&!(x.g||[]).length)out.appendChild(el("p","sub","No published rules matched."))}).catch(function(){rb.disabled=false;rb.textContent="Could not load rules. Try again"})})}
+    if(!(x.s||[]).length&&!(x.g||[]).length&&!(x.m||[]).length)out.appendChild(el("p","sub","No published rules matched."))}).catch(function(){rb.disabled=false;rb.textContent="Could not load rules. Try again"})})}
 function stack(T){var hs=[].map.call(T.rows[0].cells,function(c){return c.textContent});[].forEach.call(T.rows,function(r,i){if(!i)return;[].forEach.call(r.cells,function(c,j){c.setAttribute("data-label",hs[j])})});T.className="stack"}
 function save(){try{localStorage.setItem("lsrc-status",JSON.stringify(saved))}catch(e){}}
 function loadRules(){if(!RP)RP=fetch("rules.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).catch(function(e){RP=null;throw e});return RP}
@@ -159,11 +159,11 @@ function draw(){
     var e=el("div","env",s.environment);if(s.starter){e.appendChild(document.createTextNode(" \u00b7 "));e.appendChild(el("span","tag","Starter set"))}
     e.appendChild(document.createTextNode(" \u00b7 "));e.appendChild(el("span","v"+s.verification.status,{checked:"Checked",partly:"Partly checked",not:"Not yet checked"}[s.verification.status]));
     if(saved[s.id]&&saved[s.id]!==STAT[0])e.appendChild(document.createTextNode(" \u00b7 "+saved[s.id]));m.appendChild(e);h.appendChild(m);
-    var c=el("span","num");c.appendChild(el("b",null,String(s.rules)));c.appendChild(document.createTextNode(" Splunk"));c.appendChild(el("br"));c.appendChild(el("b",null,String(s.sigma_rules)));c.appendChild(document.createTextNode(" Sigma"));h.appendChild(c);
+    var c=el("span","num");c.appendChild(el("b",null,String(s.rules)));c.appendChild(document.createTextNode(" Splunk"));c.appendChild(el("br"));c.appendChild(el("b",null,String(s.sigma_rules)));c.appendChild(document.createTextNode(" Sigma"));if(D.sentinel){c.appendChild(el("br"));c.appendChild(el("b",null,String(s.sentinel_rules||0)));c.appendChild(document.createTextNode(" Sentinel"))}h.appendChild(c);
     var b=el("div","body");
     sec(b,"What to turn on",s.turn_on);sec(b,"How to verify",s.verify);sec(b,"Why it matters for detection",s.why);sec(b,"What an investigator gets",s.investigate);sec(b,"Default retention and limits",s.retention);
     var g=el("div","grid");
-    [["Effort to enable",s.effort],["Cost",s.cost],["Log volume",s.volume],["Splunk alert-grade",s.alert_grade],["Splunk anomaly",s.anomaly],["Splunk hunting",s.hunting],["Sigma high or critical",s.sigma_high],["CVE-linked rules",s.cve_rules],["ATT&CK techniques",s.techniques_all]].forEach(function(p){var d=el("div");d.appendChild(el("b",null,String(p[1])));d.appendChild(document.createTextNode(p[0]));g.appendChild(d)});
+    [["Effort to enable",s.effort],["Cost",s.cost],["Log volume",s.volume],["Splunk alert-grade",s.alert_grade],["Splunk anomaly",s.anomaly],["Splunk hunting",s.hunting],["Sigma high or critical",s.sigma_high]].concat(D.sentinel?[["Sentinel high severity",s.sentinel_high||0]]:[]).concat([["CVE-linked rules",s.cve_rules],["ATT&CK techniques",s.techniques_all]]).forEach(function(p){var d=el("div");d.appendChild(el("b",null,String(p[1])));d.appendChild(document.createTextNode(p[0]));g.appendChild(d)});
     b.appendChild(g);
     chips(b,"Known-exploited CVEs with rules on this source ("+s.kev_cves.length+")",s.kev_cves,10);
     chips(b,"ATT&CK tactics (Splunk rules)",s.tactics.map(function(t){return t.name+" "+t.rules}));
@@ -198,7 +198,7 @@ fetch("data.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(
   mm.forEach(function(p){var s=el("span");s.appendChild(el("b",null,p[0]+": "));s.appendChild(document.createTextNode(p[1]));M.appendChild(s)});
   var rans=ex.filter(function(e){return e.ransomware==="Known"}).length;
   var S=$("stats");
-  [[d.totals.rules_production,"Splunk production rules"],[sig.rules,"Sigma rules"],[d.sources.length,"log sources ranked"],[d.totals.techniques_all||d.totals.techniques,"ATT&CK techniques mapped"],[ex.length,"known-exploited CVEs with rules"],[rans,"of those, used by ransomware"],[d.sources.filter(function(s){return s.verification.status==="checked"}).length+" of "+d.sources.length,"rows fully checked against vendor documentation"]].forEach(function(p){var x=el("div","stat");x.appendChild(el("div","n",String(p[0])));x.appendChild(el("div","l",p[1]));S.appendChild(x)});
+  [[d.totals.rules_production,"Splunk production rules"],[sig.rules,"Sigma rules"]].concat(d.sentinel?[[d.sentinel.rules,"Microsoft Sentinel rules"]]:[]).concat([[d.sources.length,"log sources ranked"],[d.totals.techniques_all||d.totals.techniques,"ATT&CK techniques mapped"],[ex.length,"known-exploited CVEs with rules"],[rans,"of those, used by ransomware"],[d.sources.filter(function(s){return s.verification.status==="checked"}).length+" of "+d.sources.length,"rows fully checked against vendor documentation"]]).forEach(function(p){var x=el("div","stat");x.appendChild(el("div","n",String(p[0])));x.appendChild(el("div","l",p[1]));S.appendChild(x)});
   var exset={};ex.forEach(function(e){exset[e.cve]=e});
   var hot=d.recent.new_cves.filter(function(c){return exset[c]});
   if(hot.length){var B=el("div","banner");B.appendChild(el("b",null,"New detection for a vulnerability being exploited now: "));B.appendChild(document.createTextNode(hot.map(function(c){return c+" ("+exset[c].vendor+" "+exset[c].product+"), needs "+exset[c].sources.join("; ")}).join(". ")+"."));$("banner").appendChild(B)}
@@ -275,14 +275,14 @@ fetch("data.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(
   gb.addEventListener("click",function(){gb.disabled=true;loadRules().then(function(R){gb.disabled=false;GO.textContent="";
     var by={};STAT.forEach(function(x){by[x]=[]});d.sources.forEach(function(s){var v=saved[s.id];by[by[v]?v:STAT[0]].push(s)});
     function ids(s,k){return (R.rows[s.id]||{})[k]||[]}
-    var have={},haveG={},allS={},allG={};
-    d.sources.forEach(function(s){ids(s,"s").forEach(function(i){allS[i]=1});ids(s,"g").forEach(function(i){allG[i]=1})});
-    by.Collected.forEach(function(s){ids(s,"s").forEach(function(i){have[i]=1});ids(s,"g").forEach(function(i){haveG[i]=1})});
+    var have={},haveG={},allS={},allG={},haveM={},allM={};
+    d.sources.forEach(function(s){ids(s,"s").forEach(function(i){allS[i]=1});ids(s,"g").forEach(function(i){allG[i]=1});ids(s,"m").forEach(function(i){allM[i]=1})});
+    by.Collected.forEach(function(s){ids(s,"s").forEach(function(i){have[i]=1});ids(s,"g").forEach(function(i){haveG[i]=1});ids(s,"m").forEach(function(i){haveM[i]=1})});
     function n(o){return Object.keys(o).length}
     GO.appendChild(el("h3",null,"Log source readiness"+(nm.value.trim()?": "+nm.value.trim():"")));
     GO.appendChild(el("p","sub","Build "+d.build_id+". Report produced "+new Date().toISOString().slice(0,16).replace("T"," ")+" UTC."));
     GO.appendChild(el("p",null,"Of "+d.sources.length+" ranked log sources: "+by.Collected.length+" collected, "+by.Partial.length+" partial, "+by["Not collected"].length+" not collected, "+by["Not assessed"].length+" not assessed, "+by["Not applicable"].length+" not applicable."+(by["Not assessed"].length||by.Partial.length?" Sources marked partial or not assessed are counted as not collected.":"")));
-    GO.appendChild(el("p",null,"Published rules that can run on the collected sources: "+n(have)+" of "+n(allS)+" Splunk rules and "+n(haveG)+" of "+n(allG)+" Sigma rules. The totals are the rules that run on a source this checklist ranks."));
+    GO.appendChild(el("p",null,"Published rules that can run on the collected sources: "+n(have)+" of "+n(allS)+" Splunk rules"+(d.sentinel?", ":" and ")+n(haveG)+" of "+n(allG)+" Sigma rules"+(d.sentinel?" and "+n(haveM)+" of "+n(allM)+" Microsoft Sentinel rules":"")+". The totals are the rules that run on a source this checklist ranks."));
     GO.appendChild(el("h3",null,"Investigations the published rules can support"));
     var sc=el("div","scroll"),T=el("table"),hr=el("tr");["Investigation","Splunk rules that can run now","Share","Sources that would add the most"].forEach(function(x){hr.appendChild(el("th",null,x))});T.appendChild(hr);
     (d.packs||[]).forEach(function(p){var pi=R.packs[p.id]||[];if(!Array.isArray(pi))pi=pi.s||[];var run=pi.filter(function(i){return have[i]}).length;

@@ -1,0 +1,170 @@
+tables_event:
+- SecurityEvent
+- SecurityEvents
+- WindowsEvent
+- Event
+note: A Sentinel rule is matched to a row by the table its author declared under requiredDataConnectors. For Windows event tables it is also matched by the event IDs written in the query, and for CommonSecurityLog by the vendor named in the query. Rules whose table could not be tied to one row are left unmatched.
+rows:
+  microsoft-entra:
+    tables:
+    - SigninLogs
+    - AuditLogs
+    - AADNonInteractiveUserSignInLogs
+    - AADServicePrincipalSignInLogs
+    - AADManagedIdentitySignInLogs
+  microsoft-365-unified:
+    tables:
+    - OfficeActivity
+    - OfficeActivity (Exchange)
+    - OfficeActivity (SharePoint)
+    - OfficeActivity (Teams)
+  aws-cloudtrail:
+    tables:
+    - AWSCloudTrail
+  azure-activity-log:
+    tables:
+    - AzureActivity
+  google:
+    tables:
+    - GCPAuditLogs
+    - GWorkspaceActivityReports
+  okta:
+    tables:
+    - OktaSSO
+    - Okta_CL
+  cisco-duo:
+    tables:
+    - CiscoDuo
+    - DuoActivity_CL
+    - DuoAuthentication_CL
+  web-server:
+    tables:
+    - W3CIISLog
+    - NGINX_CL
+  web-proxy:
+    tables:
+    - SquidProxy_CL
+    - Cisco_Umbrella_proxy_CL
+  zeek:
+    tables:
+    - Corelight_CL
+    table_prefixes:
+    - corelight_
+  palo-alto:
+    tables:
+    - CommonSecurityLog (PaloAlto)
+    vendors:
+    - Palo Alto Networks
+  ai-and-llm:
+    tables:
+    - CopilotActivity
+  windows-process-creation:
+    event_ids:
+    - 4688
+  ad-account-and-group:
+    event_ids:
+    - 4720
+    - 4722
+    - 4723
+    - 4724
+    - 4725
+    - 4726
+    - 4727
+    - 4728
+    - 4729
+    - 4731
+    - 4732
+    - 4733
+    - 4735
+    - 4737
+    - 4738
+    - 4740
+    - 4741
+    - 4742
+    - 4743
+    - 4756
+    - 4757
+    - 4767
+    - 4781
+  ad-directory-object:
+    event_ids:
+    - 5136
+    - 5137
+    - 5141
+    - 4662
+  windows-system-log-service:
+    event_ids:
+    - 7045
+    - 7036
+    - 7040
+  audit-policy-change:
+    event_ids:
+    - 1100
+    - 1102
+    - 4703
+    - 4719
+  logon-and-credential:
+    event_ids:
+    - 4624
+    - 4625
+    - 4648
+    - 4672
+    - 4776
+  kerberos:
+    event_ids:
+    - 4768
+    - 4769
+    - 4771
+  scheduled-task:
+    event_ids:
+    - 4698
+    - 4699
+    - 4700
+    - 4701
+    - 4702
+  file-and-object:
+    event_ids:
+    - 4663
+  file-share:
+    event_ids:
+    - 5140
+    - 5145
+  ntlm:
+    event_ids:
+    - 8004
+    - 8005
+    - 8006
+  powershell-script-block:
+    event_ids:
+    - 4104
+  powershell-module-logging:
+    event_ids:
+    - 4103
+  sysmon-process-creation:
+    sysmon_ids:
+    - 1
+  sysmon-registry:
+    sysmon_ids:
+    - 12
+    - 13
+    - 14
+  sysmon-file:
+    sysmon_ids:
+    - 11
+    - 15
+    - 23
+    - 26
+  sysmon-network:
+    sysmon_ids:
+    - 3
+    - 22
+  sysmon-driver:
+    sysmon_ids:
+    - 6
+    - 7
+  sysmon-process-access:
+    sysmon_ids:
+    - 8
+    - 10
+    - 17
+    - 18

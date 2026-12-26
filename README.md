@@ -74,3 +74,7 @@ Code and guidance text in this repository are released under the MIT licence. Th
 ## Credits
 
 Rule metadata comes from [Splunk Security Content](https://github.com/splunk/security_content) (Apache-2.0) and [Sigma](https://github.com/SigmaHQ/sigma) (Detection Rule License 1.1). Rule names link to the publishers' repositories at the commit that was counted; no rule text is reproduced. Exploitation status comes from the [CISA KEV catalog](https://github.com/cisagov/kev-data). MITRE ATT&CK data comes from [attack-stix-data](https://github.com/mitre-attack/attack-stix-data). ATT&CK is a registered trademark of The MITRE Corporation.
+
+## Rule libraries
+
+Rule counts come from three open libraries, each pinned to a commit on every build: Splunk Security Content (Apache-2.0), Sigma (Detection Rule License 1.1) and Microsoft Sentinel analytic rules (MIT). The page links to rules and reproduces no rule text. Sentinel rules are matched to a row by the table each rule declares (`config/sentinel.yml`); rules for tables this checklist does not rank are left uncounted.
