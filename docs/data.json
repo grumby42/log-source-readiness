@@ -1,6 +1,6 @@
 {
- "build_id": "LSRC-20261226-0819Z",
- "generated_utc": "2026-12-26 08:19 UTC",
+ "build_id": "LSRC-20261228-2000Z",
+ "generated_utc": "2026-12-28 20:00 UTC",
  "source": {
   "name": "Splunk Security Content",
   "url": "https://github.com/splunk/security_content",
@@ -29,9 +29,9 @@
    "name": "Microsoft Sentinel",
    "url": "https://github.com/Azure/Azure-Sentinel",
    "license": "MIT",
-   "commit": "930df48",
-   "commit_date": "2026-12-24",
-   "rules": 2536
+   "commit": "88d56fb",
+   "commit_date": "2026-12-28",
+   "rules": 2537
   }
  ],
  "packs": [
@@ -19538,11 +19538,11 @@
    "rules": 1
   },
   {
-   "name": "Windows Event Log Printservice 4909",
+   "name": "Windows Event Log Printservice 808",
    "rules": 1
   },
   {
-   "name": "Windows Event Log Printservice 808",
+   "name": "Windows Event Log Printservice 4909",
    "rules": 1
   },
   {
@@ -28556,7 +28556,7 @@
   }
  ],
  "sentinel": {
-  "rules": 2536,
+  "rules": 2537,
   "mapped": 609,
   "complete": 459,
   "cve_mentions": 19,
@@ -28927,7 +28927,7 @@
  },
  "digest": {
   "days": 14,
-  "since": "2026-12-12",
+  "since": "2026-12-14",
   "splunk_base": "https://github.com/splunk/security_content/blob/f6a6e4210c8d88053c8a3d9c0fcadb25db1213ba/",
   "sigma_base": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/",
   "splunk": [
